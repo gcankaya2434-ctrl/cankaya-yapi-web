@@ -12,6 +12,7 @@ require get_template_directory() . '/inc/ilan.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/sosyal.php';
 require get_template_directory() . '/inc/galeri.php';
+require get_template_directory() . '/inc/ilk-proje.php';
 require get_template_directory() . '/inc/ayar.php';
 require get_template_directory() . '/inc/bolumler.php';
 

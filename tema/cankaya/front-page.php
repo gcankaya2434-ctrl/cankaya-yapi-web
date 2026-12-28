@@ -84,7 +84,16 @@ $ilanlar = cyt_ilanlar();
 
 <?php
 $projeler = cyt_projeler( 4 );
-if ( $projeler ) :
+if ( 1 === count( $projeler ) && cyt_fotograflar( $projeler[0]->ID ) ) :
+	$ozet = has_excerpt( $projeler[0] ) ? get_the_excerpt( $projeler[0] ) : cyt_proje_ozet( $projeler[0] );
+	?>
+	<section class="bolum"><div class="kap">
+		<div class="orta"><?php cyt_baslik( 'Projelerimiz', get_the_title( $projeler[0] ), $ozet ); ?></div>
+		<?php cyt_tek_proje( $projeler[0], 4 ); ?>
+		<p class="orta"><a class="btn btn-c" href="<?php echo esc_url( get_permalink( $projeler[0] ) ); ?>">Projeyi inceleyin</a> <a class="btn btn-c" href="<?php echo esc_url( cyt_sayfa( 'galeri' ) ); ?>">Galeri</a></p>
+	</div></section>
+	<?php
+elseif ( $projeler ) :
 	?>
 	<section class="bolum"><div class="kap">
 		<div class="orta"><?php cyt_baslik( 'İnşaat', 'Projelerimiz', 'Devam eden ve tamamlanan işlerimiz.' ); ?></div>

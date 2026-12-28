@@ -14,7 +14,11 @@ while ( have_posts() ) :
 			<?php the_content(); ?>
 			<p class="dugmeler"><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, inşaat hakkında görüşmek istiyorum.' ) ); ?>">WhatsApp’tan yazın</a><a class="btn btn-s" href="tel:<?php echo esc_attr( CYT_TEL ); ?>">Arayın</a></p>
 		</div></div>
-		<?php if ( $projeler ) : ?>
+		<?php if ( 1 === count( $projeler ) && cyt_fotograflar( $projeler[0]->ID ) ) : ?>
+			<h2 class="ara-baslik"><?php echo esc_html( get_the_title( $projeler[0] ) ); ?></h2>
+			<?php cyt_tek_proje( $projeler[0], 8 ); ?>
+			<p class="orta"><a class="btn btn-c" href="<?php echo esc_url( get_permalink( $projeler[0] ) ); ?>">Projeyi inceleyin</a></p>
+		<?php elseif ( $projeler ) : ?>
 			<h2 class="ara-baslik">Projelerimiz</h2>
 			<div class="izgara dortlu-izgara"><?php array_map( 'cyt_proje_karti', $projeler ); ?></div>
 		<?php else : ?>

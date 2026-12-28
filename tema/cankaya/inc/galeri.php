@@ -27,9 +27,8 @@ function cyt_kare( $foto, $baslik, $sira, $veri = '' ) {
 	);
 }
 
-/** Panelde proje eklenene kadar gösterilen, firmanın kendi üç boyutlu bina görselleri. */
-function cyt_bina_galerisi( $sinir = 8 ) {
-	$kareler = array(
+function cyt_bina_kareleri() {
+	return array(
 		'on-gunduz'   => 'Önden görünüm, gündüz',
 		'sag-gunduz'  => 'Sağdan görünüm, gündüz',
 		'sol-aksam'   => 'Soldan görünüm, akşam',
@@ -39,9 +38,13 @@ function cyt_bina_galerisi( $sinir = 8 ) {
 		'arka-gunduz' => 'Diğer cepheden görünüm, gündüz',
 		'arka-aksam'  => 'Diğer cepheden görünüm, akşam',
 	);
-	$yol     = get_template_directory_uri() . '/assets/galeri/';
+}
+
+/** Panelde proje yokken gösterilen, firmanın kendi üç boyutlu proje görselleri. */
+function cyt_bina_galerisi( $sinir = 8 ) {
+	$yol = get_template_directory_uri() . '/assets/galeri/';
 	echo '<div class="galeri-izgara bina-galerisi">';
-	foreach ( array_slice( $kareler, 0, $sinir, true ) as $dosya => $ad ) {
+	foreach ( array_slice( cyt_bina_kareleri(), 0, $sinir, true ) as $dosya => $ad ) {
 		printf(
 			'<a class="kare" href="%1$s.webp" data-baslik="%2$s"><img src="%1$s-k.webp" alt="Çankaya İnşaat projesi: %2$s" width="640" height="357" loading="lazy"></a>',
 			esc_url( $yol . $dosya ),
@@ -49,6 +52,21 @@ function cyt_bina_galerisi( $sinir = 8 ) {
 		);
 	}
 	echo '</div>';
+}
+
+/** Tek proje varken kart yerine projenin kendi görselleri gösterilir. */
+function cyt_tek_proje( $proje, $sinir ) {
+	echo '<div class="galeri-izgara bina-galerisi">';
+	foreach ( array_slice( cyt_fotograflar( $proje->ID ), 0, $sinir ) as $sira => $f ) {
+		cyt_kare( $f, get_the_title( $proje ), $sira + 1 );
+	}
+	echo '</div>';
+}
+
+/** Konum ve durum; tek projenin başlık altı yazısı. */
+function cyt_proje_ozet( $proje ) {
+	$durum = cyt_terim( $proje->ID, 'durum' );
+	return get_the_title( $proje ) . ': ' . implode( ', ', array_filter( array( (string) get_post_meta( $proje->ID, 'cy_konum', true ), $durum ? $durum->name : '' ) ) );
 }
 
 function cyt_projeler( $adet ) {

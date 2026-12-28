@@ -13,7 +13,7 @@ while ( have_posts() ) :
 		<p class="kicker"><?php cyt_ciz( 'insaat' ); ?><?php echo esc_html( implode( '  •  ', array_filter( array( $durum ? $durum->name : '', $konum ) ) ) ); ?></p>
 		<div class="yazi-ic"><?php the_content(); ?></div>
 		<?php if ( $foto ) : ?>
-			<h2 class="ara-baslik">Proje fotoğrafları</h2>
+			<h2 class="ara-baslik">Proje görselleri</h2>
 			<div class="galeri-izgara">
 				<?php
 				foreach ( $foto as $sira => $f ) {

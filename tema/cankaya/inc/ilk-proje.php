@@ -1,0 +1,67 @@
+<?php
+/**
+ * Firmanın Meram Alakova projesini panele bir kez ekler. Sonradan panelden düzenlenir veya silinir; silinirse geri gelmez.
+ */
+defined( 'ABSPATH' ) || exit;
+
+function cyt_ilk_proje() {
+	if ( get_option( 'cyt_ilk_proje' ) || ! post_type_exists( 'proje' ) || ! current_user_can( 'publish_pages' ) ) {
+		return;
+	}
+	update_option( 'cyt_ilk_proje', 1, false );
+	if ( get_posts( array( 'post_type' => 'proje', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		return;
+	}
+	$proje = wp_insert_post( array(
+		'post_type'    => 'proje',
+		'post_status'  => 'publish',
+		'post_title'   => 'Meram Alakova Projemiz',
+		'post_name'    => 'meram-alakova',
+		'post_content' => "<!-- wp:paragraph -->\n<p>Konya’nın Meram ilçesi Alakova Mahallesi’ndeki projemiz tamamlanmış ve iskanı alınmıştır.</p>\n<!-- /wp:paragraph -->",
+		'post_excerpt' => 'Meram Alakova Mahallesi’ndeki projemiz tamamlanmış ve iskanı alınmıştır.',
+	) );
+	if ( ! $proje ) {
+		return;
+	}
+	update_post_meta( $proje, 'cy_konum', 'Meram / Alakova' );
+	$durum = term_exists( 'tamamlanan', 'durum' );
+	$durum = $durum ? $durum : wp_insert_term( 'Tamamlanan', 'durum', array( 'slug' => 'tamamlanan' ) );
+	if ( is_array( $durum ) ) {
+		wp_set_object_terms( $proje, (int) $durum['term_id'], 'durum' );
+	}
+	$kimlik = array();
+	foreach ( cyt_bina_kareleri() as $dosya => $ad ) {
+		$id = cyt_gorsel_ekle( $dosya, 'Meram Alakova projemiz: ' . $ad, $proje );
+		if ( $id ) {
+			$kimlik[] = $id;
+		}
+	}
+	if ( $kimlik ) {
+		set_post_thumbnail( $proje, $kimlik[0] );
+		update_post_meta( $proje, 'cy_galeri', implode( ',', $kimlik ) );
+	}
+}
+add_action( 'admin_init', 'cyt_ilk_proje', 20 );
+
+/** Temadaki hazır iki boyu ortam kitaplığına koyar; sunucuya görsel işletmez. */
+function cyt_gorsel_ekle( $dosya, $ad, $proje ) {
+	$yol   = get_template_directory() . '/assets/galeri/' . $dosya;
+	$buyuk = wp_upload_bits( 'alakova-' . $dosya . '.webp', null, (string) file_get_contents( $yol . '.webp' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- temanın kendi dosyası.
+	$kucuk = wp_upload_bits( 'alakova-' . $dosya . '-640x357.webp', null, (string) file_get_contents( $yol . '-k.webp' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( ! empty( $buyuk['error'] ) || ! empty( $kucuk['error'] ) ) {
+		return 0;
+	}
+	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/webp', 'post_title' => $ad, 'post_status' => 'inherit' ), $buyuk['file'], $proje );
+	if ( ! $id ) {
+		return 0;
+	}
+	$boy = array( 'file' => wp_basename( $kucuk['file'] ), 'width' => 640, 'height' => 357, 'mime-type' => 'image/webp' );
+	wp_update_attachment_metadata( $id, array(
+		'width'  => 1600,
+		'height' => 893,
+		'file'   => _wp_relative_upload_path( $buyuk['file'] ),
+		'sizes'  => array( 'medium' => $boy, 'medium_large' => $boy ),
+	) );
+	update_post_meta( $id, '_wp_attachment_image_alt', $ad );
+	return $id;
+}
