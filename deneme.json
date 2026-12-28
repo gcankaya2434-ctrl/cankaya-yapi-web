@@ -1,0 +1,11 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/post-new.php?post_type=ilan",
+  "features": { "networking": true },
+  "login": true,
+  "steps": [
+    { "step": "setSiteLanguage", "language": "tr_TR" },
+    { "step": "installTheme", "themeData": { "resource": "wordpress.org/themes", "slug": "kadence" } },
+    { "step": "installPlugin", "pluginData": { "resource": "git:directory", "url": "https://github.com/gcankaya2434-ctrl/cankaya-yapi-web", "ref": "claude/project-thread-n46uaf", "refType": "branch", "path": "eklenti/cankaya-ilan" }, "options": { "activate": true } }
+  ]
+}
