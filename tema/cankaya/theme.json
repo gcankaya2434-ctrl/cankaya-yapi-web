@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "turuncu", "name": "Turuncu", "color": "#ef6c00" },
+        { "slug": "koyu-turuncu", "name": "Koyu turuncu", "color": "#b64f00" },
+        { "slug": "siyah", "name": "Siyah", "color": "#141414" },
+        { "slug": "gri", "name": "Açık gri", "color": "#f5f4f2" },
+        { "slug": "beyaz", "name": "Beyaz", "color": "#ffffff" }
+      ]
+    },
+    "layout": { "contentSize": "728px", "wideSize": "1160px" }
+  }
+}

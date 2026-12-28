@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Çankaya İlan
  * Description: Emlak ilanları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -193,7 +193,7 @@ add_action( 'admin_init', function () {
 } );
 
 add_filter( 'the_content', function ( $icerik ) {
-	if ( ! is_singular( 'ilan' ) || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
+	if ( current_theme_supports( 'cankaya-ilan-sablon' ) || ! is_singular( 'ilan' ) || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
 		return $icerik;
 	}
 	$id     = get_the_ID();

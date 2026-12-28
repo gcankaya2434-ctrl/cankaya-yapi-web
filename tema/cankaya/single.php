@@ -1,0 +1,18 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+get_header();
+while ( have_posts() ) :
+	the_post();
+	?>
+	<article id="yazi-<?php the_ID(); ?>" <?php post_class( 'kap yazi' ); ?>>
+		<p class="yer"><?php echo esc_html( get_the_date() ); ?></p>
+		<h1><?php the_title(); ?></h1>
+		<?php the_post_thumbnail( 'large' ); ?>
+		<?php the_content(); ?>
+		<?php wp_link_pages( array( 'before' => '<p class="sayfalar">Sayfalar: ', 'after' => '</p>' ) ); ?>
+		<?php the_tags( '<p class="etiketler">Etiketler: ', ', ', '</p>' ); ?>
+		<p class="dugmeler"><a class="btn btn-wa" href="<?php echo esc_url( 'https://wa.me/?text=' . rawurlencode( get_the_title() . ' ' . get_permalink() ) ); ?>">WhatsApp'ta paylaş</a></p>
+	</article>
+	<?php
+endwhile;
+get_footer();
