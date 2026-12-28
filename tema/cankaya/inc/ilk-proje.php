@@ -38,10 +38,10 @@ add_action( 'admin_init', 'cyt_ilk_proje', 20 );
 
 /** Şantiye fotoğraflarını aynı projeye bir kez ekler; projesi önceki sürümde oluşmuş siteler de alır. */
 function cyt_yapim_ekle() {
-	if ( get_option( 'cyt_yapim' ) || ! post_type_exists( 'proje' ) || ! current_user_can( 'publish_pages' ) ) {
+	if ( (int) get_option( 'cyt_yapim' ) >= 2 || ! post_type_exists( 'proje' ) || ! current_user_can( 'publish_pages' ) ) {
 		return;
 	}
-	update_option( 'cyt_yapim', 1, false );
+	update_option( 'cyt_yapim', 2, false );
 	$proje = get_posts( array( 'post_type' => 'proje', 'name' => 'meram-alakova', 'post_status' => 'any', 'numberposts' => 1 ) );
 	if ( $proje ) {
 		cyt_gorseller_ekle( cyt_yapim_kareleri(), $proje[0]->ID, 'Yapım aşamaları' );
@@ -49,15 +49,19 @@ function cyt_yapim_ekle() {
 }
 add_action( 'admin_init', 'cyt_yapim_ekle', 21 );
 
-/** Görselleri projenin galerisine ekler; grup adı ortam kitaplığında "Altyazı" olur. */
+/** Görselleri sırasıyla projenin galerisine ekler, zaten ekli olanı yinelemez; grup adı ortam kitaplığında "Altyazı" olur. */
 function cyt_gorseller_ekle( $kareler, $proje, $grup ) {
+	$eski   = array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( $proje, 'cy_galeri', true ) ) ) );
+	$var    = array();
+	foreach ( $eski as $id ) {
+		$var[ basename( (string) get_attached_file( $id ), '.webp' ) ] = $id;
+	}
 	$kimlik = array();
 	foreach ( $kareler as $dosya => $ad ) {
-		$kimlik[] = cyt_gorsel_ekle( $dosya, 'Meram Alakova projemiz: ' . $ad, $proje, $grup );
+		$kimlik[] = isset( $var[ 'alakova-' . $dosya ] ) ? $var[ 'alakova-' . $dosya ] : cyt_gorsel_ekle( $dosya, 'Meram Alakova projemiz: ' . $ad, $proje, $grup );
 	}
-	$kimlik = array_filter( $kimlik );
-	$eski   = array_filter( explode( ',', (string) get_post_meta( $proje, 'cy_galeri', true ) ) );
-	update_post_meta( $proje, 'cy_galeri', implode( ',', array_merge( $eski, $kimlik ) ) );
+	$kimlik = array_values( array_filter( $kimlik ) );
+	update_post_meta( $proje, 'cy_galeri', implode( ',', array_merge( array_diff( $eski, $kimlik ), $kimlik ) ) );
 	return $kimlik;
 }
 
@@ -66,7 +70,11 @@ function cyt_yapim_kareleri() {
 	return array(
 		'yapim-1-hafriyat'  => 'Hafriyat',
 		'yapim-2-temel'     => 'Temel kalıpları',
-		'yapim-3-beton'     => 'Temel betonunun dökülmesi',
+		'yapim-3-usta'       => 'Temel betonunun dökülmesi',
+		'yapim-3-beton'      => 'Temel betonu, yakından',
+		'yapim-4-doseme'     => 'Döşeme betonunun dökülmesi',
+		'yapim-4-dokum-gunu' => 'Beton dökümü sırasında şantiye',
+		'yapim-4-demir'      => 'Demir bağlama',
 		'yapim-5-cephe'     => 'Cephe çalışması, iskele',
 		'yapim-4-yan-cephe' => 'Yan cephe, iskele',
 		'yapim-6-on-iskele' => 'Ön cephe, iskele',

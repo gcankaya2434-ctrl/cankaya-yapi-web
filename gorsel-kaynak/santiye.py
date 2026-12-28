@@ -8,6 +8,10 @@ KARE={
  'yapim-1-hafriyat':('hafriyat.png',.2,.0,.95),
  'yapim-2-temel':('temel.png',.0,.455,1),
  'yapim-3-beton':('temel-beton.heic',.30,.69,1),
+ 'yapim-3-usta':('temel-beton.heic',.0,.165,1),
+ 'yapim-4-doseme':('tabliye.jpg',.0,.0,.57),
+ 'yapim-4-dokum-gunu':('tabliye.jpg',.0,.0,1),
+ 'yapim-4-demir':('demir.heic',.0,.35,1),
  'yapim-4-yan-cephe':('yan-iskele.jpg',.0,.0,.97),
  'yapim-5-cephe':('cephe-iskele.heic',.0,.08,1),
  'yapim-6-on-iskele':('on-iskele.jpg',.038,.0,.858),
@@ -19,7 +23,7 @@ for ad,(f,x,y,s) in KARE.items():
     if y*H+h>H: y=max(0,(H-h)/H)
     k=i.crop((int(x*W),int(y*H),int(s*W),int(min(H,y*H+h)))).resize((1600,893),Image.LANCZOS)
     k.save(A+ad+'.webp','WEBP',quality=76,method=6); k.resize((640,357),Image.LANCZOS).save(A+ad+'-k.webp','WEBP',quality=72,method=6)
-s=Image.new('RGB',(1640,920),'#888')
+s=Image.new('RGB',(1640,1226),'#888')
 for n,ad in enumerate(KARE): s.paste(Image.open(A+ad+'-k.webp').resize((540,301)),((n%3)*548,(n//3)*306))
 s.save('/tmp/kg/san.png')
 
