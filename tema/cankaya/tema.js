@@ -196,7 +196,7 @@
 			resim.alt = liste[sira].baslik + ', fotoğraf ' + (sira + 1);
 			altyazi.textContent = liste[sira].baslik + ' (' + (sira + 1) + ' / ' + liste.length + ')';
 		};
-		var ac = function (yeni, i) {
+		var isikAc = function (yeni, i) {
 			liste = yeni;
 			kutu.querySelector('.isik-once').hidden = kutu.querySelector('.isik-sonra').hidden = liste.length < 2;
 			goster(i);
@@ -207,7 +207,7 @@
 			if (e.ctrlKey || e.metaKey || e.shiftKey || !kare) return;
 			e.preventDefault();
 			var hepsi = Array.prototype.filter.call(kare.parentNode.querySelectorAll('.kare'), function (k) { return !k.hidden; });
-			ac(hepsi.map(function (k) { return { adres: k.href, baslik: k.dataset.baslik }; }), hepsi.indexOf(kare));
+			isikAc(hepsi.map(function (k) { return { adres: k.href, baslik: k.dataset.baslik }; }), hepsi.indexOf(kare));
 		});
 		kutu.querySelector('.isik-kapat').addEventListener('click', function () { kutu.close(); });
 		kutu.querySelector('.isik-once').addEventListener('click', function () { goster(sira - 1); });
