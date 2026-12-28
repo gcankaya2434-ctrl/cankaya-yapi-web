@@ -33,6 +33,12 @@ function cyt_aciklama() {
 	if ( is_page( 'iletisim' ) ) {
 		return 'Çankaya Gayrimenkul İnşaat iletişim: ' . CYT_TEL_YAZI . ', ' . CYT_ADRES . '. ' . CYT_SAAT . '.';
 	}
+	if ( is_page( 'galeri' ) ) {
+		return 'Çankaya Gayrimenkul İnşaat proje fotoğrafları, Meram Konya.';
+	}
+	if ( is_post_type_archive( 'proje' ) ) {
+		return 'Çankaya Gayrimenkul İnşaat projeleri, Meram Konya.';
+	}
 	if ( is_singular() ) {
 		$id = get_queried_object_id();
 		if ( 'ilan' === get_post_type( $id ) ) {
@@ -67,6 +73,8 @@ add_action( 'wp_head', function () {
 		$url = '';
 		if ( is_post_type_archive( 'ilan' ) && ! cyt_get( 'islem' ) && ! cyt_get( 'emlak_turu' ) && ! cyt_get( 'mahalle' ) && ! cyt_get( 'ust' ) ) {
 			$url = get_post_type_archive_link( 'ilan' );
+		} elseif ( is_post_type_archive( 'proje' ) ) {
+			$url = get_post_type_archive_link( 'proje' );
 		} elseif ( is_tax() || is_category() || is_tag() ) {
 			$url = get_term_link( get_queried_object() );
 		} elseif ( is_home() ) {

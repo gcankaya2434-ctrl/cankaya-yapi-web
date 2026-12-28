@@ -9,6 +9,8 @@ const CYT_SAAT     = 'Her gün 09.00 - 19.00';
 
 require get_template_directory() . '/inc/ilan.php';
 require get_template_directory() . '/inc/seo.php';
+require get_template_directory() . '/inc/sosyal.php';
+require get_template_directory() . '/inc/galeri.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -35,7 +37,7 @@ add_action( 'wp_enqueue_scripts', function () {
 /** İlk etkinleştirmede Ana Sayfa, Blog, İnşaat ve İletişim sayfalarını oluşturur. Var olana dokunmaz. */
 add_action( 'after_switch_theme', function () {
 	$id = array();
-	foreach ( array( 'ana-sayfa' => 'Ana Sayfa', 'blog' => 'Blog', 'insaat' => 'İnşaat', 'iletisim' => 'İletişim' ) as $slug => $ad ) {
+	foreach ( array( 'ana-sayfa' => 'Ana Sayfa', 'blog' => 'Blog', 'insaat' => 'İnşaat', 'galeri' => 'Galeri', 'iletisim' => 'İletişim' ) as $slug => $ad ) {
 		$sayfa       = get_page_by_path( $slug );
 		$id[ $slug ] = $sayfa ? $sayfa->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $ad, 'post_name' => $slug ) );
 	}
@@ -73,11 +75,15 @@ function cyt_menu() {
 		return;
 	}
 	$blog = (int) get_option( 'page_for_posts' );
-	$ogeler = array(
+	$ogeler = array( 'İnşaat' => cyt_sayfa( 'insaat' ) );
+	if ( post_type_exists( 'proje' ) ) {
+		$ogeler['Projeler'] = (string) get_post_type_archive_link( 'proje' );
+		$ogeler['Galeri']   = cyt_sayfa( 'galeri' );
+	}
+	$ogeler += array(
 		'Satılık'  => cyt_terim_adres( 'islem', 'satilik' ),
 		'Kiralık'  => cyt_terim_adres( 'islem', 'kiralik' ),
 		'Arsa'     => cyt_terim_adres( 'emlak_turu', 'arsa' ),
-		'İnşaat'   => cyt_sayfa( 'insaat' ),
 		'Blog'     => $blog ? get_permalink( $blog ) : cyt_sayfa( 'blog' ),
 		'İletişim' => cyt_sayfa( 'iletisim' ),
 	);

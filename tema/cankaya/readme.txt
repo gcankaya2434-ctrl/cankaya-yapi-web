@@ -11,4 +11,5 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 == Copyright ==
 Çankaya theme, (C) 2026 Çankaya Gayrimenkul İnşaat.
 Distributed under the terms of the GNU GPL.
-Dış yazı tipi veya kütüphane kullanılmaz. İletişim bölümünde Google Haritalar gömülüdür.
+Dış yazı tipi veya kütüphane kullanılmaz.
+Sosyal medya simgeleri: Simple Icons (CC0 1.0), https://simpleicons.org İletişim bölümünde Google Haritalar gömülüdür.

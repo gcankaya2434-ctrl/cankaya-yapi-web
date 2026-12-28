@@ -6,7 +6,7 @@ while ( have_posts() ) :
 	$id    = get_the_ID();
 	$islem = cyt_terim( $id, 'islem' );
 	$tur   = cyt_terim( $id, 'emlak_turu' );
-	$foto  = array_values( array_unique( array_filter( array_merge( array( (int) get_post_thumbnail_id( $id ) ), array_keys( get_attached_media( 'image', $id ) ) ) ) ) );
+	$foto  = cyt_fotograflar( $id );
 	$mesaj = 'Merhaba, şu ilan hakkında bilgi almak istiyorum: ' . get_the_title() . ' ' . get_permalink();
 	?>
 	<div class="kap ilan-ust">
@@ -22,7 +22,7 @@ while ( have_posts() ) :
 		<div>
 			<?php if ( $foto ) : ?>
 				<div class="galeri">
-					<div class="foto buyuk"><?php echo wp_get_attachment_image( $foto[0], 'large', false, array( 'id' => 'buyuk-foto' ) ); ?></div>
+					<a class="foto buyuk" id="buyuk-bag" href="<?php echo esc_url( (string) wp_get_attachment_image_url( $foto[0], 'full' ) ); ?>" data-baslik="<?php echo esc_attr( get_the_title() ); ?>" aria-label="Fotoğrafı büyüt"><?php echo wp_get_attachment_image( $foto[0], 'large', false, array( 'id' => 'buyuk-foto' ) ); ?></a>
 					<?php if ( count( $foto ) > 1 ) : ?>
 						<div class="kucukler">
 							<?php foreach ( $foto as $i => $f ) : ?>
@@ -59,10 +59,6 @@ while ( have_posts() ) :
 			}
 			?>
 		</aside>
-	</div>
-	<div class="hizli mobil-ilan">
-		<a class="btn btn-s" href="tel:<?php echo esc_attr( CYT_TEL ); ?>">Ara</a>
-		<a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( $mesaj ) ); ?>">WhatsApp</a>
 	</div>
 	<?php
 endwhile;

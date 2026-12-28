@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Çankaya İlan
- * Description: Emlak ilanları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
- * Version: 0.3.0
+ * Description: Emlak ilanları ve inşaat projeleri. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
+ * Version: 0.4.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,6 +11,8 @@
 defined( 'ABSPATH' ) || exit;
 
 const CY_TELEFON = '905556774030';
+
+require __DIR__ . '/projeler.php';
 
 /** Alanlar: anahtar => [ etiket, yayın için zorunlu mu ] */
 function cy_alanlar() {
@@ -110,6 +112,12 @@ register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
 
 register_activation_hook( __FILE__, function () {
 	cy_turleri_kaydet();
+	cy_proje_turu_kaydet();
+	foreach ( array( 'Devam eden', 'Tamamlanan' ) as $t ) {
+		if ( ! term_exists( $t, 'durum' ) ) {
+			wp_insert_term( $t, 'durum' );
+		}
+	}
 	foreach ( array( 'islem' => array( 'Satılık', 'Kiralık' ), 'emlak_turu' => array( 'Daire', 'Dükkan', 'Arsa' ) ) as $tax => $terimler ) {
 		foreach ( $terimler as $t ) {
 			if ( ! term_exists( $t, $tax ) ) {
@@ -122,7 +130,7 @@ register_activation_hook( __FILE__, function () {
 
 // Klasik düzenleyici: alanlar ve yayın aynı istekte kaydedilir, kontrol doğru çalışır.
 add_filter( 'use_block_editor_for_post_type', function ( $kullan, $tur ) {
-	return 'ilan' === $tur ? false : $kullan;
+	return in_array( $tur, array( 'ilan', 'proje' ), true ) ? false : $kullan;
 }, 10, 2 );
 
 add_action( 'add_meta_boxes_ilan', function () {

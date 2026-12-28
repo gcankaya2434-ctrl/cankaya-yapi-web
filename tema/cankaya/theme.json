@@ -6,9 +6,10 @@
       "defaultPalette": false,
       "palette": [
         { "slug": "turuncu", "name": "Turuncu", "color": "#ef6c00" },
-        { "slug": "koyu-turuncu", "name": "Koyu turuncu", "color": "#b64f00" },
-        { "slug": "siyah", "name": "Siyah", "color": "#141414" },
-        { "slug": "gri", "name": "Açık gri", "color": "#f5f4f2" },
+        { "slug": "koyu-turuncu", "name": "Koyu turuncu", "color": "#a34700" },
+        { "slug": "kahve", "name": "Kahve", "color": "#5b3822" },
+        { "slug": "siyah", "name": "Siyah", "color": "#15100d" },
+        { "slug": "gri", "name": "Açık gri", "color": "#f5eee7" },
         { "slug": "beyaz", "name": "Beyaz", "color": "#ffffff" }
       ]
     },
