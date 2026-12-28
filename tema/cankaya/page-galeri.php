@@ -41,7 +41,7 @@ cyt_sayfa_basligi( single_post_title( '', false ) );
 			?>
 		</div>
 	<?php else : ?>
-		<div class="orta"><?php cyt_baslik( 'Galeri', 'Çankaya İnşaat’tan görünümler', 'Üç boyutlu bina görselleri. Büyütmek için dokunun.' ); ?></div>
+		<div class="orta"><?php cyt_baslik( 'Galeri', 'Projemizden görünümler', 'Projemizin üç boyutlu görselleri. Büyütmek için dokunun.' ); ?></div>
 		<?php cyt_bina_galerisi(); ?>
 	<?php endif; ?>
 	<?php

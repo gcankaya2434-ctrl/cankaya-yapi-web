@@ -7,7 +7,7 @@ while ( have_posts() ) :
 	$projeler = cyt_projeler( 8 );
 	?>
 	<section class="bolum"><div class="kap">
-		<div class="iki insaat-giris"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/galeri/sag-gunduz.webp' ); ?>" alt="Çankaya İnşaat yazılı binanın sağdan görünümü" width="1600" height="893">
+		<div class="iki insaat-giris"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/galeri/sag-gunduz.webp' ); ?>" alt="Çankaya İnşaat projesinin sağdan görünümü" width="1600" height="893">
 		<div class="yazi-ic">
 			<?php cyt_baslik( 'İnşaat', '1997’den bugüne inşaat sektöründeyiz' ); ?>
 			<p>Çeşitli lokasyonlardaki projelerde kısmen veya tamamen yer aldık. Arsanızın ve inşaat projenizin değerlendirilmesi için sizi ofisimize bekliyoruz.</p>
@@ -18,7 +18,7 @@ while ( have_posts() ) :
 			<h2 class="ara-baslik">Projelerimiz</h2>
 			<div class="izgara dortlu-izgara"><?php array_map( 'cyt_proje_karti', $projeler ); ?></div>
 		<?php else : ?>
-			<h2 class="ara-baslik">Üç boyutlu bina görselleri</h2>
+			<h2 class="ara-baslik">Projemizden görünümler</h2>
 			<?php cyt_bina_galerisi(); ?>
 		<?php endif; ?>
 	</div></section>

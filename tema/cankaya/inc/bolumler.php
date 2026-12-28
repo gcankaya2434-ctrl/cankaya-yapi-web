@@ -108,7 +108,7 @@ function cyt_bolum_hakkimizda() {
 	?>
 	<section class="bolum hakkimizda"><div class="kap">
 		<div class="kolaj">
-			<div class="kolaj-1"><?php cyt_foto( 'cyt_foto1', 'bina-aksam-dik.webp', 'Çankaya İnşaat yazılı binanın akşam görünümü' ); ?></div>
+			<div class="kolaj-1"><?php cyt_foto( 'cyt_foto1', 'bina-aksam-dik.webp', 'Çankaya İnşaat projesinin akşam görünümü' ); ?></div>
 			<div class="kolaj-2"><?php cyt_foto( 'cyt_foto2', 'anahtar-teslim.webp', '' ); ?></div>
 			<?php if ( $oran ) : ?>
 				<p class="rozet-ev"><strong><?php echo esc_html( $oran ); ?></strong><?php echo esc_html( cyt_ayar( 'oran_yazi' ) ); ?></p>

@@ -35,7 +35,7 @@ $adet   = post_type_exists( 'ilan' ) ? (int) wp_count_posts( 'ilan' )->publish :
 		<?php if ( $gorsel ) : ?>
 			<img src="<?php echo esc_url( $gorsel ); ?>" alt="" width="1200" height="960" fetchpriority="high">
 		<?php else : ?>
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/bina.webp' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/bina-k.webp' ); ?> 720w, <?php echo esc_url( get_template_directory_uri() . '/assets/bina.webp' ); ?> 1280w" sizes="(max-width:960px) 100vw, 620px" alt="Çankaya İnşaat yazılı, altı dükkan üstü konut bina" width="1280" height="1024" fetchpriority="high">
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/bina.webp' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/bina-k.webp' ); ?> 720w, <?php echo esc_url( get_template_directory_uri() . '/assets/bina.webp' ); ?> 1280w" sizes="(max-width:960px) 100vw, 620px" alt="Çankaya İnşaat projesi, gündüz görünümü" width="1280" height="1024" fetchpriority="high">
 		<?php endif; ?>
 	</div>
 </div></div>
@@ -93,7 +93,7 @@ if ( $projeler ) :
 	</div></section>
 <?php else : ?>
 	<section class="bolum"><div class="kap">
-		<div class="orta"><?php cyt_baslik( 'İnşaat', 'Çankaya İnşaat’tan görünümler', 'Üç boyutlu bina görselleri. Büyütmek için dokunun.' ); ?></div>
+		<div class="orta"><?php cyt_baslik( 'İnşaat', 'Projemizden görünümler', 'Projemizin üç boyutlu görselleri. Büyütmek için dokunun.' ); ?></div>
 		<?php cyt_bina_galerisi( 4 ); ?>
 		<p class="orta"><a class="btn btn-c" href="<?php echo esc_url( cyt_sayfa( 'galeri' ) ); ?>">Galeri</a> <a class="btn btn-c" href="<?php echo esc_url( cyt_sayfa( 'insaat' ) ); ?>">İnşaat</a></p>
 	</div></section>

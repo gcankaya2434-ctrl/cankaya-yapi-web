@@ -43,7 +43,7 @@ function cyt_bina_galerisi( $sinir = 8 ) {
 	echo '<div class="galeri-izgara bina-galerisi">';
 	foreach ( array_slice( $kareler, 0, $sinir, true ) as $dosya => $ad ) {
 		printf(
-			'<a class="kare" href="%1$s.webp" data-baslik="%2$s"><img src="%1$s-k.webp" alt="Çankaya İnşaat yazılı bina: %2$s" width="640" height="357" loading="lazy"></a>',
+			'<a class="kare" href="%1$s.webp" data-baslik="%2$s"><img src="%1$s-k.webp" alt="Çankaya İnşaat projesi: %2$s" width="640" height="357" loading="lazy"></a>',
 			esc_url( $yol . $dosya ),
 			esc_attr( $ad )
 		);
