@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Çankaya İlan
  * Description: Emlak ilanları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -39,6 +39,13 @@ function cy_engel_acik() {
 	return '1' === get_option( 'cy_engel', '1' );
 }
 
+/** "3.450.000 TL" yazılsa da arama ve gösterim için yalnız rakam saklanır. */
+function cy_fiyat_temizle( $deger ) {
+	$sade = preg_replace( '/\s|TL|₺|\./iu', '', sanitize_text_field( $deger ) );
+	$sade = preg_replace( '/,\d{1,2}$/', '', $sade );
+	return ctype_digit( $sade ) ? $sade : sanitize_text_field( $deger );
+}
+
 /** Eksik zorunlu bilgilerin etiketleri. */
 function cy_eksikler( $id ) {
 	$eksik = array();
@@ -61,7 +68,7 @@ function cy_eksikler( $id ) {
 	return $eksik;
 }
 
-add_action( 'init', function () {
+function cy_turleri_kaydet() {
 	register_post_type( 'ilan', array(
 		'labels'       => array(
 			'name'          => 'İlanlar',
@@ -90,16 +97,19 @@ add_action( 'init', function () {
 			'description'       => $a[0],
 			'single'            => true,
 			'show_in_rest'      => true,
-			'sanitize_callback' => 'sanitize_text_field',
+			'sanitize_callback' => 'cy_fiyat' === $k ? 'cy_fiyat_temizle' : 'sanitize_text_field',
 			'auth_callback'     => function ( $izin, $key, $post_id ) {
 				return current_user_can( 'edit_post', $post_id );
 			},
 		) );
 	}
-} );
+}
+add_action( 'init', 'cy_turleri_kaydet' );
+
+register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
 
 register_activation_hook( __FILE__, function () {
-	do_action( 'init' );
+	cy_turleri_kaydet();
 	foreach ( array( 'islem' => array( 'Satılık', 'Kiralık' ), 'emlak_turu' => array( 'Daire', 'Dükkan', 'Arsa' ) ) as $tax => $terimler ) {
 		foreach ( $terimler as $t ) {
 			if ( ! term_exists( $t, $tax ) ) {

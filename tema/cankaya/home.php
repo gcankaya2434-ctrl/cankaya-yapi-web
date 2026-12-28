@@ -4,7 +4,7 @@ get_header();
 ?>
 <div class="kap sayfa-bas">
 	<h1><?php echo esc_html( is_home() ? 'Blog' : wp_strip_all_tags( get_the_archive_title() ) ); ?></h1>
-	<ul class="menu" style="flex-wrap:wrap;margin-top:12px"><?php wp_list_categories( array( 'title_li' => '', 'hide_title_if_empty' => true, 'show_option_none' => '', 'exclude' => (int) get_option( 'default_category' ) ) ); ?></ul>
+	<ul class="menu" style="flex-wrap:wrap;margin-top:12px"><?php wp_list_categories( array( 'title_li' => '', 'hide_title_if_empty' => true, 'show_option_none' => '', 'exclude' => (string) get_option( 'default_category' ) ) ); ?></ul>
 </div>
 <section class="bolum"><div class="kap">
 	<?php if ( have_posts() ) : ?>

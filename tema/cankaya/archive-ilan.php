@@ -1,6 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 get_header();
+global $wp_query;
 $baslik = 'İlanlar';
 foreach ( array( 'islem' => cyt_get( 'islem' ), 'emlak_turu' => cyt_get( 'emlak_turu' ) ) as $tax => $slug ) {
 	$t = $slug ? get_term_by( 'slug', $slug, $tax ) : null;
