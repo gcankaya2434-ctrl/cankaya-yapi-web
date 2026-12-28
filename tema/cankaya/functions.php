@@ -114,7 +114,7 @@ function cyt_yazi_karti() {
 		<div class="foto"><?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'medium_large' ) : 'Çankaya Blog'; ?></div>
 		<div class="ic">
 			<p class="yer"><?php echo esc_html( get_the_date() ); ?></p>
-			<h3><?php the_title(); ?></h3>
+			<<?php echo is_front_page() ? 'h3' : 'h2'; ?>><?php the_title(); ?></<?php echo is_front_page() ? 'h3' : 'h2'; ?>>
 			<p class="ozet"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 18 ) ); ?></p>
 		</div>
 	</a>

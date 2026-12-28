@@ -13,10 +13,10 @@
 	</div>
 </div></footer>
 <?php if ( ! is_singular( 'ilan' ) ) : ?>
-<div class="hizli">
+<nav class="hizli" aria-label="Hızlı iletişim">
 	<a class="btn btn-s" href="tel:<?php echo esc_attr( CYT_TEL ); ?>">Ara</a>
 	<a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, bilgi almak istiyorum.' ) ); ?>">WhatsApp</a>
-</div>
+</nav>
 <?php endif; ?>
 <?php wp_footer(); ?>
 </body>

@@ -2,7 +2,7 @@
 Theme Name: Çankaya
 Description: Çankaya Gayrimenkul İnşaat için sade emlak teması. İlanlar için "Çankaya İlan" eklentisiyle çalışır.
 Author: Çankaya Gayrimenkul İnşaat
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -34,7 +34,7 @@ body.admin-bar .ust{top:32px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:2px solid transparent;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn-t{background:var(--t);color:#141414}.btn-t:hover{background:#ff7d12}
 .btn-s{background:var(--s);color:#fff}
-.btn-wa{background:#1f9d55;color:#fff}
+.btn-wa{background:#167a42;color:#fff}
 .btn-c{border-color:currentColor;background:transparent}
 /* giriş */
 .giris{background:linear-gradient(135deg,#141414 0%,#26201b 60%,#4a2a0c 100%);color:#fff;padding:72px 0 96px}
@@ -65,7 +65,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.2}
 .rozet.satilik{background:var(--t);color:#141414}
 .ic{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
 .fiyat{font-size:23px;font-weight:800}
-.ic h3{font-size:17px;margin:0;line-height:1.35}
+.ic h2,.ic h3{font-size:17px;margin:0;line-height:1.35}
 .yer,.ozet{color:var(--m);font-size:15px;margin:0}
 .niyet{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin-top:22px}
 .niyet a{background:#fff;border:1px solid var(--c);border-top:5px solid var(--t);border-radius:var(--r);padding:20px;text-decoration:none;font-weight:800;font-size:18px}

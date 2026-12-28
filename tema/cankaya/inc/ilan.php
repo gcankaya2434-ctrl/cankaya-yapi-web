@@ -60,7 +60,7 @@ function cyt_ilan_karti( $id ) {
 		</div>
 		<div class="ic">
 			<div class="fiyat"><?php echo esc_html( cyt_fiyat( $id ) ); ?></div>
-			<h3><?php echo esc_html( get_the_title( $id ) ); ?></h3>
+			<<?php echo is_front_page() ? 'h3' : 'h2'; ?>><?php echo esc_html( get_the_title( $id ) ); ?></<?php echo is_front_page() ? 'h3' : 'h2'; ?>>
 			<p class="yer"><?php echo esc_html( cyt_yer( $id ) ); ?></p>
 			<p class="ozet"><?php echo esc_html( implode( '  •  ', $ozet ) ); ?></p>
 		</div>
