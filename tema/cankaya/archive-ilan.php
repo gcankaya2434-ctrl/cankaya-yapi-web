@@ -2,19 +2,24 @@
 defined( 'ABSPATH' ) || exit;
 get_header();
 global $wp_query;
-$baslik = 'İlanlar';
-foreach ( array( 'islem' => cyt_get( 'islem' ), 'emlak_turu' => cyt_get( 'emlak_turu' ) ) as $tax => $slug ) {
-	$t = $slug ? get_term_by( 'slug', $slug, $tax ) : null;
-	if ( $t ) {
-		$baslik = 'İlanlar' === $baslik ? $t->name : $baslik . ' ' . $t->name;
+$baslik = '';
+if ( is_tax() ) {
+	$baslik = single_term_title( '', false );
+} else {
+	foreach ( array( 'islem', 'emlak_turu' ) as $tax ) {
+		$t = cyt_get( $tax ) ? get_term_by( 'slug', cyt_get( $tax ), $tax ) : null;
+		if ( $t ) {
+			$baslik .= ( $baslik ? ' ' : '' ) . $t->name;
+		}
 	}
 }
+cyt_sayfa_basligi( $baslik ? $baslik . ' İlanları' : 'İlanlar' );
 ?>
-<div class="kap sayfa-bas"><h1><?php echo esc_html( $baslik ); ?></h1><p class="yer"><?php echo (int) $wp_query->found_posts; ?> ilan</p></div>
-<div class="kap" style="padding-top:60px"><?php cyt_arama(); ?></div>
 <section class="bolum"><div class="kap">
+	<?php cyt_arama(); ?>
+	<h2 class="sonuc-sayisi"><?php echo (int) $wp_query->found_posts; ?> ilan</h2>
 	<?php if ( have_posts() ) : ?>
-		<div class="izgara">
+		<div class="izgara dortlu-izgara">
 			<?php
 			while ( have_posts() ) {
 				the_post();

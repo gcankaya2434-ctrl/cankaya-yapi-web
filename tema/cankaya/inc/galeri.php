@@ -27,6 +27,30 @@ function cyt_kare( $foto, $baslik, $sira, $veri = '' ) {
 	);
 }
 
+/** Panelde proje eklenene kadar gösterilen, firmanın kendi üç boyutlu bina görselleri. */
+function cyt_bina_galerisi( $sinir = 8 ) {
+	$kareler = array(
+		'on-gunduz'   => 'Önden görünüm, gündüz',
+		'sag-gunduz'  => 'Sağdan görünüm, gündüz',
+		'sol-aksam'   => 'Soldan görünüm, akşam',
+		'on-aksam'    => 'Önden görünüm, akşam',
+		'sol-gunduz'  => 'Soldan görünüm, gündüz',
+		'sag-aksam'   => 'Sağdan görünüm, akşam',
+		'arka-gunduz' => 'Diğer cepheden görünüm, gündüz',
+		'arka-aksam'  => 'Diğer cepheden görünüm, akşam',
+	);
+	$yol     = get_template_directory_uri() . '/assets/galeri/';
+	echo '<div class="galeri-izgara bina-galerisi">';
+	foreach ( array_slice( $kareler, 0, $sinir, true ) as $dosya => $ad ) {
+		printf(
+			'<a class="kare" href="%1$s.webp" data-baslik="%2$s"><img src="%1$s-k.webp" alt="Çankaya İnşaat yazılı bina: %2$s" width="640" height="357" loading="lazy"></a>',
+			esc_url( $yol . $dosya ),
+			esc_attr( $ad )
+		);
+	}
+	echo '</div>';
+}
+
 function cyt_projeler( $adet ) {
 	return post_type_exists( 'proje' ) ? get_posts( array( 'post_type' => 'proje', 'numberposts' => $adet ) ) : array();
 }
@@ -35,14 +59,13 @@ function cyt_proje_karti( $proje ) {
 	$foto  = cyt_fotograflar( $proje->ID );
 	$durum = cyt_terim( $proje->ID, 'durum' );
 	$konum = get_post_meta( $proje->ID, 'cy_konum', true );
-	$h     = is_front_page() ? 'h3' : 'h2';
 	?>
-	<a class="kart" href="<?php echo esc_url( get_permalink( $proje ) ); ?>">
+	<a class="kart proje-karti" href="<?php echo esc_url( get_permalink( $proje ) ); ?>">
 		<div class="foto"><?php echo $foto ? wp_get_attachment_image( $foto[0], 'medium_large' ) : 'Çankaya İnşaat'; ?>
 			<?php if ( $durum ) : ?><span class="rozet"><?php echo esc_html( $durum->name ); ?></span><?php endif; ?>
 		</div>
 		<div class="ic">
-			<<?php echo esc_attr( $h ); ?>><?php echo esc_html( get_the_title( $proje ) ); ?></<?php echo esc_attr( $h ); ?>>
+			<h3><?php echo esc_html( get_the_title( $proje ) ); ?></h3>
 			<?php if ( $konum ) : ?><p class="yer"><?php echo esc_html( $konum ); ?></p><?php endif; ?>
 		</div>
 	</a>

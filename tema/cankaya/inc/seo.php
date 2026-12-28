@@ -10,7 +10,7 @@ function cyt_seo_eklentisi() {
 
 /** Filtreli arama ve site içi arama sonuçları dizine girmez; bağlantıları izlenir. */
 add_filter( 'wp_robots', function ( $r ) {
-	$filtreli = is_post_type_archive( 'ilan' ) && ( cyt_get( 'islem' ) || cyt_get( 'emlak_turu' ) || cyt_get( 'mahalle' ) || cyt_get( 'ust' ) );
+	$filtreli = is_post_type_archive( 'ilan' ) && cyt_filtreli();
 	if ( $filtreli || is_search() ) {
 		$r['noindex'] = true;
 		$r['follow']  = true;
@@ -32,6 +32,15 @@ function cyt_aciklama() {
 	}
 	if ( is_page( 'iletisim' ) ) {
 		return 'Çankaya Gayrimenkul İnşaat iletişim: ' . CYT_TEL_YAZI . ', ' . CYT_ADRES . '. ' . CYT_SAAT . '.';
+	}
+	if ( is_page( 'hakkimizda' ) ) {
+		return 'Çankaya Gayrimenkul İnşaat hakkında: Meram Konya’da inşaat, arsa, satış, alım ve kiralama.';
+	}
+	if ( is_page( 'mulk-sat' ) ) {
+		return 'Meram Konya’da evinizi, dükkanınızı veya arsanızı satmak için bilgi bırakın. ' . CYT_TEL_YAZI;
+	}
+	if ( is_page( 'sss' ) ) {
+		return 'Çankaya Gayrimenkul İnşaat hakkında sık sorulan sorular.';
 	}
 	if ( is_page( 'galeri' ) ) {
 		return 'Çankaya Gayrimenkul İnşaat proje fotoğrafları, Meram Konya.';
@@ -71,7 +80,7 @@ add_action( 'wp_head', function () {
 	// Tekil sayfalarda WordPress canonical ekler; liste sayfaları için biz ekleriz.
 	if ( ! is_singular() ) {
 		$url = '';
-		if ( is_post_type_archive( 'ilan' ) && ! cyt_get( 'islem' ) && ! cyt_get( 'emlak_turu' ) && ! cyt_get( 'mahalle' ) && ! cyt_get( 'ust' ) ) {
+		if ( is_post_type_archive( 'ilan' ) && ! cyt_filtreli() ) {
 			$url = get_post_type_archive_link( 'ilan' );
 		} elseif ( is_post_type_archive( 'proje' ) ) {
 			$url = get_post_type_archive_link( 'proje' );
@@ -86,6 +95,7 @@ add_action( 'wp_head', function () {
 		}
 	}
 	$gorsel = is_singular() ? get_the_post_thumbnail_url( null, 'large' ) : '';
+	$gorsel = $gorsel ? $gorsel : get_template_directory_uri() . '/assets/paylasim.jpg';
 	foreach ( array(
 		'og:locale'      => 'tr_TR',
 		'og:site_name'   => get_bloginfo( 'name' ),

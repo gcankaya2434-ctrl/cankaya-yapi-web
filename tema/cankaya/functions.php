@@ -7,10 +7,13 @@ const CYT_TEL_YAZI = '0555 677 40 30';
 const CYT_ADRES    = 'Alakova Mah. Çamlıca Cd. No:34/c, Meram / Konya';
 const CYT_SAAT     = 'Her gün 09.00 - 19.00';
 
+require get_template_directory() . '/inc/simge.php';
 require get_template_directory() . '/inc/ilan.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/sosyal.php';
 require get_template_directory() . '/inc/galeri.php';
+require get_template_directory() . '/inc/ayar.php';
+require get_template_directory() . '/inc/bolumler.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -22,7 +25,7 @@ add_action( 'after_setup_theme', function () {
 	add_editor_style( 'editor.css' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'custom-logo', array( 'height' => 120, 'width' => 320, 'flex-width' => true, 'flex-height' => true ) );
-	add_theme_support( 'custom-header', array( 'width' => 1920, 'height' => 800, 'header-text' => false ) );
+	add_theme_support( 'custom-header', array( 'width' => 1200, 'height' => 960, 'header-text' => false ) );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 	// Eklenti, ilan bilgi tablosunu kendisi eklemesin; tema gösteriyor.
 	add_theme_support( 'cankaya-ilan-sablon' );
@@ -34,24 +37,56 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'cankaya', get_template_directory_uri() . '/tema.js', array(), wp_get_theme()->get( 'Version' ), true );
 } );
 
-/** İlk etkinleştirmede Ana Sayfa, Blog, İnşaat ve İletişim sayfalarını oluşturur. Var olana dokunmaz. */
-add_action( 'after_switch_theme', function () {
-	$id = array();
-	foreach ( array( 'ana-sayfa' => 'Ana Sayfa', 'blog' => 'Blog', 'insaat' => 'İnşaat', 'galeri' => 'Galeri', 'iletisim' => 'İletişim' ) as $slug => $ad ) {
-		$sayfa       = get_page_by_path( $slug );
-		$id[ $slug ] = $sayfa ? $sayfa->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $ad, 'post_name' => $slug ) );
+/**
+ * Eksik sayfaları oluşturur. Her sayfa bir kez denenir; sonradan silinen sayfa geri gelmez.
+ */
+function cyt_sayfalari_olustur() {
+	$sayfalar = array(
+		'ana-sayfa'  => 'Ana Sayfa',
+		'blog'       => 'Blog',
+		'hakkimizda' => 'Hakkımızda',
+		'insaat'     => 'İnşaat',
+		'galeri'     => 'Galeri',
+		'mulk-sat'   => 'Mülkünüzü Satalım',
+		'sss'        => 'Sık Sorulan Sorular',
+		'iletisim'   => 'İletişim',
+	);
+	$denenen = (array) get_option( 'cyt_sayfalar', array() );
+	$id      = array();
+	foreach ( $sayfalar as $slug => $ad ) {
+		$sayfa = get_page_by_path( $slug );
+		if ( $sayfa ) {
+			$id[ $slug ] = $sayfa->ID;
+		} elseif ( ! in_array( $slug, $denenen, true ) ) {
+			$id[ $slug ] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $ad, 'post_name' => $slug ) );
+		}
+		$denenen[] = $slug;
 	}
-	if ( 'page' !== get_option( 'show_on_front' ) ) {
+	update_option( 'cyt_sayfalar', array_values( array_unique( $denenen ) ), false );
+	if ( 'page' !== get_option( 'show_on_front' ) && isset( $id['ana-sayfa'], $id['blog'] ) ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $id['ana-sayfa'] );
 		update_option( 'page_for_posts', $id['blog'] );
 	}
+}
+
+add_action( 'after_switch_theme', function () {
+	cyt_sayfalari_olustur();
 	// Okunaklı adresler: yalnız hiç ayarlanmamışsa.
 	if ( ! get_option( 'permalink_structure' ) ) {
 		global $wp_rewrite;
 		$wp_rewrite->set_permalink_structure( '/%postname%/' );
 	}
 	flush_rewrite_rules();
+} );
+
+// Tema güncellenince (yeni zip yüklenince) etkinleştirme çalışmaz; yeni sayfalar panelde bir kez oluşturulur.
+add_action( 'admin_init', function () {
+	$surum = wp_get_theme()->get( 'Version' );
+	if ( get_option( 'cyt_surum' ) !== $surum && current_user_can( 'publish_pages' ) ) {
+		cyt_sayfalari_olustur();
+		update_option( 'cyt_surum', $surum );
+	}
 } );
 
 function cyt_wa( $mesaj ) {
@@ -68,61 +103,66 @@ function cyt_terim_adres( $tax, $slug ) {
 	return $l && ! is_wp_error( $l ) ? $l : cyt_ilan_adres( array( $tax => $slug ) );
 }
 
-/** Menü atanmadıysa gösterilecek menü. */
+function cyt_blog_adres() {
+	$blog = (int) get_option( 'page_for_posts' );
+	return $blog ? get_permalink( $blog ) : cyt_sayfa( 'blog' );
+}
+
+function cyt_proje_adres() {
+	return post_type_exists( 'proje' ) ? (string) get_post_type_archive_link( 'proje' ) : cyt_sayfa( 'insaat' );
+}
+
+/** Menü atanmadıysa gösterilecek menü: başlık => [ adres, alt öğeler ] */
 function cyt_menu() {
 	if ( has_nav_menu( 'ana' ) ) {
 		wp_nav_menu( array( 'theme_location' => 'ana', 'container' => false, 'menu_class' => 'menu' ) );
 		return;
 	}
-	$blog = (int) get_option( 'page_for_posts' );
-	$ogeler = array( 'İnşaat' => cyt_sayfa( 'insaat' ) );
+	$insaat = array( 'İnşaat' => cyt_sayfa( 'insaat' ) );
 	if ( post_type_exists( 'proje' ) ) {
-		$ogeler['Projeler'] = (string) get_post_type_archive_link( 'proje' );
-		$ogeler['Galeri']   = cyt_sayfa( 'galeri' );
+		$insaat['Projeler'] = cyt_proje_adres();
+		$insaat['Galeri']   = cyt_sayfa( 'galeri' );
 	}
-	$ogeler += array(
-		'Satılık'  => cyt_terim_adres( 'islem', 'satilik' ),
-		'Kiralık'  => cyt_terim_adres( 'islem', 'kiralik' ),
-		'Arsa'     => cyt_terim_adres( 'emlak_turu', 'arsa' ),
-		'Blog'     => $blog ? get_permalink( $blog ) : cyt_sayfa( 'blog' ),
-		'İletişim' => cyt_sayfa( 'iletisim' ),
+	$ogeler = array(
+		'Ana Sayfa'  => array( home_url( '/' ), array() ),
+		'Hakkımızda' => array( cyt_sayfa( 'hakkimizda' ), array() ),
+		'İlanlar'    => array(
+			cyt_ilan_adres(),
+			array(
+				'Satılık' => cyt_terim_adres( 'islem', 'satilik' ),
+				'Kiralık' => cyt_terim_adres( 'islem', 'kiralik' ),
+				'Daire'   => cyt_terim_adres( 'emlak_turu', 'daire' ),
+				'Dükkan'  => cyt_terim_adres( 'emlak_turu', 'dukkan' ),
+				'Arsa'    => cyt_terim_adres( 'emlak_turu', 'arsa' ),
+			),
+		),
+		'İnşaat'     => array( cyt_sayfa( 'insaat' ), $insaat ),
+		'Blog'       => array( cyt_blog_adres(), array() ),
+		'İletişim'   => array(
+			cyt_sayfa( 'iletisim' ),
+			array(
+				'İletişim'            => cyt_sayfa( 'iletisim' ),
+				'Mülkünüzü Satalım'         => cyt_sayfa( 'mulk-sat' ),
+				'Sık Sorulan Sorular' => cyt_sayfa( 'sss' ),
+			),
+		),
 	);
+	$simdi = home_url( isset( $_SERVER['REQUEST_URI'] ) ? (string) strtok( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), '?' ) : '/' );
+	$li    = function ( $ad, $url, $alt = '' ) use ( $simdi ) {
+		printf( '<li%s><a href="%s"%s>%s</a>', $alt ? ' class="menu-item-has-children"' : '', esc_url( $url ), untrailingslashit( $url ) === untrailingslashit( $simdi ) ? ' aria-current="page"' : '', esc_html( $ad ) );
+	};
 	echo '<ul class="menu">';
-	foreach ( $ogeler as $ad => $url ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $ad ) );
+	foreach ( $ogeler as $ad => $o ) {
+		$li( $ad, $o[0], $o[1] );
+		if ( $o[1] ) {
+			echo '<ul class="sub-menu">';
+			foreach ( $o[1] as $alt_ad => $url ) {
+				$li( $alt_ad, $url );
+				echo '</li>';
+			}
+			echo '</ul>';
+		}
+		echo '</li>';
 	}
 	echo '</ul>';
-}
-
-function cyt_iletisim_blogu() {
-	?>
-	<div class="iki">
-		<div>
-			<h2>Ofisimize bekleriz</h2>
-			<ul class="bilgi-liste">
-				<li><strong>Adres:</strong> <?php echo esc_html( CYT_ADRES ); ?></li>
-				<li><strong>Telefon:</strong> <a href="tel:<?php echo esc_attr( CYT_TEL ); ?>"><?php echo esc_html( CYT_TEL_YAZI ); ?></a></li>
-				<li><strong>Çalışma saatleri:</strong> <?php echo esc_html( CYT_SAAT ); ?></li>
-			</ul>
-			<div class="dugmeler">
-				<a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, bilgi almak istiyorum.' ) ); ?>">WhatsApp'tan yaz</a>
-				<a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode( CYT_ADRES ); ?>">Yol tarifi al</a>
-			</div>
-		</div>
-		<iframe title="Ofis konumu" loading="lazy" src="https://www.google.com/maps?q=<?php echo rawurlencode( CYT_ADRES ); ?>&amp;output=embed"></iframe>
-	</div>
-	<?php
-}
-
-function cyt_yazi_karti() {
-	?>
-	<a <?php post_class( 'kart' ); ?> href="<?php the_permalink(); ?>">
-		<div class="foto"><?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'medium_large' ) : 'Çankaya Blog'; ?></div>
-		<div class="ic">
-			<p class="yer"><?php echo esc_html( get_the_date() ); ?></p>
-			<<?php echo is_front_page() ? 'h3' : 'h2'; ?>><?php the_title(); ?></<?php echo is_front_page() ? 'h3' : 'h2'; ?>>
-			<p class="ozet"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 18 ) ); ?></p>
-		</div>
-	</a>
-	<?php
 }

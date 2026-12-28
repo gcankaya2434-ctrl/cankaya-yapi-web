@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 get_header();
-$kareler = array();
+$kareler  = array();
 $projeler = cyt_projeler( 100 );
 foreach ( $projeler as $p ) {
 	$durum = cyt_terim( $p->ID, 'durum' );
@@ -9,12 +9,12 @@ foreach ( $projeler as $p ) {
 		$kareler[] = array( $f, get_the_title( $p ), $sira + 1, $p->ID, $durum ? $durum->slug : '' );
 	}
 }
+cyt_sayfa_basligi( single_post_title( '', false ) );
 ?>
-<div class="giris kucuk"><div class="kap"><h1><?php single_post_title(); ?></h1></div></div>
 <section class="bolum"><div class="kap">
 	<?php if ( $kareler ) : ?>
 		<div class="suzgec" hidden>
-			<div class="cipler" role="group" aria-label="Proje durumu">
+			<div class="sekmeler" role="group" aria-label="Proje durumu">
 				<button type="button" data-durum="" aria-pressed="true">Tümü</button>
 				<?php
 				$durumlar = get_terms( array( 'taxonomy' => 'durum' ) );
@@ -41,7 +41,8 @@ foreach ( $projeler as $p ) {
 			?>
 		</div>
 	<?php else : ?>
-		<div class="bos">Fotoğraflar hazırlanıyor.</div>
+		<div class="orta"><?php cyt_baslik( 'Galeri', 'Çankaya İnşaat’tan görünümler', 'Üç boyutlu bina görselleri. Büyütmek için dokunun.' ); ?></div>
+		<?php cyt_bina_galerisi(); ?>
 	<?php endif; ?>
 	<?php
 	while ( have_posts() ) {

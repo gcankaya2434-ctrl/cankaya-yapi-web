@@ -5,14 +5,41 @@
     "color": {
       "defaultPalette": false,
       "palette": [
-        { "slug": "turuncu", "name": "Turuncu", "color": "#ef6c00" },
-        { "slug": "koyu-turuncu", "name": "Koyu turuncu", "color": "#a34700" },
-        { "slug": "kahve", "name": "Kahve", "color": "#5b3822" },
-        { "slug": "siyah", "name": "Siyah", "color": "#15100d" },
-        { "slug": "gri", "name": "Açık gri", "color": "#f5eee7" },
-        { "slug": "beyaz", "name": "Beyaz", "color": "#ffffff" }
+        {
+          "slug": "turuncu",
+          "name": "Turuncu",
+          "color": "#ef6c00"
+        },
+        {
+          "slug": "koyu-turuncu",
+          "name": "Koyu turuncu",
+          "color": "#a34700"
+        },
+        {
+          "slug": "kahve",
+          "name": "Kahve",
+          "color": "#935c38"
+        },
+        {
+          "slug": "siyah",
+          "name": "Siyah",
+          "color": "#171411"
+        },
+        {
+          "slug": "gri",
+          "name": "Açık gri",
+          "color": "#f7f3ef"
+        },
+        {
+          "slug": "beyaz",
+          "name": "Beyaz",
+          "color": "#ffffff"
+        }
       ]
     },
-    "layout": { "contentSize": "728px", "wideSize": "1160px" }
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1240px"
+    }
   }
 }

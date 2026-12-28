@@ -2,127 +2,110 @@
 defined( 'ABSPATH' ) || exit;
 get_header();
 $gorsel = get_header_image();
+$adet   = post_type_exists( 'ilan' ) ? (int) wp_count_posts( 'ilan' )->publish : 0;
 ?>
-<div class="vitrin<?php echo $gorsel ? ' gorsel' : ''; ?>"<?php if ( $gorsel ) : ?> style="background-image:linear-gradient(90deg,rgba(21,16,13,.92),rgba(46,28,17,.55)),url('<?php echo esc_url( $gorsel ); ?>')"<?php endif; ?>>
-	<div class="kap">
-		<p class="ust-yazi">Çankaya Gayrimenkul İnşaat</p>
-		<h1>İnşaatta ve emlakta Konya’da yanınızdayız</h1>
-		<p class="alt-yazi">İnşaat, arsa, satış, alım ve kiralama. Meram Alakova’daki ofisimizden.</p>
-		<div class="dugmeler">
-			<a class="btn btn-t" href="<?php echo esc_url( post_type_exists( 'proje' ) ? (string) get_post_type_archive_link( 'proje' ) : cyt_sayfa( 'insaat' ) ); ?>">Projelerimiz</a>
-			<a class="btn btn-c" href="<?php echo esc_url( cyt_sayfa( 'iletisim' ) ); ?>">Bize ulaşın</a>
-		</div>
+<div class="vitrin"><div class="kap">
+	<div class="vitrin-yazi">
+		<p class="kicker"><?php cyt_ciz( 'ev' ); ?>Çankaya Gayrimenkul İnşaat’a hoş geldiniz</p>
+		<h1>Gayrimenkul ve <em>inşaatta</em> 1997’den bugüne yanınızdayız</h1>
+		<p>Arsa, daire ve dükkan alım satımı, kiralama ve inşaat alanlarında insan odaklı hizmet sunuyoruz.</p>
+		<?php
+		$rakamlar = array();
+		foreach ( array( 1 => 'daire', 2 => 'saat', 3 => 'insaat' ) as $i => $simge ) {
+			$sayi = cyt_ayar( "rakam{$i}_sayi" );
+			if ( '' !== $sayi ) {
+				$rakamlar[] = array( $simge, $sayi, cyt_ayar( "rakam{$i}_yazi" ) );
+			}
+		}
+		if ( $rakamlar ) :
+			?>
+			<ul class="rakamlar">
+				<?php foreach ( $rakamlar as $r ) : ?>
+					<li><?php cyt_ciz( $r[0] ); ?><strong><?php echo esc_html( $r[1] ); ?></strong><?php echo esc_html( $r[2] ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+		<?php else : ?>
+			<div class="dugmeler">
+				<a class="btn btn-k" href="<?php echo esc_url( cyt_ilan_adres() ); ?>">İlanlara bakın</a>
+				<a class="btn btn-ac" href="<?php echo esc_url( cyt_proje_adres() ); ?>">Projelerimiz</a>
+			</div>
+		<?php endif; ?>
 	</div>
-</div>
-
-<nav class="kap hizmet" aria-label="Emlak">
-	<?php
-	$kisayol = array(
-		'Satılık' => array( cyt_terim_adres( 'islem', 'satilik' ), 'M4 11 12 4l8 7v9H4zM10 20v-5h4v5' ),
-		'Kiralık' => array( cyt_terim_adres( 'islem', 'kiralik' ), 'M14 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM10.500 12.500 4 19v2h4v-2h2v-2h2l1.500-1.500' ),
-		'Arsa'    => array( cyt_terim_adres( 'emlak_turu', 'arsa' ), 'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13' ),
-		'Daire'   => array( cyt_terim_adres( 'emlak_turu', 'daire' ), 'M5 21V3h14v18M3 21h18M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2' ),
-		'Dükkan'  => array( cyt_terim_adres( 'emlak_turu', 'dukkan' ), 'M4 10v11h16V10M3 10l2-6h14l2 6zM9 21v-6h6v6' ),
-	);
-	foreach ( $kisayol as $ad => $k ) {
-		printf( '<a href="%s"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="%s"/></svg>%s</a>', esc_url( $k[0] ), esc_attr( $k[1] ), esc_html( $ad ) );
-	}
-	?>
-</nav>
-<div class="kap arama-kutu"><?php cyt_arama(); ?></div>
-
-<section class="bolum insaat-bant"><div class="kap">
-	<div>
-		<p class="ust-yazi">İnşaat</p>
-		<h2>Arsanız veya inşaat düşünceniz için görüşelim</h2>
+	<div class="vitrin-resim">
+		<?php if ( $gorsel ) : ?>
+			<img src="<?php echo esc_url( $gorsel ); ?>" alt="" width="1200" height="960" fetchpriority="high">
+		<?php else : ?>
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/bina.webp' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/bina-k.webp' ); ?> 720w, <?php echo esc_url( get_template_directory_uri() . '/assets/bina.webp' ); ?> 1280w" sizes="(max-width:960px) 100vw, 620px" alt="Çankaya İnşaat yazılı, altı dükkan üstü konut bina" width="1280" height="1024" fetchpriority="high">
+		<?php endif; ?>
 	</div>
-	<div class="dugmeler">
-		<a class="btn btn-t" href="<?php echo esc_url( cyt_wa( 'Merhaba, inşaat hakkında görüşmek istiyorum.' ) ); ?>">WhatsApp'tan yazın</a>
-		<a class="btn btn-c" href="<?php echo esc_url( cyt_sayfa( 'insaat' ) ); ?>">İnşaat sayfası</a>
-	</div>
-</div></section>
+</div></div>
+<div class="arama-alani"><div class="kap">
+	<p class="arama-ust"><span aria-hidden="true">♥</span> <?php echo $adet ? 'Yayında ' . (int) $adet . ' ilanımız var.' : 'Aradığınız mülkü bize yazın, yardımcı olalım.'; ?></p>
+	<?php cyt_arama(); ?>
+</div></div>
 
 <?php
-$projeler = cyt_projeler( 3 );
-if ( $projeler ) :
+cyt_kategoriler();
+
+$one = cyt_ilanlar( array( 'numberposts' => 4, 'meta_key' => 'cy_one_cikan', 'meta_value' => '1' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+if ( $one ) :
 	?>
 	<section class="bolum"><div class="kap">
-		<div class="baslik"><h2>Projelerimiz</h2><a href="<?php echo esc_url( (string) get_post_type_archive_link( 'proje' ) ); ?>">Tüm projeler</a></div>
-		<div class="izgara"><?php array_map( 'cyt_proje_karti', $projeler ); ?></div>
+		<div class="orta"><?php cyt_baslik( 'İlanlarımız', 'Öne çıkan ilanlar', 'Sizin için öne aldığımız ilanlar.' ); ?></div>
+		<div class="izgara dortlu-izgara"><?php array_map( 'cyt_ilan_karti', $one ); ?></div>
 	</div></section>
 	<?php
 endif;
 
-$kareler = array();
-foreach ( cyt_projeler( 8 ) as $p ) {
-	foreach ( array_slice( cyt_fotograflar( $p->ID ), 0, 3 ) as $sira => $f ) {
-		$kareler[] = array( $f, get_the_title( $p ), $sira + 1 );
-	}
-}
-if ( $kareler ) :
-	?>
-	<section class="bolum gri"><div class="kap">
-		<div class="baslik"><h2>Galeri</h2><a href="<?php echo esc_url( cyt_sayfa( 'galeri' ) ); ?>">Tüm fotoğraflar</a></div>
-		<div class="galeri-izgara serit-galeri">
-			<?php
-			foreach ( array_slice( $kareler, 0, 8 ) as $k ) {
-				cyt_kare( $k[0], $k[1], $k[2] );
-			}
-			?>
-		</div>
-	</div></section>
-<?php endif; ?>
+cyt_bolgeler();
+cyt_bolum_hakkimizda();
 
+$ilanlar = cyt_ilanlar();
+?>
 <section class="bolum"><div class="kap">
-	<div class="baslik"><h2>Güncel ilanlar</h2><a href="<?php echo esc_url( cyt_ilan_adres() ); ?>">Tüm ilanlar</a></div>
-	<?php
-	$ilanlar = post_type_exists( 'ilan' ) ? get_posts( array( 'post_type' => 'ilan', 'numberposts' => 6, 'fields' => 'ids' ) ) : array();
-	if ( $ilanlar ) {
-		echo '<div class="izgara">';
-		array_map( 'cyt_ilan_karti', $ilanlar );
-		echo '</div>';
-	} else {
-		echo '<div class="bos">İlanlarımız hazırlanıyor. Aradığınız mülkü bize yazın, yardımcı olalım.</div>';
-	}
-	?>
-</div></section>
-
-<section class="bolum gri"><div class="kap">
-	<h2>Size nasıl yardımcı olalım?</h2>
-	<div class="niyet">
-		<?php
-		$niyetler = array(
-			'Satın almak istiyorum' => array( 'Bütçenizi ve istediğiniz bölgeyi yazın.', 'Merhaba, satın almak istiyorum.' ),
-			'Satmak istiyorum'      => array( 'Eviniz, dükkanınız veya arsanız için yazın.', 'Merhaba, mülkümü satmak istiyorum.' ),
-			'Kiralamak istiyorum'   => array( 'Aradığınız yeri tarif edin.', 'Merhaba, kiralık yer arıyorum.' ),
-			'Kiraya vermek istiyorum' => array( 'Eviniz veya dükkanınız için yazın.', 'Merhaba, mülkümü kiraya vermek istiyorum.' ),
-		);
-		foreach ( $niyetler as $ad => $n ) {
-			printf( '<a href="%s">%s<span>%s</span></a>', esc_url( cyt_wa( $n[1] ) ), esc_html( $ad ), esc_html( $n[0] ) );
-		}
-		?>
+	<div class="bas-sag">
+		<?php cyt_baslik( 'İlanlarımız', 'Güncel ilanlar', 'En son eklenen satılık ve kiralık ilanlar.' ); ?>
+		<?php if ( $ilanlar ) : ?>
+			<div class="sekmeler" role="group" aria-label="İlanları süz" hidden>
+				<button type="button" data-islem="" aria-pressed="true">Tümü</button>
+				<button type="button" data-islem="satilik" aria-pressed="false">Satılık</button>
+				<button type="button" data-islem="kiralik" aria-pressed="false">Kiralık</button>
+			</div>
+		<?php endif; ?>
 	</div>
+	<?php if ( $ilanlar ) : ?>
+		<div class="izgara dortlu-izgara" id="guncel"><?php array_map( 'cyt_ilan_karti', $ilanlar ); ?></div>
+		<p class="orta"><button type="button" class="btn btn-c daha" hidden>Daha fazla göster</button> <a class="btn btn-c" href="<?php echo esc_url( cyt_ilan_adres() ); ?>">Tüm ilanlar</a></p>
+		<p class="bos yok" hidden>Bu bölümde şu an ilan yok.</p>
+	<?php else : ?>
+		<div class="bos"><p>İlanlarımız hazırlanıyor. Aradığınız mülkü bize yazın, yardımcı olalım.</p><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, mülk arıyorum.' ) ); ?>">WhatsApp’tan yazın</a></div>
+	<?php endif; ?>
 </div></section>
 
 <?php
-$yazilar = new WP_Query( array( 'posts_per_page' => 3, 'ignore_sticky_posts' => true ) );
-if ( $yazilar->have_posts() ) :
-	$blog = (int) get_option( 'page_for_posts' );
+$projeler = cyt_projeler( 4 );
+if ( $projeler ) :
 	?>
 	<section class="bolum"><div class="kap">
-		<div class="baslik"><h2>Blog</h2><?php if ( $blog ) : ?><a href="<?php echo esc_url( get_permalink( $blog ) ); ?>">Tüm yazılar</a><?php endif; ?></div>
-		<div class="izgara">
-			<?php
-			while ( $yazilar->have_posts() ) {
-				$yazilar->the_post();
-				cyt_yazi_karti();
-			}
-			wp_reset_postdata();
-			?>
-		</div>
+		<div class="orta"><?php cyt_baslik( 'İnşaat', 'Projelerimiz', 'Devam eden ve tamamlanan işlerimiz.' ); ?></div>
+		<div class="izgara dortlu-izgara"><?php array_map( 'cyt_proje_karti', $projeler ); ?></div>
+		<p class="orta"><a class="btn btn-c" href="<?php echo esc_url( cyt_proje_adres() ); ?>">Tüm projeler</a> <a class="btn btn-c" href="<?php echo esc_url( cyt_sayfa( 'galeri' ) ); ?>">Galeri</a></p>
 	</div></section>
-<?php endif; ?>
+<?php else : ?>
+	<section class="bolum"><div class="kap">
+		<div class="orta"><?php cyt_baslik( 'İnşaat', 'Çankaya İnşaat’tan görünümler', 'Üç boyutlu bina görselleri. Büyütmek için dokunun.' ); ?></div>
+		<?php cyt_bina_galerisi( 4 ); ?>
+		<p class="orta"><a class="btn btn-c" href="<?php echo esc_url( cyt_sayfa( 'galeri' ) ); ?>">Galeri</a> <a class="btn btn-c" href="<?php echo esc_url( cyt_sayfa( 'insaat' ) ); ?>">İnşaat</a></p>
+	</div></section>
+	<?php
+endif;
 
-<section class="bolum gri"><div class="kap"><?php cyt_iletisim_blogu(); ?></div></section>
-<?php
+cyt_bolum_hizmetler();
+cyt_bolum_neden();
+cyt_bolum_yorumlar();
+cyt_bolum_hesap();
+cyt_bolum_haber();
+cyt_bolum_ekip();
+cyt_bolum_yazilar();
+cyt_bolum_cagri();
 get_footer();

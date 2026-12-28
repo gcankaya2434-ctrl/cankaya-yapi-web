@@ -60,7 +60,7 @@ function cyt_sohbet() {
 	<nav class="hizli" aria-label="Hızlı iletişim">
 		<a class="btn btn-s" href="tel:<?php echo esc_attr( CYT_TEL ); ?>">Ara</a>
 		<details class="sohbet">
-			<summary class="btn btn-wa"><?php echo cyt_simge( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> WhatsApp</summary>
+			<summary class="btn btn-wa"><?php echo cyt_simge( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span>WhatsApp</span></summary>
 			<div class="panel">
 				<p class="panel-bas"><strong>Size nasıl yardımcı olalım?</strong></p>
 				<?php if ( ! $ilan ) : ?>

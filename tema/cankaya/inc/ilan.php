@@ -12,6 +12,20 @@ function cyt_get( $k ) {
 	return isset( $_GET[ $k ] ) && is_string( $_GET[ $k ] ) ? sanitize_text_field( wp_unslash( $_GET[ $k ] ) ) : '';
 }
 
+/** Arama formundaki alanlar (adres parametreleri). */
+function cyt_arama_alanlari() {
+	return array( 'islem', 'emlak_turu', 'mahalle', 'alt', 'ust', 'oda', 'banyo' );
+}
+
+function cyt_filtreli() {
+	foreach ( cyt_arama_alanlari() as $k ) {
+		if ( '' !== cyt_get( $k ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
 add_action( 'pre_get_posts', function ( $q ) {
 	if ( is_admin() || ! $q->is_main_query() || ! $q->is_post_type_archive( 'ilan' ) ) {
 		return;
@@ -20,23 +34,31 @@ add_action( 'pre_get_posts', function ( $q ) {
 	$meta = array();
 	$m    = cyt_get( 'mahalle' );
 	if ( '' !== $m ) {
-		$meta[] = array( 'key' => 'cy_mahalle', 'value' => $m, 'compare' => 'LIKE' );
+		$meta[] = array( 'key' => 'cy_mahalle', 'value' => $m );
 	}
-	$ust = (int) preg_replace( '/\D/', '', cyt_get( 'ust' ) );
-	if ( $ust ) {
-		$meta[] = array( 'key' => 'cy_fiyat', 'value' => $ust, 'compare' => '<=', 'type' => 'NUMERIC' );
+	foreach ( array(
+		'alt'   => array( 'cy_fiyat', '>=' ),
+		'ust'   => array( 'cy_fiyat', '<=' ),
+		'oda'   => array( 'cy_oda', '>=' ), // "3+1" sayıya çevrilirken 3 olur.
+		'banyo' => array( 'cy_banyo', '>=' ),
+	) as $k => $f ) {
+		$n = (int) preg_replace( '/\D/', '', cyt_get( $k ) );
+		if ( $n ) {
+			$meta[] = array( 'key' => $f[0], 'value' => $n, 'compare' => $f[1], 'type' => 'NUMERIC' );
+		}
 	}
 	if ( $meta ) {
 		$q->set( 'meta_query', $meta );
 	}
 } );
 
+function cyt_tl( $f ) {
+	return ctype_digit( $f ) ? number_format( (float) $f, 0, ',', '.' ) . ' TL' : $f;
+}
+
 function cyt_fiyat( $id ) {
 	$f = (string) get_post_meta( $id, 'cy_fiyat', true );
-	if ( '' === $f ) {
-		return 'Fiyat için arayın';
-	}
-	return ctype_digit( $f ) ? number_format( (float) $f, 0, ',', '.' ) . ' TL' : $f;
+	return '' === $f ? 'Fiyat için arayın' : cyt_tl( $f );
 }
 
 function cyt_terim( $id, $tax ) {
@@ -45,32 +67,93 @@ function cyt_terim( $id, $tax ) {
 }
 
 function cyt_yer( $id ) {
-	return implode( ' / ', array_filter( array( get_post_meta( $id, 'cy_ilce', true ), get_post_meta( $id, 'cy_mahalle', true ) ) ) );
+	return implode( ' / ', array_filter( array( get_post_meta( $id, 'cy_mahalle', true ), get_post_meta( $id, 'cy_ilce', true ) ) ) );
+}
+
+function cyt_ilanlar( $args = array() ) {
+	return post_type_exists( 'ilan' ) ? get_posts( $args + array( 'post_type' => 'ilan', 'numberposts' => 12, 'fields' => 'ids' ) ) : array();
+}
+
+/** Yayındaki ilanların mahalleleri: ad => [ adet, fotoğraflı bir ilan ] */
+function cyt_mahalleler() {
+	static $liste = null;
+	if ( null !== $liste ) {
+		return $liste;
+	}
+	$liste = array();
+	foreach ( cyt_ilanlar( array( 'numberposts' => 300 ) ) as $id ) {
+		$m = trim( (string) get_post_meta( $id, 'cy_mahalle', true ) );
+		if ( '' === $m ) {
+			continue;
+		}
+		if ( ! isset( $liste[ $m ] ) ) {
+			$liste[ $m ] = array( 0, 0 );
+		}
+		++$liste[ $m ][0];
+		if ( ! $liste[ $m ][1] && has_post_thumbnail( $id ) ) {
+			$liste[ $m ][1] = $id;
+		}
+	}
+	ksort( $liste );
+	return $liste;
 }
 
 function cyt_ilan_karti( $id ) {
 	$islem = cyt_terim( $id, 'islem' );
-	$alan  = get_post_meta( $id, 'cy_alan', true );
-	$ozet  = array_filter( array( get_post_meta( $id, 'cy_oda', true ), $alan ? $alan . ' m²' : '' ) );
+	$tur   = cyt_terim( $id, 'emlak_turu' );
+	$alan  = (string) get_post_meta( $id, 'cy_alan', true );
+	$eski  = (string) get_post_meta( $id, 'cy_eski_fiyat', true );
+	$kim   = (string) get_post_meta( $id, 'cy_danisman', true );
+	$ozet  = array_filter( array(
+		array( 'daire' === ( $tur->slug ?? '' ) ? 'daire' : ( 'arsa' === ( $tur->slug ?? '' ) ? 'arsa' : 'dukkan' ), $tur->name ?? '', 'Tür' ),
+		array( 'yatak', (string) get_post_meta( $id, 'cy_oda', true ), 'Oda' ),
+		array( 'banyo', (string) get_post_meta( $id, 'cy_banyo', true ), 'Banyo' ),
+		array( 'alan', $alan ? $alan . ' m²' : '', 'Alan' ),
+	), function ( $o ) {
+		return '' !== $o[1];
+	} );
 	?>
-	<a class="kart" href="<?php echo esc_url( get_permalink( $id ) ); ?>">
+	<a class="kart ilan-karti" href="<?php echo esc_url( get_permalink( $id ) ); ?>" data-islem="<?php echo esc_attr( $islem->slug ?? '' ); ?>">
 		<div class="foto">
-			<?php if ( $islem ) : ?><span class="rozet <?php echo esc_attr( $islem->slug ); ?>"><?php echo esc_html( $islem->name ); ?></span><?php endif; ?>
+			<?php if ( get_post_meta( $id, 'cy_one_cikan', true ) ) : ?><span class="rozet one">Öne çıkan</span><?php endif; ?>
+			<?php if ( $islem ) : ?><span class="rozet islem <?php echo esc_attr( $islem->slug ); ?>"><?php echo esc_html( $islem->name ); ?></span><?php endif; ?>
 			<?php echo has_post_thumbnail( $id ) ? get_the_post_thumbnail( $id, 'medium_large' ) : 'Fotoğraf eklenecek'; ?>
 		</div>
 		<div class="ic">
-			<div class="fiyat"><?php echo esc_html( cyt_fiyat( $id ) ); ?></div>
-			<<?php echo is_front_page() ? 'h3' : 'h2'; ?>><?php echo esc_html( get_the_title( $id ) ); ?></<?php echo is_front_page() ? 'h3' : 'h2'; ?>>
-			<p class="yer"><?php echo esc_html( cyt_yer( $id ) ); ?></p>
-			<p class="ozet"><?php echo esc_html( implode( '  •  ', $ozet ) ); ?></p>
+			<h3><?php echo esc_html( get_the_title( $id ) ); ?></h3>
+			<?php if ( cyt_yer( $id ) ) : ?><p class="yer"><?php cyt_ciz( 'konum' ); ?><?php echo esc_html( cyt_yer( $id ) ); ?></p><?php endif; ?>
+			<?php if ( $ozet ) : ?>
+				<ul class="ozellikler">
+					<?php foreach ( $ozet as $o ) : ?>
+						<li><?php cyt_ciz( $o[0] ); ?><span class="screen-reader-text"><?php echo esc_html( $o[2] ); ?>: </span><?php echo esc_html( $o[1] ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+			<div class="kart-alt">
+				<span class="fiyat"><?php echo esc_html( cyt_fiyat( $id ) ); ?><?php if ( $eski ) : ?> <del><?php echo esc_html( cyt_tl( $eski ) ); ?></del><?php endif; ?></span>
+				<?php if ( $kim ) : ?><span class="kim"><?php cyt_ciz( 'kisi' ); ?><?php echo esc_html( $kim ); ?></span><?php endif; ?>
+			</div>
 		</div>
 	</a>
 	<?php
 }
 
-function cyt_arama() {
+/** Arama kartı. $kimlik aynı sayfada iki form olursa etiketleri ayırır. */
+function cyt_arama( $kimlik = 'a' ) {
 	$islem = cyt_get( 'islem' ) ?: ( is_tax( 'islem' ) ? get_queried_object()->slug : '' );
-	$tur   = cyt_get( 'emlak_turu' );
+	$tur   = cyt_get( 'emlak_turu' ) ?: ( is_tax( 'emlak_turu' ) ? get_queried_object()->slug : '' );
+	$sec   = function ( $k, $etiket, $secenekler, $secili ) use ( $kimlik ) {
+		printf( '<div><label for="%1$s-%2$s">%3$s</label><select id="%1$s-%2$s" name="%2$s"><option value="">Hepsi</option>', esc_attr( $kimlik ), esc_attr( $k ), esc_html( $etiket ) );
+		foreach ( $secenekler as $v => $ad ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $v ), selected( (string) $secili, (string) $v, false ), esc_html( $ad ) );
+		}
+		echo '</select></div>';
+	};
+	$turler = array();
+	foreach ( taxonomy_exists( 'emlak_turu' ) ? get_terms( array( 'taxonomy' => 'emlak_turu', 'hide_empty' => false ) ) : array() as $t ) {
+		$turler[ $t->slug ] = $t->name;
+	}
+	$mahalleler = array_keys( cyt_mahalleler() );
 	?>
 	<form class="ara" action="<?php echo esc_url( cyt_ilan_adres() ); ?>" method="get" role="search" aria-label="İlan ara">
 		<?php
@@ -78,25 +161,17 @@ function cyt_arama() {
 		if ( ! get_option( 'permalink_structure' ) ) {
 			echo '<input type="hidden" name="post_type" value="ilan">';
 		}
+		$sec( 'islem', 'İşlem', array( 'satilik' => 'Satılık', 'kiralik' => 'Kiralık' ), $islem );
+		$sec( 'emlak_turu', 'Emlak türü', $turler, $tur );
+		$sec( 'mahalle', 'Mahalle', array_combine( $mahalleler, $mahalleler ), cyt_get( 'mahalle' ) );
 		?>
-		<div class="sekme">
-			<?php foreach ( array( '' => 'Tümü', 'satilik' => 'Satılık', 'kiralik' => 'Kiralık' ) as $v => $ad ) : ?>
-				<label><input type="radio" name="islem" value="<?php echo esc_attr( $v ); ?>" <?php checked( $islem, $v ); ?>><span><?php echo esc_html( $ad ); ?></span></label>
-			<?php endforeach; ?>
-		</div>
-		<div class="alanlar">
-			<div><label for="a-tur">Emlak türü</label><select id="a-tur" name="emlak_turu"><option value="">Hepsi</option>
-				<?php
-				$terimler = taxonomy_exists( 'emlak_turu' ) ? get_terms( array( 'taxonomy' => 'emlak_turu', 'hide_empty' => false ) ) : array();
-				foreach ( $terimler as $t ) {
-					printf( '<option value="%s" %s>%s</option>', esc_attr( $t->slug ), selected( $tur, $t->slug, false ), esc_html( $t->name ) );
-				}
-				?>
-			</select></div>
-			<div><label for="a-mah">Mahalle</label><input id="a-mah" name="mahalle" value="<?php echo esc_attr( cyt_get( 'mahalle' ) ); ?>" placeholder="Örn. Alakova"></div>
-			<div><label for="a-ust">En yüksek fiyat (TL)</label><input id="a-ust" name="ust" inputmode="numeric" value="<?php echo esc_attr( cyt_get( 'ust' ) ); ?>" placeholder="Sınır yok"></div>
-			<button class="btn btn-t" type="submit">İlan ara</button>
-		</div>
+		<div><label for="<?php echo esc_attr( $kimlik ); ?>-alt">En az fiyat (TL)</label><input id="<?php echo esc_attr( $kimlik ); ?>-alt" name="alt" inputmode="numeric" value="<?php echo esc_attr( cyt_get( 'alt' ) ); ?>" placeholder="Sınır yok"></div>
+		<div><label for="<?php echo esc_attr( $kimlik ); ?>-ust">En çok fiyat (TL)</label><input id="<?php echo esc_attr( $kimlik ); ?>-ust" name="ust" inputmode="numeric" value="<?php echo esc_attr( cyt_get( 'ust' ) ); ?>" placeholder="Sınır yok"></div>
+		<?php
+		$sec( 'oda', 'En az oda', array( 1 => '1+', 2 => '2+', 3 => '3+', 4 => '4+', 5 => '5+' ), cyt_get( 'oda' ) );
+		$sec( 'banyo', 'En az banyo', array( 1 => '1+', 2 => '2+', 3 => '3+' ), cyt_get( 'banyo' ) );
+		?>
+		<button class="btn btn-s" type="submit">İlan ara</button>
 	</form>
 	<?php
 }
