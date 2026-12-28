@@ -32,6 +32,10 @@
 	});
 
 	var azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	// Yeni görünen öğe kısa bir belirmeyle gelir; hareket istemeyen ziyaretçide doğrudan görünür.
+	var belirt = function (oge) {
+		if (!azHareket && oge.animate) oge.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+	};
 
 	// Kayan şeritler: oklar ve sayfa noktaları.
 	document.querySelectorAll('.kayar').forEach(function (k) {
@@ -82,7 +86,9 @@
 			Array.prototype.forEach.call(guncel.children, function (k) {
 				var uygun = !tur || k.dataset.islem === tur;
 				if (uygun) n++;
-				k.hidden = !uygun || n > sinir;
+				var gizli = !uygun || n > sinir;
+				if (k.hidden && !gizli) belirt(k);
+				k.hidden = gizli;
 			});
 			daha.hidden = n <= sinir;
 			yok.hidden = n > 0;
@@ -159,6 +165,7 @@
 			var n = 0;
 			kareler.forEach(function (k) {
 				var gorunur = (!durum || k.dataset.durum === durum) && (!proje.value || k.dataset.proje === proje.value);
+				if (k.hidden && gorunur) belirt(k);
 				k.hidden = !gorunur;
 				if (gorunur) n++;
 			});
@@ -192,10 +199,19 @@
 		var sira = 0;
 		var goster = function (i) {
 			sira = (i + liste.length) % liste.length;
-			resim.src = liste[sira].adres;
+			if (resim.getAttribute('src') !== liste[sira].adres) {
+				resim.style.opacity = 0; // Yeni fotoğraf inince belirir, eskisi yanlış yazıyla kalmaz.
+				resim.src = liste[sira].adres;
+			}
 			resim.alt = liste[sira].baslik + ', fotoğraf ' + (sira + 1);
 			altyazi.textContent = liste[sira].baslik + ' (' + (sira + 1) + ' / ' + liste.length + ')';
 		};
+		resim.addEventListener('load', function () {
+			resim.style.opacity = '';
+			belirt(resim);
+			if (liste.length > 1) new Image().src = liste[(sira + 1) % liste.length].adres; // Sıradaki hazır beklesin.
+		});
+		resim.addEventListener('error', function () { resim.style.opacity = ''; });
 		var isikAc = function (yeni, i) {
 			liste = yeni;
 			kutu.querySelector('.isik-once').hidden = kutu.querySelector('.isik-sonra').hidden = liste.length < 2;

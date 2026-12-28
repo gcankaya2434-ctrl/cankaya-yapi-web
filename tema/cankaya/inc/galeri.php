@@ -17,7 +17,8 @@ function cyt_fotograflar( $id ) {
 /** Tek galeri karesi. JavaScript yoksa bağlantı büyük fotoğrafı açar. */
 function cyt_kare( $foto, $baslik, $sira, $veri = '' ) {
 	$alt = trim( (string) get_post_meta( $foto, '_wp_attachment_image_alt', true ) );
-	$alt = $alt ? $alt : $baslik . ', fotoğraf ' . $sira;
+	$baslik = $alt ? $alt : $baslik; // Büyütünce altında görselin kendi açıklaması yazar.
+	$alt    = $alt ? $alt : $baslik . ', fotoğraf ' . $sira;
 	printf(
 		'<a class="kare" href="%s" data-baslik="%s" %s>%s</a>',
 		esc_url( (string) wp_get_attachment_image_url( $foto, 'full' ) ),
@@ -54,13 +55,26 @@ function cyt_bina_galerisi( $sinir = 8 ) {
 	echo '</div>';
 }
 
-/** Tek proje varken kart yerine projenin kendi görselleri gösterilir. */
-function cyt_tek_proje( $proje, $sinir ) {
-	echo '<div class="galeri-izgara bina-galerisi">';
-	foreach ( array_slice( cyt_fotograflar( $proje->ID ), 0, $sinir ) as $sira => $f ) {
-		cyt_kare( $f, get_the_title( $proje ), $sira + 1 );
+/**
+ * Projenin görsellerini gruplar halinde basar. Ortam kitaplığında "Altyazı"sı aynı olan görseller
+ * o başlık altında toplanır; altyazısızlar ilk gruptadır.
+ */
+function cyt_proje_gruplari( $proje, $ilk_baslik, $sinir = 100 ) {
+	$gruplar = array( '' => array() );
+	foreach ( cyt_fotograflar( $proje->ID ) as $f ) {
+		$gruplar[ trim( (string) wp_get_attachment_caption( $f ) ) ][] = $f;
 	}
-	echo '</div>';
+	foreach ( array_filter( $gruplar ) as $ad => $fotolar ) {
+		$baslik = '' === $ad ? $ilk_baslik : $ad;
+		if ( $baslik ) {
+			echo '<h2 class="ara-baslik">' . esc_html( $baslik ) . '</h2>';
+		}
+		echo '<div class="galeri-izgara bina-galerisi">';
+		foreach ( array_slice( $fotolar, 0, $sinir ) as $sira => $f ) {
+			cyt_kare( $f, get_the_title( $proje ), $sira + 1 );
+		}
+		echo '</div>';
+	}
 }
 
 /** Konum ve durum; tek projenin başlık altı yazısı. */

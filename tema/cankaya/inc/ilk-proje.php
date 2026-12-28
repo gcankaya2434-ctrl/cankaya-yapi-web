@@ -29,29 +29,61 @@ function cyt_ilk_proje() {
 	if ( is_array( $durum ) ) {
 		wp_set_object_terms( $proje, (int) $durum['term_id'], 'durum' );
 	}
-	$kimlik = array();
-	foreach ( cyt_bina_kareleri() as $dosya => $ad ) {
-		$id = cyt_gorsel_ekle( $dosya, 'Meram Alakova projemiz: ' . $ad, $proje );
-		if ( $id ) {
-			$kimlik[] = $id;
-		}
-	}
+	$kimlik = cyt_gorseller_ekle( cyt_bina_kareleri(), $proje, '' );
 	if ( $kimlik ) {
 		set_post_thumbnail( $proje, $kimlik[0] );
-		update_post_meta( $proje, 'cy_galeri', implode( ',', $kimlik ) );
 	}
 }
 add_action( 'admin_init', 'cyt_ilk_proje', 20 );
 
+/** Şantiye fotoğraflarını aynı projeye bir kez ekler; projesi önceki sürümde oluşmuş siteler de alır. */
+function cyt_yapim_ekle() {
+	if ( get_option( 'cyt_yapim' ) || ! post_type_exists( 'proje' ) || ! current_user_can( 'publish_pages' ) ) {
+		return;
+	}
+	update_option( 'cyt_yapim', 1, false );
+	$proje = get_posts( array( 'post_type' => 'proje', 'name' => 'meram-alakova', 'post_status' => 'any', 'numberposts' => 1 ) );
+	if ( $proje ) {
+		cyt_gorseller_ekle( cyt_yapim_kareleri(), $proje[0]->ID, 'Yapım aşamaları' );
+	}
+}
+add_action( 'admin_init', 'cyt_yapim_ekle', 21 );
+
+/** Görselleri projenin galerisine ekler; grup adı ortam kitaplığında "Altyazı" olur. */
+function cyt_gorseller_ekle( $kareler, $proje, $grup ) {
+	$kimlik = array();
+	foreach ( $kareler as $dosya => $ad ) {
+		$kimlik[] = cyt_gorsel_ekle( $dosya, 'Meram Alakova projemiz: ' . $ad, $proje, $grup );
+	}
+	$kimlik = array_filter( $kimlik );
+	$eski   = array_filter( explode( ',', (string) get_post_meta( $proje, 'cy_galeri', true ) ) );
+	update_post_meta( $proje, 'cy_galeri', implode( ',', array_merge( $eski, $kimlik ) ) );
+	return $kimlik;
+}
+
+/** Şantiye fotoğrafları, çekim sırasına göre. */
+function cyt_yapim_kareleri() {
+	return array(
+		'yapim-1-hafriyat'  => 'Hafriyat',
+		'yapim-2-temel'     => 'Temel kalıpları',
+		'yapim-3-beton'     => 'Temel betonunun dökülmesi',
+		'yapim-5-cephe'     => 'Cephe çalışması, iskele',
+		'yapim-4-yan-cephe' => 'Yan cephe, iskele',
+		'yapim-6-on-iskele' => 'Ön cephe, iskele',
+		'yapim-7-on-cephe'  => 'İskele söküldükten sonra ön cephe',
+		'yapim-8-kose'      => 'Dış cephe, köşeden görünüm',
+	);
+}
+
 /** Temadaki hazır iki boyu ortam kitaplığına koyar; sunucuya görsel işletmez. */
-function cyt_gorsel_ekle( $dosya, $ad, $proje ) {
+function cyt_gorsel_ekle( $dosya, $ad, $proje, $grup ) {
 	$yol   = get_template_directory() . '/assets/galeri/' . $dosya;
 	$buyuk = wp_upload_bits( 'alakova-' . $dosya . '.webp', null, (string) file_get_contents( $yol . '.webp' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- temanın kendi dosyası.
 	$kucuk = wp_upload_bits( 'alakova-' . $dosya . '-640x357.webp', null, (string) file_get_contents( $yol . '-k.webp' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	if ( ! empty( $buyuk['error'] ) || ! empty( $kucuk['error'] ) ) {
 		return 0;
 	}
-	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/webp', 'post_title' => $ad, 'post_status' => 'inherit' ), $buyuk['file'], $proje );
+	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/webp', 'post_title' => $ad, 'post_excerpt' => $grup, 'post_status' => 'inherit' ), $buyuk['file'], $proje );
 	if ( ! $id ) {
 		return 0;
 	}
