@@ -114,7 +114,7 @@ function cyt_liste_bilgisi() {
 			'Meram Konya Satılık Arsa',
 			'Meram ve Alakova’da satılık arsa ilanları, arsa alım satımı. İmar ve tapu bilgisi için ' . CYT_TEL_YAZI . '.',
 			'Meram ve Alakova’da satılık arsa',
-			array( $ofis . ' Arsa alım satımı yapıyoruz. Arsanızı satmak için ' . $bagla( cyt_sayfa( 'mulk-sat' ), 'mülk formunu' ) . ' doldurabilirsiniz.', 'Arsa alırken tapunun türüne (arsa, tarla, müstakil veya hisseli), imar durumuna, emsale, yola cephesine ve altyapıya bakın. Güncel imar durumu belediyeden öğrenilir.' ),
+			array( $ofis . ' Arsa alım satımı yapıyoruz. Arsanızı satmak için ' . $bagla( cyt_sayfa( 'mulk-sat' ), 'mülk formunu' ) . ' doldurabilir, ' . $bagla( cyt_sayfa( 'kat-karsiligi-insaat' ), 'kat karşılığı inşaat' ) . ' seçeneğine de bakabilirsiniz.', 'Arsa alırken tapunun türüne (arsa, tarla, müstakil veya hisseli), imar durumuna, emsale, yola cephesine ve altyapıya bakın. Güncel imar durumu belediyeden öğrenilir.' ),
 		),
 	);
 	if ( is_post_type_archive( 'ilan' ) ) {
@@ -139,8 +139,9 @@ function cyt_sayfa_bilgisi() {
 	}
 	$d = array(
 		'insaat'     => array( 'Meram Konya İnşaat Firması', 'Çankaya Gayrimenkul İnşaat, 1997’den bugüne Meram Konya’da inşaat. Arsanız ve inşaat projeniz için görüşelim: ' . CYT_TEL_YAZI . '.' ),
+		'kat-karsiligi-insaat' => array( 'Meram Konya Kat Karşılığı İnşaat', 'Meram ve Konya’da arsanız için kat karşılığı inşaat. Ada, parsel ve imar bilgilerini gönderin, görüşelim: ' . CYT_TEL_YAZI . '.' ),
 		'iletisim'   => array( 'İletişim: Meram Alakova Emlak Ofisi', 'Çankaya Gayrimenkul İnşaat: ' . CYT_TEL_YAZI . ', ' . CYT_ADRES . '. ' . CYT_SAAT . '.' ),
-		'hakkimizda' => array( 'Hakkımızda: 1997’den Bugüne Emlak ve İnşaat', '1997’de kurulan Çankaya Gayrimenkul İnşaat, Meram Konya’da inşaat, arsa alım satımı, konut alım, satım ve kiralama hizmeti verir.' ),
+		'hakkimizda' => array( 'Hakkımızda: 1997’den Bugüne Emlak ve İnşaat', '1997’de kurulan Çankaya Gayrimenkul İnşaat, Meram Konya’da inşaat, arsa alım satımı, konut alım, satım ve kiralama hizmeti verir. Kat karşılığı inşaat yapar.' ),
 		'mulk-sat'   => array( 'Meram’da Evinizi, Dükkanınızı, Arsanızı Satalım', 'Meram ve Konya’da evinizi, dükkanınızı veya arsanızı satmak; evinizi veya dükkanınızı kiraya vermek için formu doldurun. ' . CYT_TEL_YAZI . '.' ),
 		'sss'        => array( 'Emlak ve Arsa Hakkında Sık Sorulan Sorular', 'Tapu masrafını kim öder, emlakçı hizmet bedeli ne kadar, arsa alırken nelere bakılır? Kısa ve kaynaklı yanıtlar.' ),
 		'galeri'     => array( 'Proje Fotoğrafları, Meram Alakova', 'Meram Alakova’daki tamamlanan inşaat projemizin fotoğrafları ve yapım aşamaları.' ),
@@ -202,7 +203,7 @@ function cyt_firma_semasi() {
 		'url'                       => home_url( '/' ),
 		'logo'                      => $logo ? $logo : $t . 'simge-512.png',
 		'image'                     => array( $t . 'paylasim.jpg', $t . 'galeri/on-gunduz.webp', $t . 'galeri/sag-gunduz.webp' ),
-		'description'               => '1997’den bugüne Meram Konya’da konut alım, satım ve kiralama, arsa alım satımı ve inşaat.',
+		'description'               => '1997’den bugüne Meram Konya’da konut alım, satım ve kiralama, arsa alım satımı, inşaat ve kat karşılığı inşaat.',
 		'telephone'                 => CYT_TEL,
 		'foundingDate'              => '1997',
 		'address'                   => array( '@type' => 'PostalAddress', 'streetAddress' => 'Alakova Mah. Çamlıca Cd. No:34/c', 'addressLocality' => 'Meram', 'addressRegion' => 'Konya', 'addressCountry' => 'TR' ),
@@ -215,7 +216,7 @@ function cyt_firma_semasi() {
 		),
 		'makesOffer'                => array_map( function ( $h ) {
 			return array( '@type' => 'Offer', 'itemOffered' => array( '@type' => 'Service', 'name' => $h ) );
-		}, array( 'Konut alımı', 'Konut satışı', 'Kiralama', 'Arsa alım satımı', 'İnşaat' ) ),
+		}, array( 'Konut alımı', 'Konut satışı', 'Kiralama', 'Arsa alım satımı', 'İnşaat', 'Kat karşılığı inşaat' ) ),
 		'sameAs'                    => array_values( array_filter( array_map( 'cyt_ag_adresi', array_keys( cyt_aglar() ) ) ) ),
 	) );
 }
@@ -384,10 +385,11 @@ function cyt_yol_semasi( $baslik, $ara ) {
 /** Sık sorulan sorular; yanıtlar düz metin veya bağlantı içerir. */
 function cyt_sorular() {
 	return array(
-		'Hangi hizmetleri veriyorsunuz?'                          => 'Konut alım, satım ve kiralama, arsa alım satımı ve inşaat.',
+		'Hangi hizmetleri veriyorsunuz?'                          => 'Konut alım, satım ve kiralama, arsa alım satımı, inşaat ve kat karşılığı inşaat.',
 		'Hangi bölgede çalışıyorsunuz?'                           => 'Ofisimiz Konya’nın Meram ilçesinde, Alakova Mahallesi’ndedir. Meram ve Konya’daki mülkler için bize ulaşabilirsiniz.',
 		'Ofisiniz nerede, hangi saatlerde açıksınız?'             => CYT_ADRES . '. ' . CYT_SAAT . ' arasında açığız.',
 		'Mülkümü satmak veya kiraya vermek için ne yapmalıyım?'   => '<a href="' . esc_url( cyt_sayfa( 'mulk-sat' ) ) . '">Mülkünüzü Satalım</a> sayfasındaki formu doldurun ya da telefonla arayın. Ada, parsel, alan, oda sayısı ve tapu durumu bilgileri elinizdeyse işiniz kolaylaşır.',
+		'Kat karşılığı inşaat yapıyor musunuz?'                   => 'Evet. Arsanızın konum, ada, parsel ve imar bilgilerini <a href="' . esc_url( cyt_sayfa( 'kat-karsiligi-insaat' ) ) . '">kat karşılığı inşaat</a> sayfasındaki formla gönderin, görüşelim. Arsanızı satmak isterseniz onu da değerlendiririz.',
 		'İlandaki mülkü görmek istiyorum, nasıl randevu alırım?'  => 'İlan sayfasındaki WhatsApp düğmesinden yazın veya telefonla arayın; uygun bir zaman belirleyelim.',
 		'Tapu masrafını kim öder?'                                => 'Tapu harcı satış bedeli üzerinden alıcı için yüzde 2, satıcı için yüzde 2’dir. Harç, emlak vergisi değerinden düşük bir bedelle hesaplanamaz. Harcın yanında tapu müdürlüğünün döner sermaye ücreti de ödenir.',
 		'Emlakçı hizmet bedeli en fazla ne kadar olabilir?'       => 'Taşınmaz Ticareti Hakkında Yönetmelik’e göre satışta toplam hizmet bedeli, KDV hariç satış bedelinin yüzde 4’ünü geçemez. Kiralamada üst sınır, KDV hariç bir aylık kiradır.',

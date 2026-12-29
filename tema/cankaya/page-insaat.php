@@ -11,6 +11,7 @@ while ( have_posts() ) :
 		<div class="yazi-ic">
 			<?php cyt_baslik( 'İnşaat', '1997’den bugüne inşaat sektöründeyiz' ); ?>
 			<p>Meram Konya merkezli bir inşaat ve gayrimenkul firmasıyız. Farklı lokasyonlardaki çeşitli projelere, kimi zaman sürecin tamamını üstlenerek, kimi zaman belirli aşamalarında yer alarak katkı sağladık. Arsanızın ve inşaat projenizin değerlendirilmesi için sizi ofisimize bekliyoruz.</p>
+			<p>Arsanız için kat karşılığı inşaat da yapıyoruz. Ayrıntılar: <a href="<?php echo esc_url( cyt_sayfa( 'kat-karsiligi-insaat' ) ); ?>">kat karşılığı inşaat</a>.</p>
 			<?php the_content(); ?>
 			<p class="dugmeler"><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, inşaat hakkında görüşmek istiyorum.' ) ); ?>">WhatsApp’tan yazın</a><a class="btn btn-s" href="tel:<?php echo esc_attr( CYT_TEL ); ?>">Arayın</a></p>
 		</div></div>

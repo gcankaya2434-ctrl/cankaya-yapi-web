@@ -48,6 +48,7 @@ function cyt_sayfalari_olustur() {
 		'blog'       => 'Blog',
 		'hakkimizda' => 'Hakkımızda',
 		'insaat'     => 'İnşaat',
+		'kat-karsiligi-insaat' => 'Kat Karşılığı İnşaat',
 		'galeri'     => 'Galeri',
 		'mulk-sat'   => 'Mülkünüzü Satalım',
 		'sss'        => 'Sık Sorulan Sorular',
@@ -121,7 +122,7 @@ function cyt_menu() {
 		wp_nav_menu( array( 'theme_location' => 'ana', 'container' => false, 'menu_class' => 'menu' ) );
 		return;
 	}
-	$insaat = array( 'İnşaat' => cyt_sayfa( 'insaat' ) );
+	$insaat = array( 'İnşaat' => cyt_sayfa( 'insaat' ), 'Kat Karşılığı İnşaat' => cyt_sayfa( 'kat-karsiligi-insaat' ) );
 	if ( post_type_exists( 'proje' ) ) {
 		$insaat['Projeler'] = cyt_proje_adres();
 		$insaat['Galeri']   = cyt_sayfa( 'galeri' );

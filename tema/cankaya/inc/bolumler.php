@@ -119,7 +119,7 @@ function cyt_bolum_hakkimizda() {
 			<?php cyt_baslik( 'Hakkımızda', 'Doğru gayrimenkule ulaşmanız için yanınızdayız', (string) get_theme_mod( 'cyt_hakkimizda_metin', cyt_hakkimizda_metni() ) ); ?>
 			<ul class="ozet-liste">
 				<?php
-				foreach ( array( 'insaat' => 'İnşaat', 'arsa' => 'Arsa alım satımı', 'satilik' => 'Satış ve alım', 'anahtar' => 'Kiralama' ) as $i => $ad ) {
+				foreach ( array( 'insaat' => 'İnşaat ve kat karşılığı', 'arsa' => 'Arsa alım satımı', 'satilik' => 'Satış ve alım', 'anahtar' => 'Kiralama' ) as $i => $ad ) {
 					echo '<li><span>' . cyt_cizim( $i ) . '</span>' . esc_html( $ad ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput -- sabit SVG.
 				}
 				?>
@@ -137,7 +137,8 @@ function cyt_bolum_hakkimizda() {
 function cyt_bolum_hizmetler() {
 	$hizmetler = array(
 		array( 'insaat', 'İnşaat', 'Arsanızın ve inşaat projenizin değerlendirilmesi için görüşelim.', cyt_sayfa( 'insaat' ) ),
-		array( 'arsa', 'Arsa alım satımı', 'Arsa alım ve satım süreçlerinizde destek sağlıyoruz.', cyt_terim_adres( 'emlak_turu', 'arsa' ) ),
+		array( 'kat', 'Kat karşılığı inşaat', 'Arsanızı kat karşılığı değerlendirmek için bilgilerinizi gönderin, görüşelim.', cyt_sayfa( 'kat-karsiligi-insaat' ) ),
+		array( 'arsa', 'Arsa alım satımı', 'Arsa alıp satıyoruz. Satılık arsalarımızı inceleyin veya arsanız için bize yazın.', cyt_terim_adres( 'emlak_turu', 'arsa' ) ),
 		array( 'satilik', 'Satış', 'Eviniz, dükkanınız veya arsanızın satış sürecini birlikte yürütelim.', cyt_sayfa( 'mulk-sat' ) ),
 		array( 'alim', 'Alım', 'Bütçenize ve tercih ettiğiniz bölgeye uygun seçenekleri birlikte değerlendirelim.', cyt_ilan_adres() ),
 		array( 'anahtar', 'Kiralama', 'Kiralık arayışınızda ve evinizi veya dükkanınızı kiraya verirken yanınızdayız.', cyt_terim_adres( 'islem', 'kiralik' ) ),
@@ -398,4 +399,16 @@ function cyt_paylasim_karti( $p ) {
 		</div>
 	</div>
 	<?php
+}
+
+/** WhatsApp formlarının alanları: etiket hem görünür hem mesaja yazılır. */
+function cyt_form_secim( $id, $etiket, $secenekler ) {
+	printf( '<div><label for="%1$s">%2$s</label><select id="%1$s" data-etiket="%2$s">', esc_attr( $id ), esc_attr( $etiket ) );
+	foreach ( $secenekler as $s ) {
+		echo '<option>' . esc_html( $s ) . '</option>';
+	}
+	echo '</select></div>';
+}
+function cyt_form_kutu( $id, $etiket, $ek = '' ) {
+	printf( '<div><label for="%1$s">%2$s</label><input id="%1$s" data-etiket="%2$s" %3$s></div>', esc_attr( $id ), esc_attr( $etiket ), $ek ); // phpcs:ignore WordPress.Security.EscapeOutput -- $ek şablonlardaki sabit metinlerdir.
 }

@@ -7,7 +7,7 @@
 		<?php else : ?>
 			<strong class="alt-ad">Çankaya Gayrimenkul İnşaat</strong>
 		<?php endif; ?>
-		<p>Meram Konya’da inşaat, arsa alım satımı, satış, alım ve kiralama.</p>
+		<p>Meram Konya’da inşaat, kat karşılığı, arsa alım satımı, satış, alım ve kiralama.</p>
 		<?php cyt_sosyal(); ?>
 	</div>
 	<div>
@@ -27,6 +27,7 @@
 				'Projeler'            => cyt_proje_adres(),
 				'Blog'                => cyt_blog_adres(),
 				'İletişim'            => cyt_sayfa( 'iletisim' ),
+				'Kat Karşılığı İnşaat'      => cyt_sayfa( 'kat-karsiligi-insaat' ),
 				'Mülkünüzü Satalım'         => cyt_sayfa( 'mulk-sat' ),
 				'Sık Sorulan Sorular' => cyt_sayfa( 'sss' ),
 				'Gizlilik Politikası' => get_privacy_policy_url(),

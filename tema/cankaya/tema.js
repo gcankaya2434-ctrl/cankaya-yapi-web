@@ -17,13 +17,13 @@
 		});
 	}
 	// WhatsApp formları: dolu alanlar "Etiket: değer" satırları olarak mesaja eklenir.
-	['iletisim-formu', 'mulk-formu'].forEach(function (kimlik) {
+	['iletisim-formu', 'mulk-formu', 'arsa-formu'].forEach(function (kimlik) {
 		var form = document.getElementById(kimlik);
 		if (!form) return;
 		form.hidden = false;
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
-			var satirlar = kimlik === 'mulk-formu' ? ['Merhaba, mülkümle ilgili bilgi bırakıyorum.'] : [];
+			var satirlar = form.dataset.giris ? [form.dataset.giris] : [];
 			form.querySelectorAll('[data-etiket]').forEach(function (a) {
 				if (a.value.trim()) satirlar.push(a.dataset.etiket + ': ' + a.value.trim());
 			});

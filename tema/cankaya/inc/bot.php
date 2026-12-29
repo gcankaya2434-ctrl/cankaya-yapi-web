@@ -41,7 +41,7 @@ function cyt_llms() {
 	$satir = array(
 		'# ' . CYT_FIRMA,
 		'',
-		'> 1997’den bugüne Konya’nın Meram ilçesinde konut alım, satım ve kiralama, arsa alım satımı ve inşaat.',
+		'> 1997’den bugüne Konya’nın Meram ilçesinde konut alım, satım ve kiralama, arsa alım satımı, inşaat ve kat karşılığı inşaat.',
 		'',
 		'## İletişim',
 		'- Telefon: ' . CYT_TEL_YAZI . ' (' . CYT_TEL . ')',
@@ -53,8 +53,8 @@ function cyt_llms() {
 			$satir[] = '- ' . $ad . ': ' . cyt_ag_adresi( $k );
 		}
 	}
-	array_push( $satir, '', '## Hizmetler', '- Konut alımı ve satışı', '- Kiralama', '- Arsa alım satımı', '- İnşaat', '', '## Hizmet bölgesi', '- Alakova Mahallesi, Meram, Konya', '', '## Sayfalar' );
-	foreach ( array( 'hakkimizda', 'insaat', 'galeri', 'mulk-sat', 'sss', 'iletisim' ) as $s ) {
+	array_push( $satir, '', '## Hizmetler', '- Konut alımı ve satışı', '- Kiralama', '- Arsa alım satımı', '- İnşaat', '- Kat karşılığı inşaat', '', '## Hizmet bölgesi', '- Alakova Mahallesi, Meram, Konya', '', '## Sayfalar' );
+	foreach ( array( 'hakkimizda', 'insaat', 'kat-karsiligi-insaat', 'galeri', 'mulk-sat', 'sss', 'iletisim' ) as $s ) {
 		$p = get_page_by_path( $s );
 		if ( $p && 'publish' === $p->post_status ) {
 			$satir[] = '- [' . $p->post_title . '](' . get_permalink( $p ) . ')';
