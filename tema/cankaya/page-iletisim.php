@@ -11,7 +11,7 @@ while ( have_posts() ) :
 			<ul class="bilgi-liste">
 				<li><span><?php cyt_ciz( 'konum' ); ?></span><div><strong>Ofis</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode( CYT_ADRES ); ?>"><?php echo esc_html( CYT_ADRES ); ?></a></div></li>
 				<li><span><?php cyt_ciz( 'telefon' ); ?></span><div><strong>Telefon</strong><a href="tel:<?php echo esc_attr( CYT_TEL ); ?>"><?php echo esc_html( CYT_TEL_YAZI ); ?></a></div></li>
-				<li><span><?php cyt_ciz( 'mesaj' ); ?></span><div><strong>E-posta</strong><a href="mailto:<?php echo esc_attr( antispambot( CYT_EPOSTA ) ); ?>"><?php echo esc_html( antispambot( CYT_EPOSTA ) ); ?></a></div></li>
+				<li><span><?php cyt_ciz( 'posta' ); ?></span><div><strong>E-posta</strong><a href="mailto:<?php echo esc_attr( antispambot( CYT_EPOSTA ) ); ?>"><?php echo esc_html( antispambot( CYT_EPOSTA ) ); ?></a></div></li>
 				<li><span><?php cyt_ciz( 'mesaj' ); ?></span><div><strong>WhatsApp</strong><a href="<?php echo esc_url( cyt_wa( 'Merhaba, bilgi almak istiyorum.' ) ); ?>">Mesaj yazın</a></div></li>
 				<li><span><?php cyt_ciz( 'saat' ); ?></span><div><strong>Çalışma Saatleri</strong><?php echo esc_html( CYT_SAAT ); ?></div></li>
 			</ul>
@@ -31,8 +31,12 @@ while ( have_posts() ) :
 			</div>
 			<label for="f-mesaj">Mesajınız</label>
 			<textarea id="f-mesaj" name="text" data-etiket="Mesaj" rows="5" required></textarea>
-			<button class="btn btn-wa" type="submit">WhatsApp’ta aç</button>
-			<p class="not">Mesajınız bu sitede saklanmaz. WhatsApp açılır, oradan gönderirsiniz.</p>
+			<p class="yol-bas">Nasıl göndermek istersiniz?</p>
+			<div class="yollar">
+				<button class="btn btn-wa" type="submit"><?php cyt_ciz( 'mesaj' ); ?>WhatsApp ile Gönder</button>
+				<button class="btn btn-k" type="submit" value="eposta"><?php cyt_ciz( 'posta' ); ?>E-posta ile Gönder</button>
+			</div>
+			<p class="not">Mesajınız bu sitede saklanmaz. WhatsApp ya da e-posta uygulamanız açılır, gönder tuşuna siz basarsınız. E-posta açılmazsa <strong><?php echo esc_html( antispambot( CYT_EPOSTA ) ); ?></strong> adresine yazın.</p>
 		</form>
 	</div></section>
 	<div class="kap"><iframe class="harita" title="Ofis konumu" loading="lazy" src="https://www.google.com/maps?q=<?php echo rawurlencode( CYT_ADRES ); ?>&amp;output=embed"></iframe>

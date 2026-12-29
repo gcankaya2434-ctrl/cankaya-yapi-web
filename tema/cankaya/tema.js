@@ -16,7 +16,7 @@
 			if (sohbet.open && !sohbet.contains(e.target)) sohbet.open = false;
 		});
 	}
-	// WhatsApp formları: dolu alanlar "Etiket: değer" satırları olarak mesaja eklenir.
+	// WhatsApp (iletişimde e-posta da) formları: dolu alanlar "Etiket: değer" satırları olarak mesaja eklenir.
 	['iletisim-formu', 'mulk-formu', 'arsa-formu'].forEach(function (kimlik) {
 		var form = document.getElementById(kimlik);
 		if (!form) return;
@@ -27,6 +27,10 @@
 			form.querySelectorAll('[data-etiket]').forEach(function (a) {
 				if (a.value.trim()) satirlar.push(a.dataset.etiket + ': ' + a.value.trim());
 			});
+			if (e.submitter && e.submitter.value === 'eposta') {
+				location.href = 'mailto:iletisim@cankayayapi.com?subject=' + encodeURIComponent('Web sitesinden mesaj') + '&body=' + encodeURIComponent(satirlar.join('\r\n'));
+				return;
+			}
 			location.href = 'https://wa.me/905556774030?text=' + encodeURIComponent(satirlar.join('\n'));
 		});
 	});

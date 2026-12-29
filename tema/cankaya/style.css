@@ -2,7 +2,7 @@
 Theme Name: Çankaya
 Description: Çankaya Gayrimenkul İnşaat için kurumsal emlak ve inşaat teması. İlanlar için "Çankaya İlan" eklentisiyle çalışır.
 Author: Çankaya Gayrimenkul İnşaat
-Version: 1.7.1
+Version: 1.7.2
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -335,6 +335,7 @@ del{font-size:15px;font-weight:400;color:var(--m)}
 .form input,.form select,.form textarea,.panel textarea{width:100%;min-height:46px;border:1px solid #a89c91;border-radius:5px;padding:9px 12px;font:inherit;background-color:#fff;color:var(--s)}
 .form input:user-invalid,.form textarea:user-invalid{border-color:#c62828}
 .form .btn{margin-top:16px;width:100%}.form .not{margin:14px 0 0;text-align:center}
+.form .yol-bas{margin:18px 0 0;text-align:center;font-weight:600}.yollar{display:flex;flex-wrap:wrap;gap:0 14px}.form .yollar .btn{flex:1 1 230px;width:auto;margin-top:12px;padding-inline:12px}
 
 /* iletişim */
 .iki{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
