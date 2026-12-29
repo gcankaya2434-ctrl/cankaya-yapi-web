@@ -48,5 +48,5 @@ function cyt_ayar( $k ) {
 }
 
 function cyt_hakkimizda_metni() {
-	return '1997 yılında kurulan Çankaya Gayrimenkul İnşaat, 30 yıla yakın süredir inşaat ve gayrimenkul sektöründe hizmet vermektedir. İnsan odaklı hizmet anlayışımızın merkezinde müşteri memnuniyeti yer alır.';
+	return '1997 yılında kurulan Çankaya Gayrimenkul İnşaat, 30 yıla yakın süredir bilişim, inşaat ve gayrimenkul sektöründe hizmet vermektedir. İnsan odaklı hizmet anlayışımızın merkezinde müşteri memnuniyeti yer alır.';
 }
