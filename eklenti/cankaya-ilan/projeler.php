@@ -94,6 +94,6 @@ add_action( 'admin_enqueue_scripts', function ( $sayfa ) {
 	$ekran = get_current_screen();
 	if ( in_array( $sayfa, array( 'post.php', 'post-new.php' ), true ) && $ekran && in_array( $ekran->post_type, array( 'ilan', 'proje', 'cy_paylasim' ), true ) ) {
 		wp_enqueue_media();
-		wp_enqueue_script( 'cy-yonetim', plugins_url( 'yonetim.js', __FILE__ ), array(), '0.8.0', true );
+		wp_enqueue_script( 'cy-yonetim', plugins_url( 'yonetim.js', __FILE__ ), array(), '0.9.0', true );
 	}
 } );
