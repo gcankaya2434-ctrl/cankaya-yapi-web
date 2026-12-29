@@ -13,6 +13,7 @@
 	<div>
 		<strong>Ofis Adresi</strong>
 		<p class="alt-satir"><?php cyt_ciz( 'telefon' ); ?><a href="tel:<?php echo esc_attr( CYT_TEL ); ?>"><?php echo esc_html( CYT_TEL_YAZI ); ?></a></p>
+		<p class="alt-satir"><?php cyt_ciz( 'mesaj' ); ?><a href="mailto:<?php echo esc_attr( antispambot( CYT_EPOSTA ) ); ?>"><?php echo esc_html( antispambot( CYT_EPOSTA ) ); ?></a></p>
 		<p class="alt-satir"><?php cyt_ciz( 'konum' ); ?><?php echo esc_html( CYT_ADRES ); ?></p>
 		<p class="alt-satir"><?php cyt_ciz( 'saat' ); ?><?php echo esc_html( CYT_SAAT ); ?></p>
 		<a class="btn btn-b" href="<?php echo esc_url( cyt_wa( 'Merhaba, bilgi almak istiyorum.' ) ); ?>">WhatsApp’tan yazın</a>

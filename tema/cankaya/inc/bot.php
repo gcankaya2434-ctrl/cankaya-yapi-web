@@ -45,6 +45,7 @@ function cyt_llms() {
 		'',
 		'## İletişim',
 		'- Telefon: ' . CYT_TEL_YAZI . ' (' . CYT_TEL . ')',
+		'- E-posta: ' . CYT_EPOSTA,
 		'- Adres: ' . CYT_ADRES,
 		'- Çalışma saatleri: ' . CYT_SAAT,
 	);

@@ -11,6 +11,7 @@ while ( have_posts() ) :
 			<ul class="bilgi-liste">
 				<li><span><?php cyt_ciz( 'konum' ); ?></span><div><strong>Ofis</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode( CYT_ADRES ); ?>"><?php echo esc_html( CYT_ADRES ); ?></a></div></li>
 				<li><span><?php cyt_ciz( 'telefon' ); ?></span><div><strong>Telefon</strong><a href="tel:<?php echo esc_attr( CYT_TEL ); ?>"><?php echo esc_html( CYT_TEL_YAZI ); ?></a></div></li>
+				<li><span><?php cyt_ciz( 'mesaj' ); ?></span><div><strong>E-posta</strong><a href="mailto:<?php echo esc_attr( antispambot( CYT_EPOSTA ) ); ?>"><?php echo esc_html( antispambot( CYT_EPOSTA ) ); ?></a></div></li>
 				<li><span><?php cyt_ciz( 'mesaj' ); ?></span><div><strong>WhatsApp</strong><a href="<?php echo esc_url( cyt_wa( 'Merhaba, bilgi almak istiyorum.' ) ); ?>">Mesaj yazın</a></div></li>
 				<li><span><?php cyt_ciz( 'saat' ); ?></span><div><strong>Çalışma Saatleri</strong><?php echo esc_html( CYT_SAAT ); ?></div></li>
 			</ul>

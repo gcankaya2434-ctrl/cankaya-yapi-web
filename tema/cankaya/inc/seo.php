@@ -206,6 +206,7 @@ function cyt_firma_semasi() {
 		'image'                     => array( $t . 'paylasim.jpg', $t . 'galeri/on-gunduz.webp', $t . 'galeri/sag-gunduz.webp' ),
 		'description'               => '1997’den bugüne Meram Konya’da konut alım, satım ve kiralama, arsa alım satımı, inşaat ve kat karşılığı inşaat.',
 		'telephone'                 => CYT_TEL,
+		'email'                     => CYT_EPOSTA,
 		'foundingDate'              => '1997',
 		'address'                   => array( '@type' => 'PostalAddress', 'streetAddress' => 'Alakova Mah. Çamlıca Cd. No:34/c', 'addressLocality' => 'Meram', 'addressRegion' => 'Konya', 'addressCountry' => 'TR' ),
 		'openingHoursSpecification' => array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ), 'opens' => '09:00:00', 'closes' => '19:00:00' ),

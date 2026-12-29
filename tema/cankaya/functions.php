@@ -4,6 +4,7 @@ defined( 'ABSPATH' ) || exit;
 // Firma bilgileri tek yerde.
 const CYT_TEL      = '+905556774030';
 const CYT_TEL_YAZI = '0555 677 40 30';
+const CYT_EPOSTA   = 'iletisim@cankayayapi.com';
 const CYT_ADRES    = 'Alakova Mah. Çamlıca Cd. No:34/c, Meram / Konya';
 const CYT_SAAT     = 'Her gün 09.00 - 19.00';
 
