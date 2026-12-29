@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Çankaya İlan
- * Description: Emlak ilanları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
- * Version: 0.1.0
+ * Description: Emlak ilanları, inşaat projeleri ve sosyal medya paylaşımları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
+ * Version: 0.10.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,6 +11,12 @@
 defined( 'ABSPATH' ) || exit;
 
 const CY_TELEFON = '905556774030';
+
+require __DIR__ . '/projeler.php';
+require __DIR__ . '/yorum-ekip.php';
+require __DIR__ . '/paylasim.php';
+require __DIR__ . '/hazir.php';
+require __DIR__ . '/blog.php';
 
 /** Alanlar: anahtar => [ etiket, yayın için zorunlu mu ] */
 function cy_alanlar() {
@@ -24,7 +30,8 @@ function cy_alanlar() {
 		'cy_alan'      => array( 'Alan (m²)', true ),
 		'cy_tapu'      => array( 'Tapu durumu', true ),
 		'cy_eids'      => array( 'EİDS ilan izni (alındıysa "evet" yazın)', true ),
-		'cy_oda'       => array( 'Oda sayısı', false ),
+		'cy_oda'       => array( 'Oda sayısı (ör. 3+1)', false ),
+		'cy_banyo'     => array( 'Banyo sayısı', false ),
 		'cy_kat'       => array( 'Kat', false ),
 		'cy_bina_yasi' => array( 'Bina yaşı', false ),
 		'cy_cephe'     => array( 'Cephe', false ),
@@ -32,11 +39,21 @@ function cy_alanlar() {
 		'cy_imar'      => array( 'İmar / iskân durumu', false ),
 		'cy_emsal'     => array( 'Emsal (arsa)', false ),
 		'cy_enerji'    => array( 'Enerji kimlik belgesi', false ),
+		'cy_eski_fiyat' => array( 'Eski fiyat (TL, yalnız indirim varsa)', false ),
+		'cy_danisman'  => array( 'Danışman adı', false ),
+		'cy_video'     => array( 'Video bağlantısı (YouTube)', false ),
 	);
 }
 
 function cy_engel_acik() {
 	return '1' === get_option( 'cy_engel', '1' );
+}
+
+/** "3.450.000 TL" yazılsa da arama ve gösterim için yalnız rakam saklanır. */
+function cy_fiyat_temizle( $deger ) {
+	$sade = preg_replace( '/\s|TL|₺|\./iu', '', sanitize_text_field( $deger ) );
+	$sade = preg_replace( '/,\d{1,2}$/', '', $sade );
+	return ctype_digit( $sade ) ? $sade : sanitize_text_field( $deger );
 }
 
 /** Eksik zorunlu bilgilerin etiketleri. */
@@ -61,7 +78,7 @@ function cy_eksikler( $id ) {
 	return $eksik;
 }
 
-add_action( 'init', function () {
+function cy_turleri_kaydet() {
 	register_post_type( 'ilan', array(
 		'labels'       => array(
 			'name'          => 'İlanlar',
@@ -90,16 +107,36 @@ add_action( 'init', function () {
 			'description'       => $a[0],
 			'single'            => true,
 			'show_in_rest'      => true,
-			'sanitize_callback' => 'sanitize_text_field',
+			'sanitize_callback' => in_array( $k, array( 'cy_fiyat', 'cy_eski_fiyat' ), true ) ? 'cy_fiyat_temizle' : 'sanitize_text_field',
 			'auth_callback'     => function ( $izin, $key, $post_id ) {
 				return current_user_can( 'edit_post', $post_id );
 			},
 		) );
 	}
+	register_post_meta( 'ilan', 'cy_one_cikan', array(
+		'type'              => 'string',
+		'description'       => 'Öne çıkan ilan ("1")',
+		'single'            => true,
+		'show_in_rest'      => true,
+		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => 'cy_meta_yetkisi',
+	) );
+}
+add_action( 'init', 'cy_turleri_kaydet' );
+
+register_deactivation_hook( __FILE__, function () {
+	wp_clear_scheduled_hook( 'cy_ig_saatlik' );
+	flush_rewrite_rules();
 } );
 
 register_activation_hook( __FILE__, function () {
-	do_action( 'init' );
+	cy_turleri_kaydet();
+	cy_proje_turu_kaydet();
+	foreach ( array( 'Devam eden', 'Tamamlanan' ) as $t ) {
+		if ( ! term_exists( $t, 'durum' ) ) {
+			wp_insert_term( $t, 'durum' );
+		}
+	}
 	foreach ( array( 'islem' => array( 'Satılık', 'Kiralık' ), 'emlak_turu' => array( 'Daire', 'Dükkan', 'Arsa' ) ) as $tax => $terimler ) {
 		foreach ( $terimler as $t ) {
 			if ( ! term_exists( $t, $tax ) ) {
@@ -112,7 +149,7 @@ register_activation_hook( __FILE__, function () {
 
 // Klasik düzenleyici: alanlar ve yayın aynı istekte kaydedilir, kontrol doğru çalışır.
 add_filter( 'use_block_editor_for_post_type', function ( $kullan, $tur ) {
-	return 'ilan' === $tur ? false : $kullan;
+	return in_array( $tur, array( 'ilan', 'proje' ), true ) ? false : $kullan;
 }, 10, 2 );
 
 add_action( 'add_meta_boxes_ilan', function () {
@@ -123,6 +160,10 @@ add_action( 'add_meta_boxes_ilan', function () {
 		if ( $eksik ) {
 			echo '<p style="color:#b32d2e"><strong>' . ( cy_engel_acik() ? 'Yayın için eksik: ' : 'Uyarı, eksik bilgi: ' ) . '</strong>' . esc_html( implode( ', ', $eksik ) ) . '</p>';
 		}
+		printf(
+			'<p><input type="hidden" name="cy_one_cikan" value="0"><label><input type="checkbox" name="cy_one_cikan" value="1" %s> <strong>Öne çıkan ilan</strong> (ana sayfada ayrıca gösterilir)</label></p>',
+			checked( get_post_meta( $post->ID, 'cy_one_cikan', true ), '1', false )
+		);
 		echo '<table class="form-table">';
 		foreach ( cy_alanlar() as $k => $a ) {
 			printf(
@@ -141,7 +182,7 @@ add_action( 'save_post_ilan', function ( $id ) {
 	if ( ! isset( $_POST['cy_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['cy_nonce'] ), 'cy_kaydet' ) || ! current_user_can( 'edit_post', $id ) ) {
 		return;
 	}
-	foreach ( array_keys( cy_alanlar() ) as $k ) {
+	foreach ( array_merge( array_keys( cy_alanlar() ), array( 'cy_one_cikan' ) ) as $k ) {
 		if ( isset( $_POST[ $k ] ) ) {
 			update_post_meta( $id, $k, sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) );
 		}
@@ -193,13 +234,13 @@ add_action( 'admin_init', function () {
 } );
 
 add_filter( 'the_content', function ( $icerik ) {
-	if ( ! is_singular( 'ilan' ) || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
+	if ( current_theme_supports( 'cankaya-ilan-sablon' ) || ! is_singular( 'ilan' ) || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
 		return $icerik;
 	}
 	$id     = get_the_ID();
 	$satir  = '';
 	$goster = cy_alanlar();
-	unset( $goster['cy_eids'] );
+	unset( $goster['cy_eids'], $goster['cy_video'], $goster['cy_eski_fiyat'] );
 	foreach ( $goster as $k => $a ) {
 		$d = (string) get_post_meta( $id, $k, true );
 		if ( '' === $d ) {

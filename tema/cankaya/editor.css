@@ -1,0 +1,5 @@
+@font-face{font-family:"Hind Madurai";src:url(assets/font/hind-madurai-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Hind Madurai";src:url(assets/font/hind-madurai-Bold.woff2) format("woff2");font-weight:700}
+body{font-family:"Hind Madurai",system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55;color:#171411}
+a{color:#a34700}
+img{border-radius:14px}

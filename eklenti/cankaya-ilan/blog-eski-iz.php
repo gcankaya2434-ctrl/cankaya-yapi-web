@@ -1,0 +1,36 @@
+<?php
+/** 0.9.0 ile eklenen metinlerin izi; yalnız değiştirilmemiş yazı güncellenir. */
+defined( 'ABSPATH' ) || exit;
+
+return array(
+	'alakovada-kiralik-daire-ararken' => '8765b50e18ad794f74a8472ac92b771f',
+	'daire-gezerken-nem-kuf-tesisat' => '34203f1173a073d1a5b477fbd86863bf',
+	'kiraya-vermeden-once-yapilacaklar' => '812d059b19b3ffc4267c3022a6485f9f',
+	'alakovada-satilik-daire-kontrol-listesi' => '776d17436c161f09fa09fc531606135b',
+	'alakovada-dukkan-kiralarken' => 'f443252a427030ada45f78710d689195',
+	'arsa-alirken-nelere-dikkat' => '19a2f37ef94d5d8a45a20b256fb7f484',
+	'satisa-hazirlik-ev-dukkan' => '03a608e4144e1f9892a0f22715f477dd',
+	'meram-arsa-imar-durumu-ogrenme' => '9177628e951dcc865fa9c04c3fca11da',
+	'kiralik-ev-teslim-tutanagi' => 'd5e74b2c17304c1753ef052bb5153286',
+	'meramda-kat-karsiligi-insaat' => '834357aeb52a298f9cd86c35144ff0b9',
+	'2027-tapu-masrafi-kim-oder' => '9ae5326e9b7ad760233723a0d4a43a89',
+	'ilan-fotografi-nasil-cekilir' => '8275ed6b384ab476d7f10d2e0f1dbcf9',
+	'tapuda-takyidat-sorgulama' => '933225e8bf14aa7ec5f4de66740ccaf7',
+	'iskan-yapi-kullanma-izni-neden-onemli' => 'e6eb4b81efb1974d1d85c2f05e68d3d5',
+	'emlakci-komisyonu-kim-oder' => '63ef132987c9e6cb7e14903060521744',
+	'brut-net-metrekare-farki' => '71a611cc152d8b6cfd557762d5125a1c',
+	'aidat-neleri-kapsar' => 'c9d9f0545fe54fd6f13d98b91469dc6d',
+	'kombi-mi-merkezi-isinma-mi' => 'a141511c493f7c11241561ce4fc70983',
+	'dask-nedir-ne-zaman-istenir' => 'a9801faaceac4957bdaf026c20848b77',
+	'konut-kredisi-oncesi-hazirlik' => 'a9435a312e8c99e7d8f58a393cec2c52',
+	'hisseli-tapu-ne-demek' => '2356966e76114deb0734b94fd4b22f31',
+	'dukkan-yatirimi-konum-degerlendirme' => 'aefde5da8d3aa9cff437f9d59f1e8204',
+	'tasinmadan-once-abonelik-islemleri' => 'c39967f16f03f5a2a6cc486b26ccdb58',
+	'alakovada-ulasim-otobus-hatlari' => 'cf7ecff3d1417ed61d1d8272b1ec0ebb',
+	'eids-ilan-dogrulama-nedir' => 'd7efb20a8b1a2a27c051dd1bee0c2af5',
+	'kat-irtifaki-kat-mulkiyeti-farki' => '119efdd78c731d69ef36bd450ca1fe18',
+	'insaatta-temelden-teslime-asamalar' => 'b438d3d4d59a20926e6c4c68fa64e3f9',
+	'alakova-projemiz' => '7d6841cded054343ae640a81a4d0e96d',
+	'insaat-firmasi-secerken' => '150abec372bac134c230bb742e7db25a',
+	'emlak-vergisi-odeme-donemleri' => '6d9cfa6a6dac673e3897dce88f156f69',
+);
