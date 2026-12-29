@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Çankaya İlan
  * Description: Emlak ilanları, inşaat projeleri ve sosyal medya paylaşımları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
- * Version: 0.7.0
+ * Version: 0.8.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -16,6 +16,7 @@ require __DIR__ . '/projeler.php';
 require __DIR__ . '/yorum-ekip.php';
 require __DIR__ . '/paylasim.php';
 require __DIR__ . '/hazir.php';
+require __DIR__ . '/blog.php';
 
 /** Alanlar: anahtar => [ etiket, yayın için zorunlu mu ] */
 function cy_alanlar() {
