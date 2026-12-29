@@ -8,6 +8,7 @@ const CYT_ADRES    = 'Alakova Mah. Çamlıca Cd. No:34/c, Meram / Konya';
 const CYT_SAAT     = 'Her gün 09.00 - 19.00';
 
 require get_template_directory() . '/inc/simge.php';
+require get_template_directory() . '/inc/baslik.php';
 require get_template_directory() . '/inc/ilan.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/bot.php';

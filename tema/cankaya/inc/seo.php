@@ -164,6 +164,7 @@ add_filter( 'document_title_parts', function ( $p ) {
 		$p['title'] = get_the_title( get_queried_object_id() ) . ', ' . ( $yer ? str_replace( ' / ', ' ', $yer ) . ' Konya' : 'Meram Konya' );
 	}
 	unset( $p['tagline'] );
+	$p['title'] = cyt_bas_harf( (string) $p['title'] );
 	$p['site'] = CYT_FIRMA;
 	// Uzun yazı başlığı arama sonucunda kesilmesin diye firma adı eklenmez.
 	if ( is_singular( 'post' ) && mb_strlen( $p['title'] ) > 45 ) {

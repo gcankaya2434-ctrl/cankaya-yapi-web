@@ -22,7 +22,7 @@ $adet   = post_type_exists( 'ilan' ) ? (int) wp_count_posts( 'ilan' )->publish :
 <div class="kap">
 	<div class="vitrin-yazi">
 		<p class="kicker"><?php cyt_ciz( 'ev' ); ?>Çankaya Gayrimenkul İnşaat’a hoş geldiniz</p>
-		<h1>Gayrimenkul ve <em>inşaatta</em> 1997’den bugüne yanınızdayız</h1>
+		<h1>Gayrimenkul ve <em>İnşaatta</em> Dünden Bugüne Yanınızdayız</h1>
 		<p>Meram Konya’da arsa, daire ve dükkan alım satımı, kiralama ve inşaat alanlarında insan odaklı hizmet sunuyoruz.</p>
 		<?php
 		$rakamlar = array();
@@ -36,7 +36,7 @@ $adet   = post_type_exists( 'ilan' ) ? (int) wp_count_posts( 'ilan' )->publish :
 			?>
 			<ul class="rakamlar">
 				<?php foreach ( $rakamlar as $r ) : ?>
-					<li><?php cyt_ciz( $r[0] ); ?><strong><?php echo esc_html( $r[1] ); ?></strong><?php echo esc_html( $r[2] ); ?></li>
+					<li><?php cyt_ciz( $r[0] ); ?><strong><?php echo esc_html( $r[1] ); ?></strong><?php echo esc_html( cyt_bas_harf( $r[2] ) ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		<?php else : ?>

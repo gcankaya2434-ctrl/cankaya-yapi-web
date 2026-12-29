@@ -12,7 +12,7 @@ while ( have_posts() ) :
 			<div class="iki">
 				<div>
 					<h2>Hikayemiz</h2>
-					<p>1997 yılında kurulan Çankaya Gayrimenkul İnşaat, 30 yıla yakın süredir inşaat ve gayrimenkul sektöründe hizmet vermektedir. Bu süreçte farklı lokasyonlardaki çeşitli projelere, kimi zaman sürecin tamamını üstlenerek, kimi zaman belirli aşamalarında yer alarak katkı sağladık.</p>
+					<p>1997 yılında kurulan Çankaya Gayrimenkul İnşaat, 30 yıla yakın süredir bilişim, inşaat ve gayrimenkul sektöründe hizmet vermektedir. Bu süreçte farklı lokasyonlardaki çeşitli projelere, kimi zaman sürecin tamamını üstlenerek, kimi zaman belirli aşamalarında yer alarak katkı sağladık.</p>
 				</div>
 				<div>
 					<h2>Hizmet anlayışımız</h2>

@@ -70,7 +70,7 @@ function cyt_sohbet() {
 		<details class="sohbet">
 			<summary class="btn btn-wa"><?php echo cyt_simge( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span>WhatsApp</span></summary>
 			<div class="panel">
-				<p class="panel-bas"><strong>Size nasıl yardımcı olalım?</strong></p>
+				<p class="panel-bas"><strong>Size Nasıl Yardımcı Olalım?</strong></p>
 				<?php if ( ! $ilan ) : ?>
 					<ul>
 						<?php foreach ( cyt_konular() as $ad => $m ) : ?>

@@ -41,26 +41,21 @@ function cyt_kayar_bitir() {
 }
 
 function cyt_kategoriler() {
-	$aciklama = array(
-		'daire'  => 'Satılık ve kiralık daireler.',
-		'dukkan' => 'İşiniz için satılık ve kiralık dükkanlar.',
-		'arsa'   => 'Satılık arsalar. Arsanız için de yazın.',
-	);
-	$liste    = array();
-	foreach ( taxonomy_exists( 'emlak_turu' ) ? get_terms( array( 'taxonomy' => 'emlak_turu', 'hide_empty' => false ) ) : array() as $t ) {
-		$liste[] = array(
-			$t->name,
-			cyt_terim_adres( 'emlak_turu', $t->slug ),
-			isset( $aciklama[ $t->slug ] ) ? $t->slug : 'ev',
-			$t->description ? $t->description : ( $aciklama[ $t->slug ] ?? $t->name . ' ilanları.' ),
-		);
+	// Kartlar panelden gelir (Yazılar > Kategoriler). Kendiliğinden oluşan kategoriler sayılmaz;
+	// kişinin eklediği kategori yoksa bölüm basılmaz.
+	$hazir = array( 'emlak-haberleri', 'mahalle-rehberi', 'uncategorized' );
+	$liste = array();
+	foreach ( get_categories( array( 'hide_empty' => false, 'exclude' => array( (int) get_option( 'default_category' ) ) ) ) as $k ) {
+		if ( ! in_array( $k->slug, $hazir, true ) ) {
+			$liste[] = array( $k->name, get_category_link( $k ), 'ev', $k->description ? $k->description : cyt_bas_harf( $k->name ) . ' yazıları.' );
+		}
 	}
-	$liste[] = array( 'Satılık', cyt_terim_adres( 'islem', 'satilik' ), 'satilik', 'Satın alabileceğiniz mülkler.' );
-	$liste[] = array( 'Kiralık', cyt_terim_adres( 'islem', 'kiralik' ), 'anahtar', 'Kiralayabileceğiniz mülkler.' );
-	$liste[] = array( 'İnşaat', cyt_sayfa( 'insaat' ), 'insaat', 'Arsa ve inşaat işleriniz için.' );
+	if ( ! $liste ) {
+		return;
+	}
 	?>
 	<section class="bolum"><div class="kap">
-		<?php cyt_baslik( 'Kategoriler', 'Kategorinizi seçin', 'Size uygun gayrimenkul türünü seçerek ilanlara ulaşın.' ); ?>
+		<?php cyt_baslik( 'Kategoriler', 'Kategorinizi seçin', 'İlgilendiğiniz konuyu seçin.' ); ?>
 		<?php cyt_kayar_basla( 'kategori', 'Kategoriler' ); ?>
 			<?php foreach ( $liste as $k ) : ?>
 				<a href="<?php echo esc_url( $k[1] ); ?>">
@@ -112,7 +107,7 @@ function cyt_bolum_hakkimizda() {
 			<div class="kolaj-1"><?php cyt_foto( 'cyt_foto1', 'bina-aksam-dik.webp', 'Çankaya İnşaat projesinin akşam görünümü' ); ?></div>
 			<div class="kolaj-2"><?php cyt_foto( 'cyt_foto2', 'anahtar-teslim.webp', '' ); ?></div>
 			<?php if ( $oran ) : ?>
-				<p class="rozet-ev"><strong><?php echo esc_html( $oran ); ?></strong><?php echo esc_html( cyt_ayar( 'oran_yazi' ) ); ?></p>
+				<p class="rozet-ev"><strong><?php echo esc_html( $oran ); ?></strong><?php echo esc_html( cyt_bas_harf( cyt_ayar( 'oran_yazi' ) ) ); ?></p>
 			<?php endif; ?>
 		</div>
 		<div>
