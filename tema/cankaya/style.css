@@ -2,7 +2,7 @@
 Theme Name: Çankaya
 Description: Çankaya Gayrimenkul İnşaat için kurumsal emlak ve inşaat teması. İlanlar için "Çankaya İlan" eklentisiyle çalışır.
 Author: Çankaya Gayrimenkul İnşaat
-Version: 1.3.0
+Version: 1.3.1
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -400,7 +400,7 @@ del{font-size:15px;font-weight:400;color:var(--m)}
 .isik-kapat{right:14px;top:14px}.isik-once{left:14px;top:50%}.isik-sonra{right:14px;top:50%}
 
 /* hızlı iletişim */
-.hizli{position:fixed;right:20px;bottom:20px;z-index:31;display:flex;gap:10px}
+.hizli{position:fixed;right:20px;bottom:20px;z-index:31;display:flex}
 .sohbet{position:relative}.sohbet summary{list-style:none;width:100%}
 .sohbet summary::-webkit-details-marker{display:none}
 .panel{position:absolute;right:0;bottom:calc(100% + 10px);width:330px;max-height:min(70vh,560px);overflow-y:auto;background:#fff;color:var(--s);border-radius:var(--r);border-top:5px solid var(--k);box-shadow:0 14px 44px rgba(0,0,0,.3);padding:18px}
@@ -485,7 +485,7 @@ del{font-size:15px;font-weight:400;color:var(--m)}
  .isik-once,.isik-sonra{top:auto;bottom:18px}
  .sayi{margin:0;width:100%}
  .hizli{left:0;right:0;bottom:0;padding:10px 12px 15px;background:#fff;border-top:1px solid var(--c)}
- .hizli>.btn,.hizli .sohbet{flex:1}.hizli .btn{padding-inline:12px}.hizli .sohbet{position:static}
+ .hizli .sohbet{flex:1}.hizli .btn{padding-inline:12px}.hizli .sohbet{position:static}
  .panel{left:10px;right:10px;width:auto;bottom:calc(100% + 8px)}
  .basa{right:14px;bottom:86px}
 }

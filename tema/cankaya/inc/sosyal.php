@@ -61,13 +61,12 @@ function cyt_konular() {
 	);
 }
 
-/** Sağ alttaki Ara düğmesi ve WhatsApp sohbet kutusu. JavaScript olmadan da açılır. */
+/** Sağ alttaki WhatsApp sohbet kutusu. JavaScript olmadan da açılır. */
 function cyt_sohbet() {
 	$ilan  = is_singular( 'ilan' );
 	$mesaj = $ilan ? 'Merhaba, şu ilan hakkında bilgi almak istiyorum: ' . get_the_title( get_queried_object_id() ) . ' ' . get_permalink( get_queried_object_id() ) : '';
 	?>
 	<nav class="hizli" aria-label="Hızlı iletişim">
-		<a class="btn btn-s" href="tel:<?php echo esc_attr( CYT_TEL ); ?>">Ara</a>
 		<details class="sohbet">
 			<summary class="btn btn-wa"><?php echo cyt_simge( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span>WhatsApp</span></summary>
 			<div class="panel">
