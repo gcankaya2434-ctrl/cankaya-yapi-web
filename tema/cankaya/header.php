@@ -11,11 +11,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="atla" href="#icerik">İçeriğe geç</a>
-<aside class="serit" aria-label="Telefon ve sosyal medya"><div class="kap">
-	<a href="tel:<?php echo esc_attr( CYT_TEL ); ?>"><?php cyt_ciz( 'telefon' ); ?><?php echo esc_html( CYT_TEL_YAZI ); ?></a>
-	<span class="serit-adres"><?php echo esc_html( CYT_ADRES . ' | ' . CYT_SAAT ); ?></span>
-	<?php cyt_sosyal(); ?>
-</div></aside>
+<aside class="serit" aria-label="Sosyal medya"><div class="kap"><?php cyt_sosyal(); ?></div></aside>
 <header class="ust"><div class="kap">
 	<?php if ( has_custom_logo() ) : ?>
 		<div class="marka"><?php the_custom_logo(); ?></div>

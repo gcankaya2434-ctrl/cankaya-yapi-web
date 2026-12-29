@@ -29,10 +29,12 @@ kay(kare['on-aksam'].crop((890,0,1880,1500)).resize((792,1200),Image.LANCZOS),'b
 
 # ana sayfa üst görseli: binanın tamamı, gökyüzü saydam. Zemin, ağaç ve araçlar yanlara ve alta doğru yumuşakça kaybolur; binaya dokunulmaz.
 from PIL import ImageEnhance
-v=Image.open(K+'bina-aksam-seffaf.png'); al=np.asarray(v.split()[3],float)
-Y,X=np.mgrid[0:v.height,0:v.width]; X=X/v.width; Y=Y/v.height
 yum=lambda t:(lambda t:t*t*(3-2*t))(np.clip(t,0,1))
-yan=np.minimum(yum(X/.17),yum((1-X)/.055)); alt_kisim=yum((Y-.6)/.08)
-al*=(1-alt_kisim*(1-yan))*yum((1-Y)/.2)
-v=ImageEnhance.Contrast(ImageEnhance.Brightness(v.convert('RGB')).enhance(1.32)).enhance(1.04); v.putalpha(Image.fromarray(al.astype('uint8')))
-for w,ad in ((1600,'vitrin.webp'),(800,'vitrin-k.webp')): v.resize((w,round(1500*w/2688)),Image.LANCZOS).save(A+ad,'WEBP',quality=80,method=6)
+# (kaynak, çıktı adı, sol ve sağ yumuşama payı)
+for kaynak,cikti,sol,sag in (('bina','vitrin',.17,.055),('on','vitrin-on',.2,.15),('sag','vitrin-sag',.055,.17)):
+    v=Image.open(K+kaynak+'-aksam-seffaf.png'); al=np.array(v.split()[3],float)
+    Y,X=np.mgrid[0:v.height,0:v.width]; X=X/v.width; Y=Y/v.height
+    yan=np.minimum(yum(X/sol),yum((1-X)/sag)); alt_kisim=yum((Y-.6)/.08)
+    al*=(1-alt_kisim*(1-yan))*yum((1-Y)/.2)
+    v=ImageEnhance.Contrast(ImageEnhance.Brightness(v.convert('RGB')).enhance(1.32)).enhance(1.04); v.putalpha(Image.fromarray(al.astype('uint8')))
+    for w,ek in ((1600,''),(800,'-k')): v.resize((w,round(1500*w/2688)),Image.LANCZOS).save(A+cikti+ek+'.webp','WEBP',quality=80,method=6)

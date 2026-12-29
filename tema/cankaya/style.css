@@ -2,7 +2,7 @@
 Theme Name: Çankaya
 Description: Çankaya Gayrimenkul İnşaat için kurumsal emlak ve inşaat teması. İlanlar için "Çankaya İlan" eklentisiyle çalışır.
 Author: Çankaya Gayrimenkul İnşaat
-Version: 1.2.1
+Version: 1.3.0
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -62,9 +62,7 @@ p{margin:0 0 14px}
 
 /* üst şerit ve menü */
 .serit{background:var(--k);color:#fff;font-size:15px}
-.serit .kap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:50px}
-.serit a{text-decoration:none;font-weight:600}
-.serit .kap>a{display:inline-flex;align-items:center;gap:8px}
+.serit .kap{display:flex;align-items:center;justify-content:flex-end;min-height:50px}
 .sosyal{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
 .sosyal a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%}
 .sosyal .simge{width:55%;height:55%}
@@ -87,9 +85,14 @@ body.admin-bar .ust{top:32px}
 
 /* vitrin */
 .vitrin{background:var(--s);color:#fff;position:relative;isolation:isolate;overflow:hidden}
-.vitrin::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/insaat.svg) left -60px bottom/auto 90% no-repeat;opacity:.16}
-.vitrin .kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:20px;align-items:center}
-.vitrin-yazi{padding:48px 0 130px}
+.vitrin::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(23,20,17,.94) 14%,rgba(23,20,17,.78) 38%,transparent 60%)}
+.vitrin .kap{min-height:clamp(600px,44vw,720px);display:grid;align-items:center}
+/* hareketli arka plan: sahnenin tamamı çok yavaş yaklaşıp uzaklaşır, binanın üç açısı yumuşakça değişir */
+.sahne{position:absolute;inset:0;z-index:-2;transform-origin:80% 72%;background:radial-gradient(46% 62% at 72% 62%,rgba(239,108,0,.3),transparent),linear-gradient(#131216,#201b1d 46%,#33231a 78%,#171411 96%)}
+.sahne::before{content:"";position:absolute;inset:0;background:url(assets/insaat.svg) left -60px bottom/auto 90% no-repeat;opacity:.2}
+.sahne img{position:absolute;right:max(2.5%,calc(50% - 860px));bottom:88px;width:min(57%,920px);height:auto}
+.sahne img+img{opacity:0}
+.vitrin-yazi{max-width:min(560px,45%);padding:48px 0 130px}
 .kicker{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;color:var(--k);margin:0 0 8px}
 .kicker .cizim{width:24px;height:24px}
 .vitrin .kicker,.koyu .kicker,.haber .kicker{color:#fff}
@@ -97,10 +100,7 @@ body.admin-bar .ust{top:32px}
 em{font-style:normal}
 .vitrin em,.koyu em{color:var(--ta)}
 .vitrin-yazi>p:not(.kicker){max-width:540px;margin-bottom:26px;color:#ebe5df}
-.vitrin-resim{position:relative;margin:8px 0 104px}
-.vitrin-resim::before{content:"";position:absolute;inset:-8% -6% 0;z-index:-1;background:radial-gradient(closest-side,rgba(239,108,0,.22),transparent)}
-.vitrin-resim img{width:100%;height:auto}
-.vitrin-resim .secili{--y:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);--d:linear-gradient(transparent,#000 9%,#000 82%,transparent);-webkit-mask:var(--y),var(--d);mask:var(--y),var(--d);-webkit-mask-composite:source-in;mask-composite:intersect}
+.sahne .secili{--y:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);--d:linear-gradient(transparent,#000 9%,#000 82%,transparent);-webkit-mask:var(--y),var(--d);mask:var(--y),var(--d);-webkit-mask-composite:source-in;mask-composite:intersect}
 .rakamlar{display:flex;flex-wrap:wrap;gap:24px 34px;list-style:none;padding:0;margin:0}
 .rakamlar li{display:grid;grid-template-columns:auto auto;column-gap:14px;align-items:center;font-size:17px}
 .rakamlar .cizim{grid-row:span 2;width:46px;height:46px;stroke-width:1.2}
@@ -422,7 +422,6 @@ del{font-size:15px;font-weight:400;color:var(--m)}
  .kategori .kayar-ic{--n:4}.bolge .kayar-ic{--n:4}
 }
 @media(max-width:960px){
- .serit-adres{display:none}
  .ust .kap{min-height:78px}
  .marka{margin-right:auto}
  .menu-ac{order:3;display:grid;place-items:center;width:48px;height:46px;border-radius:11px;cursor:pointer}
@@ -434,9 +433,12 @@ del{font-size:15px;font-weight:400;color:var(--m)}
  .menu .menu-item-has-children>a::after{display:none}
  .menu .sub-menu{position:static;opacity:1;visibility:visible;transform:none;background:none;color:#ebe5df;box-shadow:none;padding:0 0 0 18px}
  .menu .sub-menu a{padding:10px 4px}
- .vitrin .kap,.hakkimizda .kap,.neden .kap,.yorumlar .kap,.iki,.duzen,.yanli,.haber .kap,.cagri .kap{grid-template-columns:minmax(0,1fr)}
- .vitrin-yazi{padding:44px 0 6px}
- .vitrin-resim{margin:0 -14px 8px}
+ .hakkimizda .kap,.neden .kap,.yorumlar .kap,.iki,.duzen,.yanli,.haber .kap,.cagri .kap{grid-template-columns:minmax(0,1fr)}
+ .vitrin .kap{min-height:0}
+ .vitrin-yazi{max-width:none;padding:44px 0 calc(60vw + 10px)}
+ .vitrin::after{background:linear-gradient(rgba(23,20,17,.55) 30%,transparent 62%)}
+ .sahne{transform-origin:50% 86%}
+ .sahne img{right:6%;bottom:20px;width:88%}
  .arama-alani{margin-top:30px}.arama-ust{color:var(--s)}
  .hakkimizda .kap,.neden .kap,.yorumlar .kap{gap:36px}
  .orta+.dortlu-izgara>.kart{width:calc((100% - 20px)/2)}
@@ -489,12 +491,16 @@ del{font-size:15px;font-weight:400;color:var(--m)}
 }
 @media(min-width:961px){.menu li:hover>.sub-menu,.menu li:focus-within>.sub-menu{opacity:1;visibility:visible;transform:none}}
 /* Hareketler: kısa ve yumuşak. Sayfa geçişinde üst bant sabit kalır, içerik yumuşakça değişir; desteklemeyen tarayıcıda sayfa normal açılır. */
+@keyframes yaklas{to{transform:scale(1.1)}}
+@keyframes aci{0%,28.33%{opacity:1}33.33%,95%{opacity:0}100%{opacity:1}}
 @keyframes cok{40%{transform:translateY(3px) scale(.92);box-shadow:inset 0 3px 7px rgba(0,0,0,.35),0 1px 0 var(--dudak)}}
 @keyframes cukur{0%{opacity:0;transform:scale(.08)}40%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 @keyframes gel{from{opacity:0}}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
 @keyframes cik{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:no-preference){
+.sahne{will-change:transform;animation:yaklas 18s ease-in-out infinite alternate}
+.sahne.uclu img{animation:aci 42s linear infinite}.sahne.uclu img:nth-of-type(2){animation-delay:-28s}.sahne.uclu img:nth-of-type(3){animation-delay:-14s}
 @view-transition{navigation:auto}
 .ust{view-transition-name:ust}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.24s;animation-timing-function:ease-out}

@@ -52,6 +52,18 @@
 		document.addEventListener('animationend', function (e) { if (e.animationName === 'cok') e.target.classList.remove('cok'); });
 	}
 
+	// Üst görsel: diğer açılar sayfa yüklendikten sonra iner, hepsi hazır olunca geçiş başlar.
+	var sahne = document.querySelector('.sahne'), digerAci = sahne ? sahne.querySelectorAll('img[data-src]') : [];
+	if (digerAci.length && !azHareket) {
+		addEventListener('load', function () {
+			Promise.all([].map.call(digerAci, function (g) {
+				g.srcset = g.dataset.srcset;
+				g.src = g.dataset.src;
+				return g.decode();
+			})).then(function () { sahne.classList.add('uclu'); }).catch(function () {});
+		});
+	}
+
 	// Kayan şeritler: oklar ve sayfa noktaları.
 	document.querySelectorAll('.kayar').forEach(function (k) {
 		var ic = k.querySelector('.kayar-ic'), dugme = k.querySelector('.kayar-dugme'), noktalar = k.querySelector('.noktalar');

@@ -4,7 +4,22 @@ get_header();
 $gorsel = get_header_image();
 $adet   = post_type_exists( 'ilan' ) ? (int) wp_count_posts( 'ilan' )->publish : 0;
 ?>
-<div class="vitrin"><div class="kap">
+<div class="vitrin">
+	<div class="sahne">
+		<?php if ( $gorsel ) : ?>
+			<img class="secili" src="<?php echo esc_url( $gorsel ); ?>" alt="" width="1200" height="960" fetchpriority="high">
+		<?php else : ?>
+			<?php
+			$yol = get_template_directory_uri() . '/assets/vitrin';
+			// İlk açı hemen, diğer ikisi sayfa yüklendikten sonra iner (tema.js).
+			foreach ( array( '', '-on', '-sag' ) as $i => $aci ) :
+				$kume = $yol . $aci . '-k.webp 800w, ' . $yol . $aci . '.webp 1600w';
+				?>
+				<img <?php echo $i ? 'data-src' : 'src'; ?>="<?php echo esc_url( $yol . $aci . '.webp' ); ?>" <?php echo $i ? 'data-srcset' : 'srcset'; ?>="<?php echo esc_attr( $kume ); ?>" sizes="(max-width:960px) 100vw, 900px" alt="<?php echo $i ? '' : 'Çankaya İnşaat projesi, akşam görünümü'; ?>" width="1600" height="893"<?php echo $i ? '' : ' fetchpriority="high"'; ?>>
+			<?php endforeach; ?>
+		<?php endif; ?>
+	</div>
+<div class="kap">
 	<div class="vitrin-yazi">
 		<p class="kicker"><?php cyt_ciz( 'ev' ); ?>Çankaya Gayrimenkul İnşaat’a hoş geldiniz</p>
 		<h1>Gayrimenkul ve <em>inşaatta</em> 1997’den bugüne yanınızdayız</h1>
@@ -29,13 +44,6 @@ $adet   = post_type_exists( 'ilan' ) ? (int) wp_count_posts( 'ilan' )->publish :
 				<a class="btn btn-k" href="<?php echo esc_url( cyt_ilan_adres() ); ?>">İlanlara bakın</a>
 				<a class="btn btn-ac" href="<?php echo esc_url( cyt_proje_adres() ); ?>">Projelerimiz</a>
 			</div>
-		<?php endif; ?>
-	</div>
-	<div class="vitrin-resim">
-		<?php if ( $gorsel ) : ?>
-			<img class="secili" src="<?php echo esc_url( $gorsel ); ?>" alt="" width="1200" height="960" fetchpriority="high">
-		<?php else : ?>
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/vitrin.webp' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/vitrin-k.webp' ); ?> 800w, <?php echo esc_url( get_template_directory_uri() . '/assets/vitrin.webp' ); ?> 1600w" sizes="(max-width:960px) 100vw, 740px" alt="Çankaya İnşaat projesi, akşam görünümü" width="1600" height="893" fetchpriority="high">
 		<?php endif; ?>
 	</div>
 </div></div>
