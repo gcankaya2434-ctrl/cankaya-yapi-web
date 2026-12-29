@@ -190,15 +190,27 @@
 		kutu.setAttribute('aria-label', 'Fotoğraf görüntüleyici');
 		kutu.innerHTML = '<button type="button" class="isik-kapat" aria-label="Kapat">×</button>' +
 			'<button type="button" class="isik-once" aria-label="Önceki fotoğraf">‹</button>' +
-			'<figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>' +
+			'<figure><img alt=""><video controls playsinline hidden></video><figcaption aria-live="polite"></figcaption></figure>' +
 			'<button type="button" class="isik-sonra" aria-label="Sonraki fotoğraf">›</button>';
 		document.body.appendChild(kutu);
 		var resim = kutu.querySelector('img');
+		var film = kutu.querySelector('video');
 		var altyazi = kutu.querySelector('figcaption');
 		var liste = [];
 		var sira = 0;
 		var goster = function (i) {
 			sira = (i + liste.length) % liste.length;
+			film.pause();
+			film.hidden = !liste[sira].video;
+			resim.hidden = !film.hidden;
+			if (!film.hidden) {
+				film.src = liste[sira].adres;
+				film.setAttribute('aria-label', liste[sira].baslik);
+				altyazi.textContent = liste[sira].baslik;
+				var oynat = film.play();
+				if (oynat) oynat.catch(function () {}); // Tarayıcı izin vermezse ziyaretçi düğmeyle başlatır.
+				return;
+			}
 			if (resim.getAttribute('src') !== liste[sira].adres) {
 				resim.style.opacity = 0; // Yeni fotoğraf inince belirir, eskisi yanlış yazıyla kalmaz.
 				resim.src = liste[sira].adres;
@@ -219,24 +231,27 @@
 			kutu.showModal();
 		};
 		document.addEventListener('click', function (e) {
-			var kare = e.target.closest('.kare');
+			var ac = e.target.closest('.kare-ac');
+			var kare = ac ? ac.closest('.kart').querySelector('.kare') : e.target.closest('.kare');
 			if (e.ctrlKey || e.metaKey || e.shiftKey || !kare) return;
 			e.preventDefault();
 			var hepsi = Array.prototype.filter.call(kare.parentNode.querySelectorAll('.kare'), function (k) { return !k.hidden; });
-			isikAc(hepsi.map(function (k) { return { adres: k.href, baslik: k.dataset.baslik }; }), hepsi.indexOf(kare));
+			isikAc(hepsi.map(function (k) { return { adres: k.href, baslik: k.dataset.baslik, video: 'video' in k.dataset }; }), hepsi.indexOf(kare));
 		});
+		kutu.addEventListener('close', function () { film.pause(); });
 		kutu.querySelector('.isik-kapat').addEventListener('click', function () { kutu.close(); });
 		kutu.querySelector('.isik-once').addEventListener('click', function () { goster(sira - 1); });
 		kutu.querySelector('.isik-sonra').addEventListener('click', function () { goster(sira + 1); });
 		kutu.addEventListener('click', function (e) { if (e.target === kutu) kutu.close(); });
 		kutu.addEventListener('keydown', function (e) {
+			if (liste.length < 2) return; // Videoda ok tuşları ileri ve geri sarar.
 			if (e.key === 'ArrowLeft') goster(sira - 1);
 			if (e.key === 'ArrowRight') goster(sira + 1);
 		});
 		var basX = null;
 		kutu.addEventListener('touchstart', function (e) { basX = e.touches[0].clientX; }, { passive: true });
 		kutu.addEventListener('touchend', function (e) {
-			if (basX === null) return;
+			if (basX === null || liste.length < 2) return;
 			var fark = e.changedTouches[0].clientX - basX;
 			if (Math.abs(fark) > 50) goster(sira + (fark < 0 ? 1 : -1));
 			basX = null;

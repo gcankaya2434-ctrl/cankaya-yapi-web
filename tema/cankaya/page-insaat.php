@@ -10,7 +10,7 @@ while ( have_posts() ) :
 		<div class="iki insaat-giris"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/galeri/sag-gunduz.webp' ); ?>" alt="Çankaya İnşaat projesinin sağdan görünümü" width="1600" height="893">
 		<div class="yazi-ic">
 			<?php cyt_baslik( 'İnşaat', '1997’den bugüne inşaat sektöründeyiz' ); ?>
-			<p>Çeşitli lokasyonlardaki projelerde kısmen veya tamamen yer aldık. Arsanızın ve inşaat projenizin değerlendirilmesi için sizi ofisimize bekliyoruz.</p>
+			<p>Farklı lokasyonlardaki çeşitli projelere, kimi zaman sürecin tamamını üstlenerek, kimi zaman belirli aşamalarında yer alarak katkı sağladık. Arsanızın ve inşaat projenizin değerlendirilmesi için sizi ofisimize bekliyoruz.</p>
 			<?php the_content(); ?>
 			<p class="dugmeler"><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, inşaat hakkında görüşmek istiyorum.' ) ); ?>">WhatsApp’tan yazın</a><a class="btn btn-s" href="tel:<?php echo esc_attr( CYT_TEL ); ?>">Arayın</a></p>
 		</div></div>

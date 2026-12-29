@@ -4,7 +4,6 @@ import numpy as np
 K='/mnt/project-files/tema/gorsel/kaynak/'; A='/home/user/cankaya-yapi-web/tema/cankaya/assets/'
 kay=lambda i,ad,q=82:i.convert('RGB').save(A+ad,'WEBP',quality=q,method=6)
 g=Image.open(K+'bina-gunduz.png').convert('RGB')
-h=g.crop((60,0,1935,1500)); kay(h.resize((1280,1024),Image.LANCZOS),'bina.webp'); kay(h.resize((720,576),Image.LANCZOS),'bina-k.webp',78)
 a=Image.open(K+'bina-aksam-seffaf.png')
 def gok(w,y,ust,orta,alt):
     t=np.linspace(0,1,y)[:,None]; u,o,l=[np.array(c,float) for c in (ust,orta,alt)]
@@ -27,3 +26,13 @@ for n in ('on','sag','arka'):
 for n,i in kare.items():
     kay(i.resize((1600,893),Image.LANCZOS),f'galeri/{n}.webp',78); kay(i.resize((640,357),Image.LANCZOS),f'galeri/{n}-k.webp',74)
 kay(kare['on-aksam'].crop((890,0,1880,1500)).resize((792,1200),Image.LANCZOS),'bina-aksam-dik.webp')
+
+# ana sayfa üst görseli: binanın tamamı, gökyüzü saydam. Zemin, ağaç ve araçlar yanlara ve alta doğru yumuşakça kaybolur; binaya dokunulmaz.
+from PIL import ImageEnhance
+v=Image.open(K+'bina-aksam-seffaf.png'); al=np.asarray(v.split()[3],float)
+Y,X=np.mgrid[0:v.height,0:v.width]; X=X/v.width; Y=Y/v.height
+yum=lambda t:(lambda t:t*t*(3-2*t))(np.clip(t,0,1))
+yan=np.minimum(yum(X/.17),yum((1-X)/.055)); alt_kisim=yum((Y-.6)/.08)
+al*=(1-alt_kisim*(1-yan))*yum((1-Y)/.2)
+v=ImageEnhance.Contrast(ImageEnhance.Brightness(v.convert('RGB')).enhance(1.32)).enhance(1.04); v.putalpha(Image.fromarray(al.astype('uint8')))
+for w,ad in ((1600,'vitrin.webp'),(800,'vitrin-k.webp')): v.resize((w,round(1500*w/2688)),Image.LANCZOS).save(A+ad,'WEBP',quality=80,method=6)

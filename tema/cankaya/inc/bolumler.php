@@ -168,7 +168,7 @@ function cyt_bolum_neden() {
 	<section class="bolum neden"><div class="kap">
 		<div>
 			<?php cyt_baslik( 'Neden Çankaya?', 'Gayrimenkul ve inşaatta 30 yıla yakın deneyim' ); ?>
-			<p>1997 yılından bu yana inşaat ve gayrimenkul sektöründe hizmet veriyoruz. Çeşitli lokasyonlardaki projelerde kısmen veya tamamen yer aldık.</p>
+			<p>1997 yılından bu yana inşaat ve gayrimenkul alanında edindiğimiz birikimi, güven ve özen anlayışıyla sizlere sunuyoruz. Farklı lokasyonlardaki çeşitli projelere, kimi zaman sürecin tamamını üstlenerek, kimi zaman belirli aşamalarında yer alarak katkı sağladık.</p>
 			<p>Alım, satım, kiralama ve inşaat süreçlerinizi yüz yüze görüşmek için sizi Meram Alakova’daki ofisimize bekliyoruz.</p>
 		</div>
 		<ul class="dortlu">
@@ -263,7 +263,7 @@ function cyt_bolum_hesap() {
 				</dl>
 				<div class="pasta" id="h-pasta"><span><i></i>Ana para</span><span><i></i>Faiz</span></div>
 			</div>
-			<p class="not">Tahmini hesaplamadır. Banka masrafları ve sigorta dahil değildir; kesin tutarı bankanız bildirir.</p>
+			<p class="not">Tahmini hesaplamadır ve konut kredisine göredir; faiz oranını bankanızdan öğrenip yazın. Diğer kredilerde vergi eklenebilir. Banka masrafları ve sigorta dahil değildir; kesin tutarı bankanız bildirir.</p>
 		</form>
 		<img class="hesap-resim" src="<?php echo esc_url( get_template_directory_uri() . '/assets/maket.webp' ); ?>" alt="" width="800" height="760" loading="lazy">
 	</div></section>
@@ -284,27 +284,6 @@ function cyt_bolum_haber() {
 			<input id="haber-metin" name="text" required placeholder="Örn. Alakova’da satılık 3+1">
 			<button class="btn btn-k" type="submit">WhatsApp’tan gönder</button>
 		</form>
-	</div></section>
-	<?php
-}
-
-function cyt_bolum_ekip() {
-	$ekip = post_type_exists( 'cy_ekip' ) ? get_posts( array( 'post_type' => 'cy_ekip', 'numberposts' => 8, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ) : array();
-	?>
-	<section class="bolum"><div class="kap">
-		<div class="orta"><?php cyt_baslik( 'Ekibimiz', 'Danışman kadromuz', 'Gayrimenkul süreçlerinizde size eşlik eden ekibimiz.' ); ?></div>
-		<div class="ekip">
-			<?php if ( ! $ekip ) : // Panelde ekip eklenene kadar. ?>
-				<div><div class="foto"><?php cyt_ciz( 'kisi' ); ?></div><h3>Gürhan Çankaya</h3><p>Emlak Danışmanı</p></div>
-			<?php endif; ?>
-			<?php foreach ( $ekip as $k ) : ?>
-				<div>
-					<div class="foto"><?php echo has_post_thumbnail( $k ) ? get_the_post_thumbnail( $k, 'medium_large', array( 'alt' => '' ) ) : cyt_cizim( 'kisi' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-					<h3><?php echo esc_html( get_the_title( $k ) ); ?></h3>
-					<p><?php echo esc_html( (string) get_post_meta( $k->ID, 'cy_gorev', true ) ); ?></p>
-				</div>
-			<?php endforeach; ?>
-		</div>
 	</div></section>
 	<?php
 }
@@ -361,5 +340,61 @@ function cyt_bolum_cagri() {
 			<a class="btn btn-s" href="<?php echo esc_url( cyt_sayfa( 'mulk-sat' ) ); ?>">Mülkünüzü satalım</a>
 		</div>
 	</div></section>
+	<?php
+}
+
+/** Sosyal medyada yayınlananlar: site kartı biçiminde, büyütme penceresinde açılır. Panelden kapatılabilir. */
+function cyt_bolum_paylasimlar( $adet = 4 ) {
+	if ( ! function_exists( 'cy_paylasim_acik' ) || ! cy_paylasim_acik() ) {
+		return;
+	}
+	$liste = get_posts( array( 'post_type' => 'cy_paylasim', 'numberposts' => $adet ) );
+	if ( ! $liste ) {
+		return;
+	}
+	?>
+	<section class="bolum paylasimlar"><div class="kap">
+		<div class="orta"><?php cyt_baslik( 'Sosyal medya', 'Son paylaşımlarımız', 'Instagram ve Facebook sayfalarımızda yayınladıklarımız.' ); ?></div>
+		<div class="izgara dortlu-izgara"><?php array_map( 'cyt_paylasim_karti', $liste ); ?></div>
+		<div class="takip"><p>Bizi takip edin</p><?php cyt_sosyal( 'buyuk' ); ?></div>
+	</div></section>
+	<?php
+}
+
+function cyt_paylasim_karti( $p ) {
+	$baslik = get_the_title( $p );
+	$etiket = (string) get_post_meta( $p->ID, 'cy_etiket', true );
+	$metin  = (string) get_post_meta( $p->ID, 'cy_metin', true );
+	$ig     = (string) get_post_meta( $p->ID, 'cy_instagram', true );
+	$video  = (string) get_post_meta( $p->ID, 'cy_video_dosya', true );
+	$foto   = cyt_fotograflar( $p->ID );
+	if ( ! $foto ) {
+		return;
+	}
+	?>
+	<div class="kart paylasim">
+		<div class="foto">
+			<?php if ( $video ) : ?>
+				<a class="kare" href="<?php echo esc_url( $video ); ?>" data-video data-baslik="<?php echo esc_attr( $baslik ); ?>"><?php echo wp_get_attachment_image( $foto[0], 'medium_large', false, array( 'loading' => 'lazy' ) ); ?><span class="oynat"><?php cyt_ciz( 'oynat' ); ?></span></a>
+				<?php
+			else :
+				foreach ( $foto as $i => $f ) {
+					cyt_kare( $f, $baslik, $i + 1 ); // İlki kapaktır, diğerleri büyütme penceresinde gezilir.
+				}
+			endif;
+			?>
+		</div>
+		<div class="ic">
+			<?php if ( $etiket ) : ?><span class="etiket"><?php echo esc_html( $etiket ); ?></span><?php endif; ?>
+			<h3><?php echo esc_html( $baslik ); ?></h3>
+			<?php if ( $metin ) : ?><p class="paylasim-metin"><?php echo esc_html( $metin ); ?></p><?php endif; ?>
+			<div class="kart-alt">
+				<a class="btn btn-k kare-ac" href="<?php echo esc_url( $video ? $video : (string) wp_get_attachment_image_url( $foto[0], 'full' ) ); ?>"><?php if ( $video ) { cyt_ciz( 'oynat' ); } echo $video ? 'Videoyu izle' : ( count( $foto ) > 1 ? 'İncele (' . (int) count( $foto ) . ')' : 'Büyüt' ); ?><span class="screen-reader-text">: <?php echo esc_html( $baslik ); ?></span></a>
+				<?php if ( $ig ) : ?>
+					<span class="sosyal"><a class="ag-instagram" href="<?php echo esc_url( $ig ); ?>" aria-label="<?php echo esc_attr( $baslik . ', Instagram’da aç' ); ?>" rel="noopener"><?php echo cyt_simge( 'instagram' ); // phpcs:ignore WordPress.Security.EscapeOutput -- sabit SVG. ?></a></span>
+				<?php endif; ?>
+			</div>
+		</div>
+	</div>
 	<?php
 }

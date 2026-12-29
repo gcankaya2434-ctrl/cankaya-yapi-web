@@ -33,9 +33,9 @@ $adet   = post_type_exists( 'ilan' ) ? (int) wp_count_posts( 'ilan' )->publish :
 	</div>
 	<div class="vitrin-resim">
 		<?php if ( $gorsel ) : ?>
-			<img src="<?php echo esc_url( $gorsel ); ?>" alt="" width="1200" height="960" fetchpriority="high">
+			<img class="secili" src="<?php echo esc_url( $gorsel ); ?>" alt="" width="1200" height="960" fetchpriority="high">
 		<?php else : ?>
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/bina.webp' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/bina-k.webp' ); ?> 720w, <?php echo esc_url( get_template_directory_uri() . '/assets/bina.webp' ); ?> 1280w" sizes="(max-width:960px) 100vw, 620px" alt="Çankaya İnşaat projesi, gündüz görünümü" width="1280" height="1024" fetchpriority="high">
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/vitrin.webp' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/vitrin-k.webp' ); ?> 800w, <?php echo esc_url( get_template_directory_uri() . '/assets/vitrin.webp' ); ?> 1600w" sizes="(max-width:960px) 100vw, 740px" alt="Çankaya İnşaat projesi, akşam görünümü" width="1600" height="893" fetchpriority="high">
 		<?php endif; ?>
 	</div>
 </div></div>
@@ -61,6 +61,9 @@ cyt_bolgeler();
 cyt_bolum_hakkimizda();
 
 $ilanlar = cyt_ilanlar();
+if ( ! $ilanlar ) {
+	cyt_bolum_paylasimlar(); // İlan yokken boş kutudan önce paylaşımlar görünsün.
+}
 ?>
 <section class="bolum"><div class="kap">
 	<div class="bas-sag">
@@ -83,6 +86,9 @@ $ilanlar = cyt_ilanlar();
 </div></section>
 
 <?php
+if ( $ilanlar ) {
+	cyt_bolum_paylasimlar();
+}
 $projeler = cyt_projeler( 4 );
 if ( 1 === count( $projeler ) && cyt_fotograflar( $projeler[0]->ID ) ) :
 	$ozet = has_excerpt( $projeler[0] ) ? get_the_excerpt( $projeler[0] ) : cyt_proje_ozet( $projeler[0] );
@@ -114,7 +120,6 @@ cyt_bolum_neden();
 cyt_bolum_yorumlar();
 cyt_bolum_hesap();
 cyt_bolum_haber();
-cyt_bolum_ekip();
 cyt_bolum_yazilar();
 cyt_bolum_cagri();
 get_footer();

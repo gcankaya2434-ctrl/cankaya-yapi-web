@@ -24,6 +24,7 @@ function cyt_cizim( $ad ) {
 		'kisi'    => 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6',
 		'ok'      => 'M4 12h16M14 6l6 6-6 6',
 		'geri'    => 'M20 12H4M10 6l-6 6 6 6',
+		'oynat'   => 'M8 5v14l11-7z',
 		'yukari'  => 'M6 13l6-6 6 6M6 19l6-6 6 6',
 	);
 	return '<svg class="cizim" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="' . esc_attr( $yol[ $ad ] ) . '"/></svg>';

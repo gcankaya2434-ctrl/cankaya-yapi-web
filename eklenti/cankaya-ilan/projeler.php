@@ -33,7 +33,7 @@ function cy_proje_turu_kaydet() {
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => 'cy_meta_yetkisi',
 	) );
-	foreach ( array( 'ilan', 'proje' ) as $tur ) {
+	foreach ( array( 'ilan', 'proje', 'cy_paylasim' ) as $tur ) {
 		register_post_meta( $tur, 'cy_galeri', array(
 			'type'              => 'string',
 			'description'       => 'Fotoğraf kimlikleri, virgülle',
@@ -55,7 +55,7 @@ function cy_kimlik_listesi( $deger ) {
 }
 
 add_action( 'add_meta_boxes', function ( $tur ) {
-	if ( ! in_array( $tur, array( 'ilan', 'proje' ), true ) ) {
+	if ( ! in_array( $tur, array( 'ilan', 'proje', 'cy_paylasim' ), true ) ) {
 		return;
 	}
 	add_meta_box( 'cy_foto', 'Fotoğraflar (galeri)', function ( $post ) {
@@ -76,7 +76,7 @@ add_action( 'add_meta_boxes', function ( $tur ) {
 	}
 } );
 
-foreach ( array( 'ilan', 'proje' ) as $cy_tur ) {
+foreach ( array( 'ilan', 'proje', 'cy_paylasim' ) as $cy_tur ) {
 	add_action( 'save_post_' . $cy_tur, function ( $id ) {
 		if ( ! isset( $_POST['cy_foto_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['cy_foto_nonce'] ), 'cy_foto_kaydet' ) || ! current_user_can( 'edit_post', $id ) ) {
 			return;
@@ -92,8 +92,8 @@ foreach ( array( 'ilan', 'proje' ) as $cy_tur ) {
 
 add_action( 'admin_enqueue_scripts', function ( $sayfa ) {
 	$ekran = get_current_screen();
-	if ( in_array( $sayfa, array( 'post.php', 'post-new.php' ), true ) && $ekran && in_array( $ekran->post_type, array( 'ilan', 'proje' ), true ) ) {
+	if ( in_array( $sayfa, array( 'post.php', 'post-new.php' ), true ) && $ekran && in_array( $ekran->post_type, array( 'ilan', 'proje', 'cy_paylasim' ), true ) ) {
 		wp_enqueue_media();
-		wp_enqueue_script( 'cy-yonetim', plugins_url( 'yonetim.js', __FILE__ ), array(), '0.5.0', true );
+		wp_enqueue_script( 'cy-yonetim', plugins_url( 'yonetim.js', __FILE__ ), array(), '0.6.0', true );
 	}
 } );

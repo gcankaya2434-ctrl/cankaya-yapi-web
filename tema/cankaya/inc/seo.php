@@ -119,6 +119,7 @@ add_action( 'wp_head', function () {
 			'telephone'    => CYT_TEL,
 			'address'      => array( '@type' => 'PostalAddress', 'streetAddress' => 'Alakova Mah. Çamlıca Cd. No:34/c', 'addressLocality' => 'Meram', 'addressRegion' => 'Konya', 'addressCountry' => 'TR' ),
 			'openingHours' => 'Mo-Su 09:00-19:00',
+			'sameAs'       => array_values( array_filter( array_map( 'cyt_ag_adresi', array_keys( cyt_aglar() ) ) ) ),
 		);
 	} elseif ( is_singular( 'post' ) ) {
 		$sema = array( '@type' => 'BlogPosting', 'headline' => get_the_title(), 'datePublished' => get_the_date( 'c' ), 'dateModified' => get_the_modified_date( 'c' ), 'mainEntityOfPage' => get_permalink(), 'publisher' => array( '@type' => 'Organization', 'name' => 'Çankaya Gayrimenkul İnşaat' ) );

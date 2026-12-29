@@ -1,6 +1,6 @@
 <?php
 /**
- * Müşteri yorumları ve ekip. Sitede ayrı sayfaları yoktur; tema bölüm olarak gösterir.
+ * Müşteri yorumları ve paylaşımların panel alanları. Sitede ayrı sayfaları yoktur; tema bölüm olarak gösterir.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -11,8 +11,11 @@ function cy_kisi_alanlari() {
 			'cy_alt_baslik' => 'Kısa bilgi (ör. Alakova, daire alıcısı)',
 			'cy_puan'       => 'Yıldız (1-5)',
 		),
-		'cy_ekip'  => array(
-			'cy_gorev' => 'Görevi',
+		'cy_paylasim' => array(
+			'cy_etiket'      => 'Etiket (Reels, Gönderi, Rehber, Haber)',
+			'cy_metin'       => 'Kısa açıklama',
+			'cy_instagram'   => 'Instagram bağlantısı',
+			'cy_video_dosya' => 'Video adresi (Ortam > video > Dosya adresini kopyala)',
 		),
 	);
 }
@@ -29,18 +32,6 @@ add_action( 'init', function () {
 		'show_ui'   => true,
 		'menu_icon' => 'dashicons-format-quote',
 		'supports'  => array( 'title', 'editor', 'thumbnail' ),
-	) );
-	register_post_type( 'cy_ekip', array(
-		'labels'    => array(
-			'name'          => 'Ekip',
-			'singular_name' => 'Kişi',
-			'add_new_item'  => 'Ekibe kişi ekle (ad soyad)',
-			'edit_item'     => 'Kişiyi düzenle',
-		),
-		'public'    => false,
-		'show_ui'   => true,
-		'menu_icon' => 'dashicons-groups',
-		'supports'  => array( 'title', 'thumbnail', 'page-attributes' ),
 	) );
 } );
 

@@ -12,7 +12,7 @@ while ( have_posts() ) :
 			<div class="iki">
 				<div>
 					<h2>Hikayemiz</h2>
-					<p>1997 yılında kurulan Çankaya Gayrimenkul İnşaat, 30 yıla yakın süredir inşaat ve gayrimenkul sektöründe hizmet vermektedir. Bu süreçte çeşitli lokasyonlardaki projelerde kısmen veya tamamen yer aldık.</p>
+					<p>1997 yılında kurulan Çankaya Gayrimenkul İnşaat, 30 yıla yakın süredir inşaat ve gayrimenkul sektöründe hizmet vermektedir. Bu süreçte farklı lokasyonlardaki çeşitli projelere, kimi zaman sürecin tamamını üstlenerek, kimi zaman belirli aşamalarında yer alarak katkı sağladık.</p>
 				</div>
 				<div>
 					<h2>Hizmet anlayışımız</h2>
@@ -27,7 +27,6 @@ endwhile;
 cyt_bolum_hakkimizda();
 cyt_bolum_haber();
 cyt_bolum_yorumlar();
-cyt_bolum_ekip();
 cyt_bolum_cagri();
 cyt_bolum_yazilar();
 get_footer();

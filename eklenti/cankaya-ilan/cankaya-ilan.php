@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Çankaya İlan
- * Description: Emlak ilanları ve inşaat projeleri. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
- * Version: 0.5.0
+ * Description: Emlak ilanları, inşaat projeleri ve sosyal medya paylaşımları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
+ * Version: 0.6.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -14,6 +14,8 @@ const CY_TELEFON = '905556774030';
 
 require __DIR__ . '/projeler.php';
 require __DIR__ . '/yorum-ekip.php';
+require __DIR__ . '/paylasim.php';
+require __DIR__ . '/hazir.php';
 
 /** Alanlar: anahtar => [ etiket, yayın için zorunlu mu ] */
 function cy_alanlar() {
@@ -121,7 +123,10 @@ function cy_turleri_kaydet() {
 }
 add_action( 'init', 'cy_turleri_kaydet' );
 
-register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
+register_deactivation_hook( __FILE__, function () {
+	wp_clear_scheduled_hook( 'cy_ig_saatlik' );
+	flush_rewrite_rules();
+} );
 
 register_activation_hook( __FILE__, function () {
 	cy_turleri_kaydet();

@@ -13,11 +13,12 @@ if ( is_tax() ) {
 		}
 	}
 }
+$adet = (int) wp_count_posts( 'ilan' )->publish;
 cyt_sayfa_basligi( $baslik ? $baslik . ' İlanları' : 'İlanlar' );
 ?>
 <section class="bolum"><div class="kap">
 	<?php cyt_arama(); ?>
-	<h2 class="sonuc-sayisi"><?php echo (int) $wp_query->found_posts; ?> ilan</h2>
+	<?php if ( $adet ) : ?><h2 class="sonuc-sayisi"><?php echo (int) $wp_query->found_posts; ?> ilan</h2><?php endif; ?>
 	<?php if ( have_posts() ) : ?>
 		<div class="izgara dortlu-izgara">
 			<?php
@@ -29,8 +30,9 @@ cyt_sayfa_basligi( $baslik ? $baslik . ' İlanları' : 'İlanlar' );
 		</div>
 		<?php the_posts_pagination( array( 'prev_text' => 'Önceki', 'next_text' => 'Sonraki' ) ); ?>
 	<?php else : ?>
-		<div class="bos"><p>Bu aramaya uygun ilan bulunamadı.</p><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, sitenizde aradığım ilanı bulamadım.' ) ); ?>">Aradığınızı bize yazın</a></div>
+		<div class="bos"><p><?php echo $adet ? 'Bu aramaya uygun ilan bulunamadı.' : 'İlanlarımız hazırlanıyor. Aradığınız mülkü bize yazın, yardımcı olalım.'; ?></p><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, sitenizde aradığım ilanı bulamadım.' ) ); ?>">Aradığınızı bize yazın</a></div>
 	<?php endif; ?>
 </div></section>
 <?php
+cyt_bolum_paylasimlar( 8 );
 get_footer();

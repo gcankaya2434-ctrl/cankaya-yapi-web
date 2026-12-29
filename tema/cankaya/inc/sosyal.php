@@ -18,11 +18,20 @@ function cyt_aglar() {
 	return array( 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'x' => 'X' );
 }
 
+/** Firmanın hesapları; panelden değiştirilebilir. */
+function cyt_ag_adresi( $ag ) {
+	$hazir = array(
+		'facebook'  => 'https://www.facebook.com/1576686228858400',
+		'instagram' => 'https://www.instagram.com/cankaya.emlak.insaat/',
+	);
+	return (string) get_theme_mod( 'cyt_' . $ag, $hazir[ $ag ] ?? '' );
+}
+
 // Görünüm > Özelleştir > Sosyal medya. Boş bırakılan hesabın simgesi görünmez.
 add_action( 'customize_register', function ( $wp_customize ) {
 	$wp_customize->add_section( 'cyt_sosyal', array( 'title' => 'Sosyal medya', 'description' => 'Hesabın tam adresini yazın (https://...). Boş olan görünmez.' ) );
 	foreach ( cyt_aglar() as $k => $ad ) {
-		$wp_customize->add_setting( 'cyt_' . $k, array( 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp_customize->add_setting( 'cyt_' . $k, array( 'default' => cyt_ag_adresi( $k ), 'sanitize_callback' => 'esc_url_raw' ) );
 		$wp_customize->add_control( 'cyt_' . $k, array( 'label' => $ad, 'section' => 'cyt_sosyal', 'type' => 'url' ) );
 	}
 } );
@@ -31,12 +40,12 @@ add_action( 'customize_register', function ( $wp_customize ) {
 function cyt_sosyal( $sinif = '' ) {
 	echo '<ul class="sosyal ' . esc_attr( $sinif ) . '" aria-label="Sosyal medya">';
 	foreach ( cyt_aglar() as $k => $ad ) {
-		$url = get_theme_mod( 'cyt_' . $k );
+		$url = cyt_ag_adresi( $k );
 		if ( $url ) {
-			echo '<li><a href="' . esc_url( $url ) . '" aria-label="' . esc_attr( $ad ) . '" rel="me noopener">' . cyt_simge( $k ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput -- cyt_simge() sabit SVG döndürür.
+			echo '<li><a class="ag-' . esc_attr( $k ) . '" href="' . esc_url( $url ) . '" aria-label="' . esc_attr( $ad ) . '" rel="me noopener">' . cyt_simge( $k ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput -- cyt_simge() sabit SVG döndürür.
 		}
 	}
-	echo '<li><a href="' . esc_url( cyt_wa( 'Merhaba, bilgi almak istiyorum.' ) ) . '" aria-label="WhatsApp">' . cyt_simge( 'whatsapp' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo '<li><a class="ag-whatsapp" href="' . esc_url( cyt_wa( 'Merhaba, bilgi almak istiyorum.' ) ) . '" aria-label="WhatsApp">' . cyt_simge( 'whatsapp' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '</ul>';
 }
 
