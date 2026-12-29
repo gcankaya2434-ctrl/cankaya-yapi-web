@@ -27,6 +27,46 @@ function cy_blog_blok( $metin ) {
 	return $cikti;
 }
 
+// Anahtar kelimeyi ilgili sayfaya bağlar: yazı başına en çok 2 bağlantı, aynı sayfaya bir kez, başlıklara dokunmaz.
+function cy_blog_baglanti( $govde ) {
+	$hedef = array(
+		'kat karşılığı inşaat'  => '/kat-karsiligi-insaat/',
+		'kat karşılığı arsa'    => '/kat-karsiligi-insaat/',
+		'Konya inşaat firmaları' => '/projeler/',
+		'Meram inşaat'          => '/projeler/',
+		'Alakova kiralık daire' => '/islem/kiralik/',
+		'Alakova kiralık dükkan' => '/islem/kiralik/',
+		'Meram kiralık daire'   => '/islem/kiralik/',
+		'Meram kiralık dükkan'  => '/islem/kiralik/',
+		'Alakova satılık daire' => '/islem/satilik/',
+		'Alakova satılık arsa'  => '/islem/satilik/',
+		'Meram satılık daire'   => '/islem/satilik/',
+		'Meram satılık arsa'    => '/islem/satilik/',
+		'Konya Meram’da emlakçı' => '/iletisim/',
+		'Konya Meram’da bir emlakçıyla' => '/iletisim/',
+		'Konya Meram’da emlakçı ile' => '/iletisim/',
+	);
+	$satir = explode( "\n", $govde );
+	$sayi  = 0;
+	foreach ( $hedef as $kelime => $adres ) {
+		foreach ( $satir as $i => $s ) {
+			if ( $sayi >= 2 || false !== strpos( implode( "\n", $satir ), '](' . $adres . ')' ) ) {
+				break;
+			}
+			// Başlık ya da zaten bağlantısı olan satır atlanır.
+			if ( 0 === strpos( $s, '## ' ) || false !== strpos( $s, '](' ) ) {
+				continue;
+			}
+			$yeni = preg_replace( '/(?<!\pL)' . preg_quote( $kelime, '/' ) . '(?!\pL)/iu', '[$0](' . $adres . ')', $s, 1, $n );
+			if ( $n ) {
+				$satir[ $i ] = $yeni;
+				++$sayi;
+			}
+		}
+	}
+	return implode( "\n", $satir );
+}
+
 function cy_blog_yazilari() {
 	$son   = "\n## Bize Ulaşın\nSorularınız için 0555 677 40 30’u arayabilirsiniz. Ofisimiz Alakova Mah. Çamlıca Cd. No:34/c adresinde, her gün 09.00-19.00 açık.";
 	$yazi  = array();
@@ -39,7 +79,7 @@ function cy_blog_yazilari() {
 			'baslik'   => $a[1],
 			'ozet'     => $a[2],
 			'etiket'   => array_map( 'trim', explode( ';', $a[3] ) ),
-			'govde'    => trim( $govde ) . $son,
+			'govde'    => cy_blog_baglanti( trim( $govde ) ) . $son,
 		);
 	}
 	return $yazi;
