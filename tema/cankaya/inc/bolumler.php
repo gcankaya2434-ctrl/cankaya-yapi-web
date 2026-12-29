@@ -164,8 +164,8 @@ function cyt_bolum_neden() {
 	?>
 	<section class="bolum neden"><div class="kap">
 		<div>
-			<?php cyt_baslik( 'Neden Çankaya?', 'Gayrimenkul ve inşaatta 30 yıla yakın deneyim' ); ?>
-			<p>1997 yılından bu yana inşaat ve gayrimenkul alanında edindiğimiz birikimi, güven ve özen anlayışıyla sizlere sunuyoruz. Farklı lokasyonlardaki çeşitli projelere, kimi zaman sürecin tamamını üstlenerek, kimi zaman belirli aşamalarında yer alarak katkı sağladık.</p>
+			<?php cyt_baslik( 'Neden Çankaya?', 'Bilişim, inşaat ve gayrimenkulde 30 yıla yakın deneyim' ); ?>
+			<p>1997 yılından bu yana bilişim, inşaat ve gayrimenkul alanında edindiğimiz birikimi, güven ve özen anlayışıyla sizlere sunuyoruz. Farklı lokasyonlardaki çeşitli projelere, kimi zaman sürecin tamamını üstlenerek, kimi zaman belirli aşamalarında yer alarak katkı sağladık.</p>
 			<p>Alım, satım, kiralama ve inşaat süreçlerinizi yüz yüze görüşmek için sizi Meram Alakova’daki ofisimize bekliyoruz.</p>
 		</div>
 		<ul class="dortlu">
@@ -183,7 +183,7 @@ function cyt_bolum_ilkeler() {
 		array( 'kisi', 'İnsan odaklı hizmet', 'Beklentilerinizi dinler, ihtiyacınıza uygun seçenekleri birlikte değerlendiririz.' ),
 		array( 'mesaj', 'Açık bilgilendirme', 'Alım, satım, kiralama ve inşaat süreçlerinde seçenekleri açıkça paylaşırız.' ),
 		array( 'ev', 'Müşteri memnuniyeti', 'Hizmet anlayışımızın merkezinde memnuniyetiniz yer alır.' ),
-		array( 'insaat', 'Sektör deneyimi', '1997 yılından bu yana inşaat ve gayrimenkul sektöründe hizmet veriyoruz.' ),
+		array( 'insaat', 'Sektör deneyimi', '1997 yılından bu yana bilişim, inşaat ve gayrimenkul sektöründe hizmet veriyoruz.' ),
 	);
 	?>
 	<section class="bolum yorumlar"><div class="kap">
