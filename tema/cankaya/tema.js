@@ -23,6 +23,9 @@
 		form.hidden = false;
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
+			// Yalnız boşluk yazılan zorunlu alan da boş sayılır.
+			var bos = Array.prototype.find.call(form.querySelectorAll('[required][data-etiket]'), function (a) { return !a.value.trim(); });
+			if (bos) { bos.value = ''; bos.reportValidity(); return; }
 			var satirlar = form.dataset.giris ? [form.dataset.giris] : [];
 			form.querySelectorAll('[data-etiket]').forEach(function (a) {
 				if (a.value.trim()) satirlar.push(a.dataset.etiket + ': ' + a.value.trim());

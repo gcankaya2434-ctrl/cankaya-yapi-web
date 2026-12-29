@@ -20,10 +20,11 @@ while ( have_posts() ) :
 		<form class="form" id="iletisim-formu" action="<?php echo esc_url( 'https://wa.me/' . ltrim( CYT_TEL, '+' ) ); ?>" method="get">
 			<h2>Bize mesaj gönderin</h2>
 			<div class="ikili">
-				<div><label for="f-ad">Adınız</label><input id="f-ad" data-etiket="Ad" autocomplete="given-name"></div>
-				<div><label for="f-soyad">Soyadınız</label><input id="f-soyad" data-etiket="Soyad" autocomplete="family-name"></div>
-				<div><label for="f-mahalle">Mahalle</label><input id="f-mahalle" data-etiket="Mahalle"></div>
-				<div><label for="f-konu">Hizmet</label><select id="f-konu" data-etiket="Konu">
+				<div><label for="f-ad">Adınız</label><input id="f-ad" data-etiket="Ad" autocomplete="given-name" required pattern=".*\S.*"></div>
+				<div><label for="f-soyad">Soyadınız</label><input id="f-soyad" data-etiket="Soyad" autocomplete="family-name" required pattern=".*\S.*"></div>
+				<div><label for="f-mahalle">Mahalle</label><input id="f-mahalle" data-etiket="Mahalle" required pattern=".*\S.*"></div>
+				<div><label for="f-konu">Hizmet</label><select id="f-konu" data-etiket="Konu" required>
+					<option value="" disabled selected>Seçiniz</option>
 					<?php foreach ( array_keys( cyt_konular() ) as $konu ) : ?>
 						<option><?php echo esc_html( $konu ); ?></option>
 					<?php endforeach; ?>
@@ -31,6 +32,7 @@ while ( have_posts() ) :
 			</div>
 			<label for="f-mesaj">Mesajınız</label>
 			<textarea id="f-mesaj" name="text" data-etiket="Mesaj" rows="5" required></textarea>
+			<p class="not">Bütün alanları doldurun.</p>
 			<p class="yol-bas">Nasıl göndermek istersiniz?</p>
 			<div class="yollar">
 				<button class="btn btn-wa" type="submit"><?php cyt_ciz( 'mesaj' ); ?>WhatsApp ile Gönder</button>
