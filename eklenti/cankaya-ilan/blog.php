@@ -118,6 +118,33 @@ function cy_blog_ekle() {
 }
 add_action( 'admin_init', 'cy_blog_ekle', 23 );
 
+// Metni sadeleştirilen yazılar bir kez güncellenir; panelden elle değiştirilmiş yazıya dokunulmaz.
+function cy_blog_iz( $icerik ) {
+	return md5( preg_replace( '/\s+/u', '', html_entity_decode( wp_strip_all_tags( $icerik ), ENT_QUOTES, 'UTF-8' ) ) );
+}
+
+function cy_blog_sadelestir() {
+	if ( get_option( 'cy_blog_sade' ) || ! current_user_can( 'publish_posts' ) ) {
+		return;
+	}
+	update_option( 'cy_blog_sade', 1, false );
+	$eski = require __DIR__ . '/blog-eski-iz.php';
+	foreach ( cy_blog_yazilari() as $r ) {
+		$yazi = get_page_by_path( $r['adres'], OBJECT, 'post' );
+		if ( $yazi && isset( $eski[ $r['adres'] ] ) && cy_blog_iz( $yazi->post_content ) === $eski[ $r['adres'] ] ) {
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $yazi->ID,
+						'post_content' => cy_blog_blok( $r['govde'] ),
+					)
+				)
+			);
+		}
+	}
+}
+add_action( 'admin_init', 'cy_blog_sadelestir', 24 );
+
 // Etiket sayfaları birkaç yazılık listedir; aramaya kapatılır ve site haritasına girmez.
 add_filter( 'wp_robots', function ( $r ) {
 	if ( is_tag() ) {

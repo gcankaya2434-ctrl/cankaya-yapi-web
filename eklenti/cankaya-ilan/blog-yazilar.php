@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 return <<<'TXT'
 === alakovada-kiralik-daire-ararken | Alakova’da kiralık daire ararken nelere bakılır? | Kira dışındaki giderler, evi gezerken bakılacaklar, depozito ve sözleşme öncesi kontroller. | Alakova kiralık daire; Meram kiralık daire; depozito | Kiralık daire | ararken | Nelere bakılır?
-Alakova’da kiralık daire ararken ilk bakılan şey kira olur. Oysa cebinizden her ay çıkan para yalnız kira değildir. Aidatı, ısınmayı ve faturaları da hesaba katın, sonra evi gündüz gözüyle görün.
+Alakova’da kiralık daire ararken kiranın yanına aidatı, ısınmayı ve faturaları da yazın. Aylık gideriniz bunların toplamıdır. Evi mutlaka gündüz görün.
 ## Ayda Ne Kadar Ödeyeceksiniz?
 - Kira ne kadar, ayın kaçında, hangi hesaba yatacak?
 - Aidat var mı, neleri karşılıyor?
@@ -24,7 +24,7 @@ Kirayı banka yoluyla ve açıklamasına ayını yazarak ödemek, ileride “öd
 - Güncel ilanlar için [kiralık ilanlarımıza](/islem/kiralik/) bakabilirsiniz.
 
 === daire-gezerken-nem-kuf-tesisat | Daire gezerken nem, küf ve tesisat nasıl kontrol edilir? | On dakikalık bir kontrolle rutubet, su ve elektrik sorunlarını fark etmenin yolu. | Meram kiralık daire; Alakova satılık daire; daire kontrolü | Nem, küf | ve tesisat | Daire gezerken kontrol
-Meram’da kiralık ya da satılık daire gezerken evi beğenmek kolaydır, sorununu görmek biraz dikkat ister. On dakikanızı ayırın, sonradan çok uğraşmaktan kurtulursunuz.
+Meram’da kiralık ya da satılık daire gezerken rutubete, suya, elektriğe ve pencerelere bakın. On dakika yeter.
 ## Rutubet ve Küf
 - Dolap arkalarına, köşelere ve tavana bakın.
 - Kabarmış boya ya da siyah leke var mı?
@@ -42,7 +42,7 @@ Küfün nedeni her zaman aynı değildir. Az havalandırmadan da olabilir, dış
 - Kombi ya da peteklerin çalıştığını görün, son bakım tarihini sorun.
 ## Pencere ve Kapılar
 Pencereleri açıp kapatın, kenarlarından hava alıp almadığına bakın. Balkon kapısı zorlanıyorsa bunu not edin.
-Mümkünse evi gündüz gezin; akşam ışığında çoğu leke görünmez. Gördüğünüz eksikleri yazın ve sözleşmeden önce kimin yapacağını konuşun.
+Mümkünse evi gündüz gezin; akşam ışığında lekeler zor seçilir. Gördüğünüz eksikleri yazın ve sözleşmeden önce kimin yapacağını konuşun.
 
 === kiraya-vermeden-once-yapilacaklar | Eviniz veya dükkanınız kiraya verilmeden önce yapılacaklar | Kiraya çıkmadan önce onarım, belge, kira bedeli ve teslim hazırlığı. | Alakova kiralık daire; Meram kiralık dükkan; kiraya verme | Kiraya | vermeden önce | Ev ve dükkan hazırlığı
 Alakova’da kiralık daire ya da Meram’da kiralık dükkan ilanı vermeden önce yeri hazırlamak işinizi kolaylaştırır. Bakımlı bir yer daha çabuk kiracı bulur, sonradan sorun da daha az çıkar.
@@ -59,11 +59,11 @@ Alakova’da kiralık daire ya da Meram’da kiralık dükkan ilanı vermeden ö
 ## Kiracı Seçerken
 Acele etmeyin. Yeri ne amaçla kullanacağını, kaç kişi oturacağını ve ödemeyi nasıl yapacağını konuşun. Konuştuklarınızı sözleşmeye yazın.
 ## Teslim Günü
-Sayaçları, anahtar sayısını ve içeride bırakılan eşyaları yazıp iki taraf imzalayın. Birkaç fotoğraf çekmeyi unutmayın.
+Sayaçları, anahtar sayısını ve içeride bırakılan eşyaları yazıp iki taraf imzalayın. Birkaç fotoğraf da çekin.
 Eviniz veya dükkanınız için bize [bilgi bırakabilirsiniz](/mulk-sat/).
 
 === alakovada-satilik-daire-kontrol-listesi | Alakova’da satılık daire alırken kontrol listesi | Kapora vermeden önce tapu, iskan ve bina durumunda bakılacaklar. | Alakova satılık daire; Meram satılık daire; tapu ve iskan | Satılık daire | alırken | Kontrol listesi
-Alakova’da satılık daire bakıyorsanız acele etmeyin. Kapora vermeden önce üç şeyi netleştirin: tapu, iskan ve binanın hali.
+Alakova’da satılık daire bakıyorsanız kapora vermeden önce tapuyu, iskanı ve binanın halini kontrol edin.
 ## Tapu
 - Tapudaki bağımsız bölüm numarası gezdiğiniz daireyle aynı mı?
 - Üzerinde ipotek, haciz ya da şerh var mı?
@@ -83,7 +83,7 @@ Kaporayı kime, hangi şartla verdiğinizi yazılı hale getirin. Kredi kullanac
 Güncel seçenekler için [satılık ilanlarımıza](/islem/satilik/) göz atın.
 
 === alakovada-dukkan-kiralarken | Alakova’da dükkan kiralarken dikkat edilecekler | Ruhsat, elektrik gücü, konum ve toplam gider hesabı. | Alakova kiralık dükkan; Meram kiralık dükkan; işyeri ruhsatı | Dükkan | kiralarken | Dikkat edilecekler
-Alakova kiralık dükkan ararken yalnız kiraya değil, o yerde işinizi yapıp yapamayacağınıza bakın. Sonradan öğrenilen bir engel, yaptığınız bütün masrafı boşa çıkarabilir.
+Alakova kiralık dükkan ararken önce o yerde işinizi yapıp yapamayacağınızı öğrenin. Sonradan çıkan bir engel, yaptığınız masrafı boşa götürebilir.
 ## Önce İzin
 Yapacağınız iş için o adreste işyeri açma ruhsatı alınabiliyor mu? Sözleşme imzalamadan belediyeden öğrenin. Gıda, atölye gibi işlerde ek şartlar olabilir.
 ## Teknik Durum
@@ -96,13 +96,13 @@ Yapacağınız iş için o adreste işyeri açma ruhsatı alınabiliyor mu? Söz
 - Müşteriniz aracını nereye bırakacak?
 - Aynı işi yapan komşu var mı?
 ## Toplam Gider
-Kiranın yanına aidatı, tadilatı, tabelayı ve abonelikleri de yazın. İlk ayların masrafı çoğu zaman beklenenden fazla olur.
+Kiranın yanına aidatı, tadilatı, tabelayı ve abonelikleri de yazın. İlk ayların masrafı beklediğinizden fazla çıkabilir.
 ## Sözleşme
 Tadilatı kimin yapacağı, çıkarken neyin sökülüp neyin kalacağı ve dükkanın devredilip devredilemeyeceği sözleşmede açık yazsın.
 [Kiralık ilanlarımızdan](/islem/kiralik/) güncel dükkanlara bakabilirsiniz.
 
 === arsa-alirken-nelere-dikkat | Arsa alırken nelere dikkat edilmeli? | İmar durumu, tapu kaydı ve arazide yerinde bakılacaklar. | Meram satılık arsa; Alakova satılık arsa; kat karşılığı arsa | Arsa | alırken | İmar, tapu ve yerinde kontrol
-Meram’da satılık arsa bakarken gözle gördüğünüz ile kayıtta yazan her zaman aynı olmayabilir. Karar vermeden önce hem kâğıda hem yerine bakın.
+Meram’da satılık arsa bakarken karar vermeden önce kayıtları inceleyin ve arsayı yerinde görün.
 ## Kayıtlardan Öğrenin
 - Ada ve parsel numarasını isteyin.
 - Belediyeden imar durumunu sorun: ne yapılabilir, kaç kat çıkılabilir?
@@ -114,12 +114,12 @@ Meram’da satılık arsa bakarken gözle gördüğünüz ile kayıtta yazan her
 - Eğim, dolgu ya da su biriken bir yer var mı?
 - Gösterilen yer, parselin gerçek yeri mi? Emin değilseniz ölçüm yaptırın.
 ## Alanı Doğru Okuyun
-Tapudaki metrekarenin tamamına yapı yapılamayabilir. Yola ya da yeşil alana ayrılan kısım varsa kullanabileceğiniz alan küçülür. Bu yüzden Alakova satılık arsa ararken fiyatı tek başına değil, imar durumuyla birlikte değerlendirin.
+Tapudaki metrekarenin tamamına yapı yapılamayabilir. Yola ya da yeşil alana ayrılan kısım varsa kullanabileceğiniz alan küçülür. Bu yüzden Alakova satılık arsa ararken fiyatı imar durumuyla birlikte değerlendirin.
 ## Amacınız Ne?
 Ev mi yapacaksınız, yatırım mı, yoksa kat karşılığı mı düşünüyorsunuz? Cevap, hangi arsanın size uygun olduğunu belirler. Arsanızı değerlendirmek istiyorsanız [kat karşılığı inşaat sayfamıza](/kat-karsiligi-insaat/) bakın.
 
 === satisa-hazirlik-ev-dukkan | Eviniz veya dükkanınız satışa nasıl hazırlanır? | Belgeler, küçük onarımlar, fotoğraf ve doğru fiyat. | Konya Meram emlakçı; Alakova satılık daire; satışa hazırlık | Satışa | hazırlık | Ev ve dükkan için
-İster Konya Meram’da bir emlakçıyla çalışın ister kendiniz satın, hazırlıklı bir satıcı daha rahat eder. Birkaç basit işle ilanınız fark edilir hale gelir.
+İster Konya Meram’da bir emlakçıyla çalışın ister kendiniz satın, ilandan önce belgeleri toplayın, yeri toparlayın ve fiyatı araştırın.
 ## Belgeler Elinizin Altında Olsun
 - Tapu bilgileri, ada ve parsel.
 - Aidat ve fatura borcu durumu.
@@ -130,9 +130,9 @@ Ev mi yapacaksınız, yatırım mı, yoksa kat karşılığı mı düşünüyors
 - Camları silin, perdeleri açın.
 - Küçük arızaları giderin.
 ## Fiyatı Belirleyin
-Çevredeki benzer yerlere bakın; ilandaki fiyatla satış fiyatının farklı olabileceğini unutmayın. Gerçekçi fiyat satışı hızlandırır.
+Çevredeki benzer yerlere bakın; ilandaki fiyatla satış fiyatı farklı olabilir. Gerçekçi fiyat satışı hızlandırır.
 ## Gerçeği Yazın
-Kat, metrekare, ısınma ve tapu durumunu doğru yazın. Eksik ya da yanlış bilgi, alıcının güvenini ilk görüşmede kaybettirir.
+Kat, metrekare, ısınma ve tapu durumunu doğru yazın. Alıcı yanlışı ilk görüşmede fark ederse vazgeçebilir.
 ## Emlak İşletmesiyle Çalışacaksanız
 İlan verilebilmesi için e-Devlet’ten EİDS yetkisi vermeniz gerekir. Satışa aracılıkta hizmet bedeli, KDV hariç satış bedelinin yüzde dördünü geçemez.
 Satışta yardım isterseniz [bilgilerinizi bırakın](/mulk-sat/).
@@ -172,7 +172,7 @@ Ev sahibi ve kiracı her sayfayı imzalasın, birer kopya alsın.
 Aynı listeyle tekrar bakın. Olağan kullanımdan doğan yıpranma ile sonradan verilen hasarı ayırmak böyle kolaylaşır.
 
 === meramda-kat-karsiligi-insaat | Meram’da kat karşılığı inşaat nasıl işler? | Arsa sahibi için kat karşılığı inşaatın adımları ve sözleşmede bakılacaklar. | kat karşılığı arsa; Meram inşaat; arsa değerlendirme | Kat karşılığı | inşaat | Arsa sahibi için adımlar
-Kat karşılığı inşaatta arsa sahibi arsasını verir, müteahhit binayı yapar ve bağımsız bölümler aralarında paylaşılır. Meram inşaat işlerinde arsa sahiplerinin sık sorduğu yöntemlerden biridir.
+Kat karşılığı inşaatta arsa sahibi arsasını verir, müteahhit binayı yapar ve bağımsız bölümler aralarında paylaşılır. Meram inşaat işlerinde arsa sahipleri bu yöntemi sık sorar.
 ## Adımlar
 - Tapu ve imar durumu incelenir.
 - Arsaya ne yapılabileceği belirlenir, ön proje hazırlanır.
@@ -192,7 +192,7 @@ Bütün paydaşların kararın içinde olması gerekir. İşe başlamadan herkes
 Arsanız için [kat karşılığı formunu](/kat-karsiligi-insaat/) doldurabilirsiniz.
 
 === 2027-tapu-masrafi-kim-oder | 2027’de tapu masrafı nasıl hesaplanır, kim öder? | Tapu harcı oranı, hangi bedel üzerinden ödendiği ve diğer giderler. | Alakova satılık daire; tapu harcı; tapu masrafı | Tapu | masrafı | Kim, ne kadar öder?
-Alakova satılık daire alacaksanız bütçeye yalnız fiyatı değil, tapu giderlerini de koyun. Satışta tapu harcı alıcı için yüzde 2, satıcı için yüzde 2’dir.
+Alakova satılık daire alacaksanız bütçeye fiyatın yanında tapu giderlerini de yazın. Satışta tapu harcı alıcı için yüzde 2, satıcı için yüzde 2’dir.
 ## Hangi Bedel Üzerinden?
 Harç, gerçek satış bedeli üzerinden ödenir. Bu bedel emlak vergisi değerinden düşük gösterilemez. 2027’de emlak vergisi değerleri arttığı için bu alt sınır da yükseldi; ayrıntısı [emlak vergisi yazımızda](/2026/12/29/2027-emlak-vergisi-artisi/).
 ## Örnek
@@ -208,7 +208,7 @@ Kanuna göre herkes kendi harcını öder. Uygulamada taraflar aralarında farkl
 Eksik beyan sonradan cezalı harç olarak karşınıza çıkabilir. Güncel ücretleri tapu müdürlüğünden ya da Web Tapu’dan kontrol edin.
 
 === ilan-fotografi-nasil-cekilir | İyi bir ilan fotoğrafı nasıl çekilir? | Telefonla daire ve dükkan fotoğrafı çekmenin basit kuralları. | Konya Meram emlakçı; ilan fotoğrafı; satışa hazırlık | İlan | fotoğrafı | Telefonla nasıl çekilir?
-İlanı açan kişi önce fotoğrafa bakar. Profesyonel makine şart değil; telefonla da düzgün fotoğraf çekilir.
+İyi ilan fotoğrafı telefonla da çekilir. Gündüz çekin, ortalığı toplayın ve telefonu düz tutun.
 ## Hazırlık
 - Ortalığı toplayın, masayı ve tezgahı boşaltın.
 - Perdeleri açın, ışıkları yakın.
@@ -224,13 +224,13 @@ Eksik beyan sonradan cezalı harç olarak karşınıza çıkabilir. Güncel ücr
 - Bina girişi ve dış cephe.
 - Dükkanda vitrin ve cadde görünümü.
 ## Abartmayın
-Geniş açı ve ağır filtre yeri olduğundan büyük gösterir. Gezmeye gelen farklı bir yer görürse güven gider.
+Geniş açı ve ağır filtre yeri olduğundan büyük gösterir. Gezmeye gelen farklı bir yer görürse ilana güvenmez.
 ## İzin ve Gizlilik
 Görüntüye giren kişileri, araç plakalarını ve başkasının tabelasını kontrol edin.
 Konya Meram’da emlakçı olarak ilanlarda gerçek fotoğraf kullanmaya önem veriyoruz; [ilanlarımıza](/ilanlar/) bakabilirsiniz.
 
 === tapuda-takyidat-sorgulama | Tapuda takyidat nedir, nasıl sorgulanır? | İpotek, haciz ve şerh ne demektir, Web Tapu’dan nasıl bakılır. | Meram satılık daire; tapu kaydı; ipotek | Tapuda | takyidat | İpotek, şerh, haciz
-Takyidat, tapu üzerindeki kısıtlamaların genel adıdır. Meram satılık daire ya da arsa bakarken fiyattan önce bu kayıtlara bakın.
+Takyidat, tapudaki ipotek, haciz, şerh gibi kayıtların genel adıdır. Meram satılık daire ya da arsa bakarken fiyattan önce bu kayıtlara bakın.
 ## Neler Olabilir?
 - İpotek: genellikle kredi için bankaya verilen teminat.
 - Haciz: bir borç yüzünden konan kayıt.
@@ -256,7 +256,7 @@ Her kayıt satışa engel değildir. Ama ne olduğunu, nasıl ve ne zaman kaldı
 ## Nasıl Doğrulanır?
 Binanın bağlı olduğu belediyeye ada ve parsel bilgisiyle sorabilirsiniz. Satıcının “alındı” demesi yerine belgeyi görün.
 ## Tapuda İpucu
-Tapuda “kat mülkiyeti” yazıyorsa iskan süreci tamamlanmış demektir. “Kat irtifakı” ya da “arsa” yazıyorsa sorup netleştirin.
+Tapuda “kat mülkiyeti” yazıyorsa iskan süreci tamamlanmış demektir. “Kat irtifakı” ya da “arsa” yazıyorsa iskanı ayrıca sorun.
 Meram Alakova’da tamamladığımız projemizin iskanı alındı; [projeler sayfamızdan](/projeler/) görebilirsiniz. Alakova satılık daire ararken iskanı ilk soru yapın.
 
 === emlakci-komisyonu-kim-oder | Emlakçı komisyonunu kim, ne zaman öder? | Satış ve kiralamada hizmet bedelinin yasal üst sınırı ve paylaşımı. | Konya Meram emlakçı; emlakçı komisyonu; hizmet bedeli | Emlakçı | komisyonu | Kim, ne zaman öder?
@@ -275,11 +275,11 @@ Yer size gösterildikten sonra, yetki süresi içinde işletmeyi aradan çıkar�
 Çalıştığınız işletmenin taşınmaz ticareti yetki belgesi olup olmadığını sorun. İlanlarda belge numarasının yazılması gerekir.
 
 === brut-net-metrekare-farki | Brüt ve net metrekare farkı nedir? | İlanda yazan metrekare neyi gösterir, daire karşılaştırırken neye bakılır. | Meram satılık daire; brüt net metrekare; daire alırken | Brüt ve net | metrekare | Fark nedir?
-İlanda 140 metrekare yazar, eve girince küçük gelir. Çoğu zaman sebep brüt ve net farkıdır.
+İlanda yazan metrekare brüt olabilir. 140 metrekarelik bir ilanda evin içinde kullandığınız alan daha azdır.
 ## Net Alan
 Dairenin içinde kullanabildiğiniz alandır. Duvarların kapladığı yer bu alana girmez.
 ## Brüt Alan
-Net alana duvarlar, balkon gibi bölümler ve çoğu zaman merdiven, asansör boşluğu gibi ortak alanlardan daireye düşen pay eklenir. Hesap şekli ilandan ilana değişebildiği için neyin dahil olduğunu sorun.
+Net alana duvarlar, balkon gibi bölümler ve çoğu zaman merdiven, asansör boşluğu gibi ortak alanlardan daireye düşen pay eklenir. Hesap şekli ilandan ilana değişebiliyor; neyin dahil olduğunu sorun.
 ## Karşılaştırırken
 - İki daireyi aynı ölçüyle karşılaştırın: netle net.
 - Metrekare fiyatını hesaplarken hangi alanı böldüğünüze dikkat edin.
@@ -291,7 +291,7 @@ Onaylı mimari proje, dairenin ölçülerini gösterir. Belediyeden ya da satıc
 Meram satılık daire ararken sorularınız olursa [bize yazın](/iletisim/).
 
 === aidat-neleri-kapsar | Aidat neleri kapsar, ev tutarken ne sorulmalı? | Aidatın içeriği, yönetim planı ve kiracı ile ev sahibi arasındaki giderler. | Alakova kiralık daire; aidat; site yönetimi | Aidat | neleri kapsar? | Ev tutarken sorulacaklar
-Alakova kiralık daire ilanlarında kira yazar, aidat çoğu zaman sonradan öğrenilir. Baştan sorun.
+Alakova kiralık daire ilanına bakarken aidatı da sorun. Kiranın üstüne her ay ödenir.
 ## İçinde Neler Olabilir?
 - Merdiven ve ortak alan temizliği.
 - Ortak elektrik ve su.
@@ -323,16 +323,16 @@ Meram kiralık daire ya da satılık ev bakarken ısınma sistemi aylık giderin
 - Kombi bakımıyla uğraşmazsınız.
 - Yakma saatleri bina yönetimine bağlıdır.
 ## Hangisi Ucuz?
-Tek cevabı yok. Binanın yalıtımı, dairenin cephesi, katı ve sizin evde geçirdiğiniz süre sonucu değiştirir.
+Binadan binaya değişir. Binanın yalıtımı, dairenin cephesi, katı ve sizin evde geçirdiğiniz süre sonucu değiştirir.
 ## Gezerken Sorun
 - Geçen kış aylık fatura ne kadar geldi?
 - Binada ısı yalıtımı var mı?
 - Daire ara katta mı, çatı ya da bodrum üstünde mi?
 - Petekler yeterli mi, kombi kaç yaşında?
-Bu dört soru, kış sürprizlerinin çoğunu önler.
+
 
 === dask-nedir-ne-zaman-istenir | DASK nedir, ne zaman istenir? | Zorunlu deprem sigortasının neyi kapsadığı ve hangi işlemlerde kontrol edildiği. | Alakova satılık daire; DASK; deprem sigortası | DASK | nedir? | Ne zaman istenir?
-DASK poliçesi, zorunlu deprem sigortasıdır. Alakova satılık daire alırken de kiralık evde elektrik açtırırken de karşınıza çıkar.
+DASK poliçesi zorunlu deprem sigortasıdır. Alakova satılık daire alırken ve kiralık evde elektrik açtırırken istenir.
 ## Neyi Karşılar?
 Depremin ve depreme bağlı yangın, patlama, dev dalga ile yer kaymasının binada yol açtığı maddi zararı poliçedeki limite kadar karşılar. Eşyalar bu sigortanın kapsamında değildir.
 ## Nerede Kontrol Edilir?
@@ -347,7 +347,7 @@ Eşyalarınızı da korumak istiyorsanız ayrıca konut sigortası yaptırmayı 
 Metrekare, yapı tarzı ve kat sayısı doğru yazılsın; yanlış bilgi ödemeyi etkileyebilir. Güncel limit ve primi sigorta acentenizden öğrenin.
 
 === konut-kredisi-oncesi-hazirlik | Konut kredisine başvurmadan önce hazırlık | Peşinat, taksit hesabı, belge ve ekspertiz için hazırlık adımları. | Meram satılık daire; konut kredisi; taksit hesaplama | Konut kredisi | öncesi | Hazırlık adımları
-Meram satılık daire için kredi düşünüyorsanız önce evi değil, bütçeyi netleştirin.
+Meram satılık daire için kredi düşünüyorsanız ev aramadan önce bütçenizi hesaplayın.
 ## Bütçe
 - Elinizdeki peşinat ne kadar?
 - Aylık en fazla ne kadar taksit ödeyebilirsiniz?
@@ -355,7 +355,7 @@ Meram satılık daire için kredi düşünüyorsanız önce evi değil, bütçey
 ## Ön Görüşme
 Banka, evin fiyatının tamamına kredi vermez; oran evin değerine ve güncel kurallara göre değişir. Birkaç bankadan teklif alın.
 ## Toplam Ödemeye Bakın
-Yalnız aylık taksite değil, vade sonunda toplam ne ödeyeceğinize bakın. Uzun vade taksiti düşürür, toplamı artırır. [Ana sayfamızdaki kredi hesaplama](/) ile farklı tutar ve vadeleri deneyebilirsiniz; faiz oranını bankanızın teklifinden yazın.
+Aylık taksitle birlikte vade sonunda ödeyeceğiniz toplamı da hesaplayın. Uzun vade taksiti düşürür, toplamı artırır. [Ana sayfamızdaki kredi hesaplama](/) ile farklı tutar ve vadeleri deneyebilirsiniz; faiz oranını bankanızın teklifinden yazın.
 ## Ev Seçerken
 - Tapu durumu krediye uygun mu?
 - İskan var mı?
@@ -377,10 +377,10 @@ Ruhsat ve inşaat için genellikle diğer paydaşların onayı gerekir. Tek baş
 - Hisselerin ayrılması mümkün mü?
 - İmar durumu ne?
 ## Fiyat
-Hisseli pay çoğu zaman aynı büyüklükte müstakil parselden ucuzdur; sebebi bu kısıtlardır. Alakova satılık arsa ya da Meram satılık arsa bakarken “hisseli mi?” diye ilk başta sorun.
+Hisseli pay, aynı büyüklükte müstakil parselden genellikle ucuzdur; sebebi bu kısıtlardır. Alakova satılık arsa ya da Meram satılık arsa bakarken “hisseli mi?” diye ilk başta sorun.
 
 === dukkan-yatirimi-konum-degerlendirme | Dükkan yatırımında konum nasıl değerlendirilir? | Kiraya vermek için dükkan alırken bakılacak noktalar. | Meram kiralık dükkan; dükkan yatırımı; Alakova kiralık dükkan | Dükkan | yatırımı | Konum nasıl seçilir?
-Dükkan yatırımında kazancı belirleyen şey çoğunlukla konumdur. Boş kalan dükkan gelir getirmez, gider yazar.
+Dükkan yatırımında önce konuma bakın. Dükkan boş kalırsa kira alamazsınız ama aidat ve vergi ödersiniz.
 ## Çevreyi İzleyin
 - Farklı gün ve saatlerde gelip geçeni sayın.
 - Yakında okul, cami, market, durak ya da kurum var mı?
@@ -391,7 +391,7 @@ Dükkan yatırımında kazancı belirleyen şey çoğunlukla konumdur. Boş kala
 - Depo, lavabo, elektrik gücü ve havalandırma.
 - Hangi işlere ruhsat verilebildiği.
 ## Komşulara Sorun
-O sokakta dükkanlar uzun süre mi açık kalıyor, sık mı el değiştiriyor? En doğru bilgiyi çoğu zaman esnaf verir.
+O sokakta dükkanlar uzun süre mi açık kalıyor, sık mı el değiştiriyor? Bunu en iyi oradaki esnaf bilir.
 ## Hesap Yapın
 Beklediğiniz yıllık kiradan vergi, aidat, bakım ve boş kalma ihtimalini çıkarın. Kalanı satın alma bedeliyle karşılaştırın.
 ## Acele Etmeyin
@@ -418,7 +418,7 @@ Kışın taşınıyorsanız doğal gaz açma randevusunu erkenden alın; yoğunl
 Mahallede adres arıyorsanız [Alakova rehberimiz](/2026/12/29/alakova-mahallesi-rehberi/) elinizin altında olsun.
 
 === alakovada-ulasim-otobus-hatlari | Alakova’da ulaşım: otobüs hatları ve ev seçimine etkisi | Mahalleden geçen hatlar ve ev tutarken ulaşımı deneme önerileri. | Alakova satılık daire; Alakova kiralık daire; Alakova otobüs | Alakova’da | ulaşım | Otobüs hatları
-Alakova satılık daire ya da kiralık ev seçerken ulaşımı deneyerek görmek gerekir. Haritada yakın görünen durak, her gün yürüyünce uzak gelebilir.
+Alakova satılık daire ya da kiralık ev seçerken ulaşımı deneyerek görmek gerekir. Durağa yürüme süresini haritadan tahmin etmek yerine bir kez yürüyün.
 ## Mahalleye Hizmet Veren Hatlar
 - 16-A: Alaaddin yönü, Asarçay Elmacı hattı.
 - 79-A: Alaaddin yönü, Aybahçe hattı.
@@ -465,10 +465,10 @@ Tamamlanmış binada kurulur. Bunun için yapı kullanma izni, yani iskan gereki
 Kat irtifaklı bir daire alıyorsanız iskan alınıp alınmadığını, alınmadıysa neyin beklendiğini öğrenin. Bağımsız bölüm numarasının gezdiğiniz daireyle aynı olduğunu projeden kontrol edin.
 ## Nereden Öğrenilir?
 Tapu kaydından ve Web Tapu’dan görebilirsiniz.
-Alakova satılık daire bakarken bu satırı ilanda aramayı unutmayın.
+Alakova satılık daire ilanlarında bu bilgiyi arayın, yazmıyorsa sorun.
 
 === insaatta-temelden-teslime-asamalar | İnşaatta temelden teslime aşamalar | Bir binanın hafriyattan iskana kadar geçtiği adımlar. | Meram inşaat; Konya inşaat firmaları; inşaat aşamaları | Temelden | teslime | İnşaat aşamaları
-Meram inşaat alanlarında yanından geçtiğiniz bir bina, belli bir sırayla yükselir. Sırayı bilmek, ev alırken de arsanızı verirken de işinize yarar.
+Meram inşaat alanlarında gördüğünüz binalar belli bir sırayla yapılır: zemin ve proje, temel, kaba inşaat, tesisat, ince işler, teslim.
 ## Hazırlık
 Zemin incelenir, proje çizilir ve yapı ruhsatı alınır. Ruhsatsız kazıya başlanmaz.
 ## Hafriyat ve Temel
@@ -492,14 +492,14 @@ Yapım sürecinden ve bitmiş halinden kareleri [projeler sayfamızda](/projeler
 ## Biz Kimiz?
 Çankaya Gayrimenkul İnşaat 1997’de kuruldu. O günden bu yana farklı lokasyonlardaki çeşitli projelerde kimi zaman sürecin tamamını üstlendik, kimi zaman belirli aşamalarında yer aldık.
 ## Bir Bitmiş Proje Neden İncelenir?
-Bir firmayı anlamanın en iyi yolu yaptığı işe bakmaktır. Bitmiş bir binada dış cepheyi, girişi, ortak alanları ve işçiliği kendi gözünüzle görebilirsiniz.
+Bitmiş bir binada dış cepheyi, girişi, ortak alanları ve işçiliği kendi gözünüzle görebilirsiniz.
 ## Sizin Arsanız İçin
 Alakova ve Meram çevresinde arsanız varsa [kat karşılığı inşaat](/kat-karsiligi-insaat/) için görüşebiliriz. Alakova satılık daire ya da dükkan arıyorsanız da [güncel ilanlarımıza](/ilanlar/) bakın.
 ## Ziyaret
 Ofisimiz mahallenin içinde. Uğrayın, projeyi ve çevresini birlikte konuşalım.
 
 === insaat-firmasi-secerken | İnşaat firması seçerken nelere bakılır? | Arsa sahibi ve ev alacaklar için firma değerlendirme listesi. | Konya inşaat firmaları; Meram inşaat; kat karşılığı arsa | İnşaat firması | seçerken | Nelere bakılır?
-Konya inşaat firmaları arasında seçim yaparken yalnız teklif edilen orana ya da fiyata bakmayın. İş yıllar sürebilir; kiminle yürüdüğünüz önemlidir.
+Konya inşaat firmaları arasında seçim yaparken teklif edilen oran ya da fiyatla birlikte firmanın belgelerine ve bitirdiği binalara bakın. İş yıllar sürebilir.
 ## Belgeler
 - Yapı müteahhitliği yetki belgesi.
 - Ticaret sicili ve vergi bilgileri.
@@ -514,13 +514,13 @@ Konya inşaat firmaları arasında seçim yaparken yalnız teklif edilen orana y
 - Ödeme ya da paylaşım planı.
 - Değişiklik istenirse nasıl fiyatlanacağı.
 ## İletişim
-Sorularınıza açık cevap alabiliyor musunuz? Sözle verilenler yazıya dökülüyor mu? Baştaki belirsizlik sonradan büyür.
+Sorularınıza açık cevap alabiliyor musunuz? Sözle verilenler yazıya dökülüyor mu? Belirsiz kalan maddeyi imzadan önce yazdırın.
 ## Acele Ettirene Dikkat
 “Bugün imzalamazsanız olmaz” baskısı varsa durun, sözleşmeyi evde okuyun.
 Meram inşaat ya da kat karşılığı arsa konusunda bizimle görüşmek isterseniz [iletişim sayfamızdan](/iletisim/) yazın.
 
 === emlak-vergisi-odeme-donemleri | Emlak vergisi ne zaman, nereye ödenir? | Taksit dönemleri, yeni alınan taşınmazın bildirimi ve ödeme yolları. | Meram satılık daire; emlak vergisi; Meram Belediyesi | Emlak | vergisi | Ne zaman ödenir?
-Meram satılık daire aldınız; sırada belediye var. Emlak vergisi, taşınmazın bulunduğu ilçenin belediyesine ödenir.
+Meram satılık daire aldıysanız emlak vergisini belediyeye ödersiniz. Vergi, taşınmazın bulunduğu ilçenin belediyesine ödenir.
 ## Taksitler
 - Birinci taksit: mart, nisan ve mayıs.
 - İkinci taksit: kasım.
