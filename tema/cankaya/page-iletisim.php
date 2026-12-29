@@ -22,7 +22,7 @@ while ( have_posts() ) :
 			<div class="ikili">
 				<div><label for="f-ad">Adınız</label><input id="f-ad" data-etiket="Ad" autocomplete="given-name" required pattern=".*\S.*"></div>
 				<div><label for="f-soyad">Soyadınız</label><input id="f-soyad" data-etiket="Soyad" autocomplete="family-name" required pattern=".*\S.*"></div>
-				<div><label for="f-mahalle">Mahalle</label><input id="f-mahalle" data-etiket="Mahalle" required pattern=".*\S.*"></div>
+				<div><label for="f-tel">Telefonunuz</label><input id="f-tel" type="tel" inputmode="tel" data-etiket="Telefon" autocomplete="tel" placeholder="05xx xxx xx xx" required pattern="[0-9 +()\-]{10,20}" title="Alan koduyla yazın, yalnız rakam"></div>
 				<div><label for="f-konu">Hizmet</label><select id="f-konu" data-etiket="Konu" required>
 					<option value="" disabled selected>Seçiniz</option>
 					<?php foreach ( array_keys( cyt_konular() ) as $konu ) : ?>
