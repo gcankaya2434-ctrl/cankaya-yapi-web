@@ -37,6 +37,21 @@
 		if (!azHareket && oge.animate) oge.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
 	};
 
+	// Düğme, dokununca ortasından içeri çöker; kısa dokunuşta da hareket sonuna kadar oynar.
+	if (!azHareket) {
+		var cokenler = '.btn,.sekmeler a,.sekmeler button,a.page-numbers,.panel li a,.sosyal a,.kayar-dugme>button,.basa,.isik button,.menu-ac';
+		var cok = function (e) {
+			var d = e.target.closest && e.target.closest(cokenler);
+			if (!d || (e.type === 'click' && e.detail)) return; // Tıklamayı pointerdown karşıladı; klavye ise buradan geçer.
+			d.classList.remove('cok');
+			void d.offsetWidth; // Art arda basınca baştan başlasın.
+			d.classList.add('cok');
+		};
+		document.addEventListener('pointerdown', cok);
+		document.addEventListener('click', cok);
+		document.addEventListener('animationend', function (e) { if (e.animationName === 'cok') e.target.classList.remove('cok'); });
+	}
+
 	// Kayan şeritler: oklar ve sayfa noktaları.
 	document.querySelectorAll('.kayar').forEach(function (k) {
 		var ic = k.querySelector('.kayar-ic'), dugme = k.querySelector('.kayar-dugme'), noktalar = k.querySelector('.noktalar');

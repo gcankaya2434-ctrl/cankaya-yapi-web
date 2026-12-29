@@ -1,6 +1,6 @@
 <?php
 /**
- * Instagram'da yayınlanmış ilk paylaşımları ve iki kiralık ilan taslağını bir kez ekler. Silinirse geri gelmez.
+ * Instagram'da yayınlanmış ilk paylaşımları, iki kiralık ilan taslağını ve blog haberini bir kez ekler. Silinirse geri gelmez.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -110,3 +110,66 @@ function cy_hazir_ekle() {
 	}
 }
 add_action( 'admin_init', 'cy_hazir_ekle', 20 );
+
+/** Blog haberi: rakamlar 29.12.2026 itibarıyla yazıdaki kaynaklardan. */
+function cy_haber_ekle() {
+	if ( get_option( 'cy_haber' ) || ! current_user_can( 'publish_posts' ) ) {
+		return;
+	}
+	update_option( 'cy_haber', 1, false );
+
+	$p      = function ( $metin ) {
+		return "<!-- wp:paragraph -->\n<p>$metin</p>\n<!-- /wp:paragraph -->\n\n";
+	};
+	$h      = function ( $metin ) {
+		return "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">$metin</h2>\n<!-- /wp:heading -->\n\n";
+	};
+	$liste  = function ( $maddeler ) {
+		$ic = '';
+		foreach ( $maddeler as $m ) {
+			$ic .= "<!-- wp:list-item -->\n<li>$m</li>\n<!-- /wp:list-item -->";
+		}
+		return "<!-- wp:list -->\n<ul class=\"wp-block-list\">$ic</ul>\n<!-- /wp:list -->\n\n";
+	};
+	$icerik = $p( '1 Ocak 2027’de emlak vergisine esas değerler yüzde 27,83 artacak. Oran, 24 Kasım 2026 tarihli Resmî Gazete’de yayımlandı. Önceki yıllardan farklı olarak bu kez oranın yarısı değil, tamamı uygulanacak.' )
+		. $h( 'Ne değişti?' )
+		. $p( 'Emlak vergi değeri her yıl yeniden değerleme oranının yarısı kadar artırılıyordu. 2025 sonunda yürürlüğe giren 7566 sayılı Kanun bu kuralı değiştirdi. 2027, 2028 ve 2029’da artış, oranın tamamı üzerinden hesaplanacak. Eski kural sürseydi 2027 artışı yaklaşık yüzde 13,9 olacaktı.' )
+		. $h( 'Meram’da bir konut için örnek' )
+		. $p( 'Konya büyükşehir olduğu için konutta vergi oranı binde 2’dir. 2026 vergi değeri 2.000.000 TL olan bir konutta hesap yaklaşık olarak şöyledir:' )
+		. $liste( array(
+			'2026 vergisi: 4.000 TL',
+			'2027 vergi değeri: 2.556.600 TL',
+			'2027 vergisi: yaklaşık 5.113 TL',
+			'Yüzde 10 kültür varlıkları katkı payıyla birlikte: yaklaşık 5.625 TL',
+		) )
+		. $p( 'Büyükşehirlerde oran iş yerinde binde 4, arsada binde 6, arazide binde 2’dir. Kendi vergi değerinizi belediyenizden öğrenebilirsiniz.' )
+		. $h( 'Alım satımı da ilgilendiriyor' )
+		. $p( 'Tapu harcının oranı değişmedi: alıcı yüzde 2, satıcı yüzde 2 öder. Ancak harç, emlak vergi değerinden düşük bir bedel üzerinden hesaplanamaz. Vergi değeri yükseldiğinde bu alt sınır da yükselir.' )
+		. $h( 'Ne zaman ödenir?' )
+		. $p( 'Emlak vergisi iki taksitte ödenir. İlk taksit mart, nisan ve mayıs aylarında, ikinci taksit kasım ayında yatırılır.' )
+		. $p( 'Cumhurbaşkanının artış oranını düşürme yetkisi bulunuyor. 28 Aralık 2026 itibarıyla 2027 için böyle bir karar yayımlanmadı. Kesin tutar için belediyenizin tahakkukunu esas alın.' )
+		. $h( 'Kaynaklar' )
+		. $liste( array(
+			'<a href="https://www.muhasebetr.com/guncelmevzuat/mevzuat_oku.php?mevzuat_id=7263">Vergi Usul Kanunu Genel Tebliği (Sıra No: 599), Resmî Gazete 24.11.2026, sayı 33440</a>',
+			'<a href="https://www.alomaliye.com/2025/12/31/emlak-vergisi-kanunu-genel-tebligi-seri-no-89/">Emlak Vergisi Kanunu Genel Tebliği (Seri No: 89)</a>',
+			'<a href="https://www.pwc.com.tr/tr/Hizmetlerimiz/vergi/vergi-bultenleri/2025/7566-sayili-kanunun-vergi-duzenlemeleri.pdf">PwC Türkiye, 7566 sayılı Kanun’un vergi düzenlemeleri</a>',
+			'<a href="https://www.endeks24.com/emlak-vergisi-degerine-2027-de-yuzde-27-83-artis-yarim-oran-kurali-kalkti">Endeks24, 28.12.2026</a>',
+		) );
+
+	$tur = term_exists( 'emlak-haberleri', 'category' );
+	$tur = $tur ? $tur : wp_insert_term( 'Emlak haberleri', 'category', array( 'slug' => 'emlak-haberleri' ) );
+	cy_hazir_kayit(
+		array(
+			'post_type'     => 'post',
+			'post_status'   => 'publish',
+			'post_title'    => '2027’de emlak vergisi değerleri yüzde 27,83 artıyor',
+			'post_name'     => '2027-emlak-vergisi-artisi',
+			'post_excerpt'  => '1 Ocak 2027’de emlak vergi değerleri yüzde 27,83 artacak. Meram’dan örnek hesap, tapu harcına etkisi ve ödeme zamanları.',
+			'post_content'  => $icerik,
+			'post_category' => is_array( $tur ) ? array( (int) $tur['term_id'] ) : array(),
+		),
+		array(),
+		array( 'haber-emlak-vergisi-2027' => '2027 emlak vergisi değer artışı: yüzde 27,83' )
+	);
+}
+add_action( 'admin_init', 'cy_haber_ekle', 21 );

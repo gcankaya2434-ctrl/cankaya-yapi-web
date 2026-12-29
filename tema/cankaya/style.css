@@ -2,7 +2,7 @@
 Theme Name: Çankaya
 Description: Çankaya Gayrimenkul İnşaat için kurumsal emlak ve inşaat teması. İlanlar için "Çankaya İlan" eklentisiyle çalışır.
 Author: Çankaya Gayrimenkul İnşaat
-Version: 1.2.0
+Version: 1.2.1
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -52,7 +52,12 @@ p{margin:0 0 14px}
 @media(hover:hover){
 .btn:hover,.sekmeler a:hover,.sekmeler button:hover,a.page-numbers:hover,.panel li a:hover,.sosyal a:hover,.kayar-dugme>button:hover,.basa:hover,.isik button:hover,.menu-ac:hover{filter:brightness(1.07);transform:translateY(-2px)}
 }
-.btn:active,.sekmeler a:active,.sekmeler button:active,a.page-numbers:active,.panel li a:active,.sosyal a:active,.kayar-dugme>button:active,.basa:active,.isik button:active,.menu-ac:active{--kabart:inset 0 1px 0 var(--isik,rgba(255,255,255,.4)),0 1px 0 var(--dudak),0 2px 5px rgba(23,20,17,.35);transform:translateY(4px)}
+/* tıklayınca ortasından içeri çöker: ortada büyüyen çukur, kenarda ışık */
+.btn,.sekmeler a,.sekmeler button,.page-numbers,.panel li a,.sosyal a,.kayar-dugme>button,.basa,.isik button,.menu-ac{position:relative}
+.btn::after,.sekmeler a::after,.sekmeler button::after,a.page-numbers::after,.panel li a::after,.sosyal a::after,.kayar-dugme>button::after,.basa::after,.isik button::after,.menu-ac::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,.26) 50%,rgba(255,255,255,.22) 86%,transparent)}
+.btn:active,.sekmeler a:active,.sekmeler button:active,a.page-numbers:active,.panel li a:active,.sosyal a:active,.kayar-dugme>button:active,.basa:active,.isik button:active,.menu-ac:active{--kabart:inset 0 3px 7px rgba(0,0,0,.35),0 1px 0 var(--dudak),0 2px 4px rgba(23,20,17,.35);transform:translateY(3px) scale(.94)}
+.btn:active::after,.sekmeler a:active::after,.sekmeler button:active::after,a.page-numbers:active::after,.panel li a:active::after,.sosyal a:active::after,.kayar-dugme>button:active::after,.basa:active::after,.isik button:active::after,.menu-ac:active::after{opacity:1}
+.cok.cok{animation:cok .42s ease-out}.cok.cok::after{animation:cukur .42s ease-out}
 .dugmeler{display:flex;flex-wrap:wrap;gap:16px}
 
 /* üst şerit ve menü */
@@ -484,6 +489,8 @@ del{font-size:15px;font-weight:400;color:var(--m)}
 }
 @media(min-width:961px){.menu li:hover>.sub-menu,.menu li:focus-within>.sub-menu{opacity:1;visibility:visible;transform:none}}
 /* Hareketler: kısa ve yumuşak. Sayfa geçişinde üst bant sabit kalır, içerik yumuşakça değişir; desteklemeyen tarayıcıda sayfa normal açılır. */
+@keyframes cok{40%{transform:translateY(3px) scale(.92);box-shadow:inset 0 3px 7px rgba(0,0,0,.35),0 1px 0 var(--dudak)}}
+@keyframes cukur{0%{opacity:0;transform:scale(.08)}40%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 @keyframes gel{from{opacity:0}}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
 @keyframes cik{from{opacity:0;transform:translateY(8px)}}
