@@ -34,5 +34,9 @@ cyt_sayfa_basligi( $baslik ? $baslik . ' İlanları' : 'İlanlar' );
 	<?php endif; ?>
 </div></section>
 <?php
+$bilgi = cyt_filtreli() ? null : cyt_liste_bilgisi();
+if ( $bilgi && ! is_paged() ) {
+	echo '<section class="bolum liste-bilgi"><div class="kap yazi-ic"><h2>' . esc_html( $bilgi[2] ) . '</h2><p>' . wp_kses( implode( '</p><p>', $bilgi[3] ), array( 'a' => array( 'href' => array() ), 'p' => array() ) ) . '</p></div></section>';
+}
 cyt_bolum_paylasimlar( 8 );
 get_footer();

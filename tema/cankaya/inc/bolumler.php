@@ -27,6 +27,7 @@ function cyt_sayfa_basligi( $baslik, $ara = array() ) {
 			<?php endforeach; ?>
 			<span aria-hidden="true">/</span> <span><?php echo esc_html( $baslik ); ?></span>
 		</nav>
+		<?php cyt_yol_semasi( $baslik, $ara ); ?>
 	</div></div>
 	<?php
 }

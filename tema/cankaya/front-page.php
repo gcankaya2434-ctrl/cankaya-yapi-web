@@ -23,7 +23,7 @@ $adet   = post_type_exists( 'ilan' ) ? (int) wp_count_posts( 'ilan' )->publish :
 	<div class="vitrin-yazi">
 		<p class="kicker"><?php cyt_ciz( 'ev' ); ?>Çankaya Gayrimenkul İnşaat’a hoş geldiniz</p>
 		<h1>Gayrimenkul ve <em>inşaatta</em> 1997’den bugüne yanınızdayız</h1>
-		<p>Arsa, daire ve dükkan alım satımı, kiralama ve inşaat alanlarında insan odaklı hizmet sunuyoruz.</p>
+		<p>Meram Konya’da arsa, daire ve dükkan alım satımı, kiralama ve inşaat alanlarında insan odaklı hizmet sunuyoruz.</p>
 		<?php
 		$rakamlar = array();
 		foreach ( array( 1 => 'daire', 2 => 'saat', 3 => 'insaat' ) as $i => $simge ) {

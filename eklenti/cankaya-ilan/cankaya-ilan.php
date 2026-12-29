@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Çankaya İlan
  * Description: Emlak ilanları, inşaat projeleri ve sosyal medya paylaşımları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
- * Version: 0.6.1
+ * Version: 0.7.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later

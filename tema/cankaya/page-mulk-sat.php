@@ -16,6 +16,7 @@ while ( have_posts() ) :
 	};
 	?>
 	<section class="bolum"><div class="kap dar">
+		<p>Meram ve Konya’da evinizi, dükkanınızı veya arsanızı satmak; evinizi veya dükkanınızı kiraya vermek için formu doldurun. Ada, parsel, alan ve tapu durumu bilgileri elinizdeyse not alanına ekleyin.</p>
 		<?php the_content(); ?>
 		<form class="form kart-form" id="mulk-formu" hidden>
 			<h2>Kişisel bilgiler</h2>

@@ -111,6 +111,25 @@ function cy_hazir_ekle() {
 }
 add_action( 'admin_init', 'cy_hazir_ekle', 20 );
 
+function cy_blok_p( $metin ) {
+	return "<!-- wp:paragraph -->\n<p>$metin</p>\n<!-- /wp:paragraph -->\n\n";
+}
+function cy_blok_h( $metin ) {
+	return "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">$metin</h2>\n<!-- /wp:heading -->\n\n";
+}
+function cy_blok_liste( $maddeler ) {
+	$ic = '';
+	foreach ( $maddeler as $m ) {
+		$ic .= "<!-- wp:list-item -->\n<li>$m</li>\n<!-- /wp:list-item -->";
+	}
+	return "<!-- wp:list -->\n<ul class=\"wp-block-list\">$ic</ul>\n<!-- /wp:list -->\n\n";
+}
+function cy_kategori( $ad, $slug ) {
+	$t = term_exists( $slug, 'category' );
+	$t = $t ? $t : wp_insert_term( $ad, 'category', array( 'slug' => $slug ) );
+	return is_array( $t ) ? array( (int) $t['term_id'] ) : array();
+}
+
 /** Blog haberi: rakamlar 29.12.2026 itibarıyla yazıdaki kaynaklardan. */
 function cy_haber_ekle() {
 	if ( get_option( 'cy_haber' ) || ! current_user_can( 'publish_posts' ) ) {
@@ -118,19 +137,9 @@ function cy_haber_ekle() {
 	}
 	update_option( 'cy_haber', 1, false );
 
-	$p      = function ( $metin ) {
-		return "<!-- wp:paragraph -->\n<p>$metin</p>\n<!-- /wp:paragraph -->\n\n";
-	};
-	$h      = function ( $metin ) {
-		return "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">$metin</h2>\n<!-- /wp:heading -->\n\n";
-	};
-	$liste  = function ( $maddeler ) {
-		$ic = '';
-		foreach ( $maddeler as $m ) {
-			$ic .= "<!-- wp:list-item -->\n<li>$m</li>\n<!-- /wp:list-item -->";
-		}
-		return "<!-- wp:list -->\n<ul class=\"wp-block-list\">$ic</ul>\n<!-- /wp:list -->\n\n";
-	};
+	$p      = 'cy_blok_p';
+	$h      = 'cy_blok_h';
+	$liste  = 'cy_blok_liste';
 	$icerik = $p( '1 Ocak 2027’de emlak vergisine esas değerler yüzde 27,83 artacak. Oran, 24 Kasım 2026 tarihli Resmî Gazete’de yayımlandı. Önceki yıllardan farklı olarak bu kez oranın yarısı değil, tamamı uygulanacak.' )
 		. $h( 'Ne değişti?' )
 		. $p( 'Emlak vergi değeri her yıl yeniden değerleme oranının yarısı kadar artırılıyordu. 2025 sonunda yürürlüğe giren 7566 sayılı Kanun bu kuralı değiştirdi. 2027, 2028 ve 2029’da artış, oranın tamamı üzerinden hesaplanacak. Eski kural sürseydi 2027 artışı yaklaşık yüzde 13,9 olacaktı.' )
@@ -156,8 +165,6 @@ function cy_haber_ekle() {
 			'<a href="https://www.endeks24.com/emlak-vergisi-degerine-2027-de-yuzde-27-83-artis-yarim-oran-kurali-kalkti">Endeks24, 28.12.2026</a>',
 		) );
 
-	$tur = term_exists( 'emlak-haberleri', 'category' );
-	$tur = $tur ? $tur : wp_insert_term( 'Emlak haberleri', 'category', array( 'slug' => 'emlak-haberleri' ) );
 	cy_hazir_kayit(
 		array(
 			'post_type'     => 'post',
@@ -166,10 +173,87 @@ function cy_haber_ekle() {
 			'post_name'     => '2027-emlak-vergisi-artisi',
 			'post_excerpt'  => '1 Ocak 2027’de emlak vergi değerleri yüzde 27,83 artacak. Meram’dan örnek hesap, tapu harcına etkisi ve ödeme zamanları.',
 			'post_content'  => $icerik,
-			'post_category' => is_array( $tur ) ? array( (int) $tur['term_id'] ) : array(),
+			'post_category' => cy_kategori( 'Emlak haberleri', 'emlak-haberleri' ),
 		),
 		array(),
 		array( 'haber-emlak-vergisi-2027' => '2027 emlak vergisi değer artışı: yüzde 27,83' )
 	);
 }
 add_action( 'admin_init', 'cy_haber_ekle', 21 );
+
+/** Alakova rehberi: bilgiler firmanın Instagram'da yayınladığı rehberden (Aralık 2026). */
+function cy_rehber_ekle() {
+	if ( get_option( 'cy_rehber' ) || ! current_user_can( 'publish_posts' ) ) {
+		return;
+	}
+	update_option( 'cy_rehber', 1, false );
+	$bag    = function ( $yol, $yazi ) {
+		return '<a href="' . esc_url( home_url( $yol ) ) . '">' . $yazi . '</a>';
+	};
+	$icerik = cy_blok_p( 'Alakova, Konya’nın Meram ilçesinde bir mahalledir. Ofisimiz de burada, Çamlıca Caddesi’ndedir. Mahallede ev, dükkan veya arsa arayanların en çok sorduğu adresleri tek sayfada topladık: otobüs, okul, sağlık, market, cami ve resmî kurumlar.' )
+		. cy_blok_h( 'Alakova’dan hangi otobüs geçer?' )
+		. cy_blok_liste( array(
+			'<strong>16-A</strong>: Alaaddin yönü, Asarçay Elmacı hattı',
+			'<strong>79-A</strong>: Alaaddin yönü, Aybahçe hattı',
+			'<strong>125-A</strong>: Alaaddin yönü, Loras Telafer hattı',
+			'<strong>124-A ve 124-B</strong>: Yeni Meram Sanayi hattı',
+			'<strong>Alakova Otobüs Hareket Merkezi</strong>: Firuze Sokak No: 8, (0332) 205 42 55',
+		) )
+		. cy_blok_p( 'Güncel sefer saatleri için Konya Büyükşehir Belediyesi’nin <a href="https://atus.konya.bel.tr">atus.konya.bel.tr</a> sayfasına bakın.' )
+		. cy_blok_h( 'Alakova’daki okullar ve kurs merkezi' )
+		. cy_blok_liste( array(
+			'<strong>Alakova İlkokulu</strong>: 15714. Sokak, (0332) 375 61 07',
+			'<strong>Alakova Ortaokulu</strong>: Alakova Mahallesi, (0332) 375 61 07',
+			'<strong>Yavuz Sultan Selim Ortaokulu</strong>: 15478. Sokak No: 19, (0332) 375 01 08',
+			'<strong>Yavuz Sultan Selim İmam Hatip Ortaokulu</strong>: Çamlıca Caddesi No: 25, (0332) 375 00 66',
+			'<strong>Hadimi Anadolu Lisesi</strong>: 15291. Sokak No: 7, (0332) 375 01 35',
+			'<strong>Şehit Fethi Sekin Mesleki ve Teknik Anadolu Lisesi</strong>: 15627. Sokak No: 10, (0332) 331 31 15',
+			'<strong>Alakova KOMEK Kurs Merkezi</strong>: Kaş Caddesi, 15702. Sokak, Şehir Konağı No: 237/1, (0332) 205 30 03',
+		) )
+		. cy_blok_h( 'Aile sağlığı merkezi ve eczaneler' )
+		. cy_blok_liste( array(
+			'<strong>45 No’lu Havva ve Memiş Koçak Aile Sağlığı Merkezi</strong>: Telafer Mah. 15513. Sokak, (0332) 375 02 54',
+			'<strong>Özipek Eczanesi</strong>: 15513. Sokak No: 22/B',
+			'<strong>Soylu Hadim Eczanesi</strong>: 15513. Sokak No: 22/A',
+			'<strong>Yasin Eczanesi</strong>: Esfendiyar Caddesi No: 86/B',
+		) )
+		. cy_blok_p( 'Acil durumda 112’yi arayın. Nöbetçi eczaneyi ayrıca kontrol edin.' )
+		. cy_blok_h( 'Marketler' )
+		. cy_blok_liste( array(
+			'<strong>BİM</strong>: Hacı Bayram Veli Caddesi No: 27/A',
+			'<strong>ŞOK</strong>: Hacı Bayram Veli Caddesi No: 3A',
+			'<strong>A101</strong>: Telafer Mah. 15476. Sokak',
+			'<strong>Arıcı Market</strong>: Bahar Gülü Caddesi No: 21/B',
+		) )
+		. cy_blok_h( 'Camiler' )
+		. cy_blok_liste( array(
+			'<strong>Alakova Mahallesi Camii</strong>: Dostluk Caddesi No: 33',
+			'<strong>Musab Bin Umeyr Camii</strong>: 15539. Sokak No: 10',
+			'<strong>Alsancak Camii</strong>: Alsancak Caddesi No: 64',
+			'<strong>Alakova Aybahçe Parseller Camii</strong>: 15364. Sokak No: 5',
+		) )
+		. cy_blok_h( 'Meram’daki resmî kurumlar' )
+		. cy_blok_p( 'Tapu ve belediye işlemleri için mahalle dışındaki adresler:' )
+		. cy_blok_liste( array(
+			'<strong>Meram Kaymakamlığı ve Tapu</strong>: Azerbaycan Caddesi No: 68, kaymakamlık (0332) 351 88 30',
+			'<strong>Meram Belediyesi</strong>: Azerbaycan Caddesi No: 5, 444 3 042',
+			'<strong>Meram İtfaiye Merkezi</strong>: Çeçenistan Caddesi No: 95',
+		) )
+		. cy_blok_h( 'Alakova’da ev, dükkan veya arsa mı arıyorsunuz?' )
+		. cy_blok_p( 'Yayındaki ' . $bag( '/islem/satilik/', 'satılık' ) . ' ve ' . $bag( '/islem/kiralik/', 'kiralık' ) . ' ilanlarımıza bakabilir, mahallede tamamladığımız ' . $bag( '/projeler/', 'inşaat projesini' ) . ' inceleyebilirsiniz. Sorularınız için ' . $bag( '/iletisim/', 'ofisimize' ) . ' uğrayabilir veya 0555 677 40 30’u arayabilirsiniz.' )
+		. cy_blok_p( 'Bu rehber Aralık 2026’da derlendi. Değişen veya eksik bir adres görürseniz bize yazın, düzeltelim.' );
+	cy_hazir_kayit(
+		array(
+			'post_type'     => 'post',
+			'post_status'   => 'publish',
+			'post_title'    => 'Alakova Mahallesi rehberi: otobüs, okul, sağlık ve market adresleri',
+			'post_name'     => 'alakova-mahallesi-rehberi',
+			'post_excerpt'  => 'Meram Alakova’da otobüs hatları, okullar, KOMEK, aile sağlığı merkezi, eczane, market, cami ve resmî kurumların adres ve telefonları.',
+			'post_content'  => $icerik,
+			'post_category' => cy_kategori( 'Mahalle rehberi', 'mahalle-rehberi' ),
+		),
+		array(),
+		array( 'rehber-alakova' => 'Alakova Mahallesi rehberi, Meram Konya' )
+	);
+}
+add_action( 'admin_init', 'cy_rehber_ekle', 22 );

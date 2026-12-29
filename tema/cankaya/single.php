@@ -7,7 +7,7 @@ while ( have_posts() ) :
 	?>
 	<div class="bolum"><div class="kap yanli">
 		<article id="yazi-<?php the_ID(); ?>" <?php post_class( 'yazi' ); ?>>
-			<p class="yer"><?php echo esc_html( get_the_date() ); ?></p>
+			<p class="yer"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time> | <a href="<?php echo esc_url( cyt_sayfa( 'hakkimizda' ) ); ?>">Çankaya Gayrimenkul İnşaat</a></p>
 			<?php the_post_thumbnail( 'large' ); ?>
 			<?php the_content(); ?>
 			<?php wp_link_pages( array( 'before' => '<p class="sayfalar">Sayfalar: ', 'after' => '</p>' ) ); ?>

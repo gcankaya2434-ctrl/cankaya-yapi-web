@@ -10,6 +10,7 @@ const CYT_SAAT     = 'Her gün 09.00 - 19.00';
 require get_template_directory() . '/inc/simge.php';
 require get_template_directory() . '/inc/ilan.php';
 require get_template_directory() . '/inc/seo.php';
+require get_template_directory() . '/inc/bot.php';
 require get_template_directory() . '/inc/sosyal.php';
 require get_template_directory() . '/inc/galeri.php';
 require get_template_directory() . '/inc/ilk-proje.php';
@@ -87,6 +88,7 @@ add_action( 'admin_init', function () {
 	if ( get_option( 'cyt_surum' ) !== $surum && current_user_can( 'publish_pages' ) ) {
 		cyt_sayfalari_olustur();
 		update_option( 'cyt_surum', $surum );
+		cyt_indexnow_hepsi();
 	}
 } );
 
