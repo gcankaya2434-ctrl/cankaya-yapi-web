@@ -21,13 +21,23 @@ add_filter( 'wp_headers', function ( $h ) {
 remove_action( 'wp_head', 'rsd_link' );
 remove_action( 'wp_head', 'wlwmanifest_link' );
 
-// Sürüm bilgisini gizle (readme.html içeriği hosting ayarına bağlı, kod burada versiyon sızıntısını azaltır).
+// WordPress sürüm etiketini gizle. Stil ve betiklerdeki ?ver= kalır; güncellemeden sonra önbelleği o yeniler.
 remove_action( 'wp_head', 'wp_generator' );
 add_filter( 'the_generator', '__return_empty_string' );
-add_filter( 'style_loader_src', 'cyt_surum_gizle', 9999 );
-add_filter( 'script_loader_src', 'cyt_surum_gizle', 9999 );
-function cyt_surum_gizle( $src ) {
-	return remove_query_arg( 'ver', $src );
+
+// Akışta (feed) ve gömme (oEmbed) yanıtında kullanıcı adı yerine firma adı görünsün.
+add_filter( 'the_author', function ( $ad ) {
+	return is_admin() ? $ad : get_bloginfo( 'name' );
+} );
+add_filter( 'oembed_response_data', function ( $veri ) {
+	$veri['author_name'] = get_bloginfo( 'name' );
+	$veri['author_url']  = home_url( '/' );
+	return $veri;
+} );
+
+// Panelden tema ve eklenti dosyası düzenlenemesin (hesap ele geçirilirse kod yazılamasın).
+if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
+	define( 'DISALLOW_FILE_EDIT', true );
 }
 
 // REST API: kullanıcı listesi giriş yapmamış ziyaretçiye kullanıcı adını vermesin.
