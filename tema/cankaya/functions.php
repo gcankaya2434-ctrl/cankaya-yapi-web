@@ -97,6 +97,11 @@ add_action( 'admin_init', function () {
 	}
 } );
 
+/** Mesaj ve paylaşım metni için başlık: WordPress'in &#8217; gibi kodlarını gerçek karaktere çevirir. */
+function cyt_duz_baslik( $id = 0 ) {
+	return html_entity_decode( get_the_title( $id ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+}
+
 function cyt_wa( $mesaj ) {
 	return 'https://wa.me/' . ltrim( CYT_TEL, '+' ) . '?text=' . rawurlencode( $mesaj );
 }

@@ -15,7 +15,7 @@ while ( have_posts() ) :
 		<?php if ( $foto ) : ?>
 			<?php cyt_proje_gruplari( get_post(), 'Proje görselleri' ); ?>
 		<?php endif; ?>
-		<p class="dugmeler"><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, şu proje hakkında bilgi almak istiyorum: ' . get_the_title() . ' ' . get_permalink() ) ); ?>">WhatsApp’tan sorun</a></p>
+		<p class="dugmeler"><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, şu proje hakkında bilgi almak istiyorum: ' . cyt_duz_baslik() . ' ' . get_permalink() ) ); ?>">WhatsApp’tan sorun</a></p>
 	</div></article>
 	<?php
 endwhile;

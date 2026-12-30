@@ -64,7 +64,7 @@ function cyt_konular() {
 /** Sağ alttaki WhatsApp sohbet kutusu. JavaScript olmadan da açılır. */
 function cyt_sohbet() {
 	$ilan  = is_singular( 'ilan' );
-	$mesaj = $ilan ? 'Merhaba, şu ilan hakkında bilgi almak istiyorum: ' . get_the_title( get_queried_object_id() ) . ' ' . get_permalink( get_queried_object_id() ) : '';
+	$mesaj = $ilan ? 'Merhaba, şu ilan hakkında bilgi almak istiyorum: ' . cyt_duz_baslik( get_queried_object_id() ) . ' ' . get_permalink( get_queried_object_id() ) : '';
 	?>
 	<nav class="hizli" aria-label="Hızlı iletişim">
 		<details class="sohbet">

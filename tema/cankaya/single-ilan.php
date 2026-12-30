@@ -9,7 +9,7 @@ while ( have_posts() ) :
 	$foto  = cyt_fotograflar( $id );
 	$eski  = (string) get_post_meta( $id, 'cy_eski_fiyat', true );
 	$video = (string) get_post_meta( $id, 'cy_video', true );
-	$mesaj = 'Merhaba, şu ilan hakkında bilgi almak istiyorum: ' . get_the_title() . ' ' . get_permalink();
+	$mesaj = 'Merhaba, şu ilan hakkında bilgi almak istiyorum: ' . cyt_duz_baslik() . ' ' . get_permalink();
 	$adres = implode( ', ', array_filter( array( get_post_meta( $id, 'cy_mahalle', true ), get_post_meta( $id, 'cy_ilce', true ), get_post_meta( $id, 'cy_il', true ) ) ) );
 	$yol   = array( 'İlanlar' => cyt_ilan_adres() );
 	if ( $islem ) {
