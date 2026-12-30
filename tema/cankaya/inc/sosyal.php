@@ -82,6 +82,7 @@ function cyt_sohbet() {
 					<label for="sohbet-mesaj">Mesajınız</label>
 					<textarea id="sohbet-mesaj" name="text" rows="3" required><?php echo esc_textarea( $mesaj ); ?></textarea>
 					<button class="btn btn-wa" type="submit">WhatsApp'ta aç</button>
+					<?php cyt_kvkk_not(); ?>
 				</form>
 			</div>
 		</details>

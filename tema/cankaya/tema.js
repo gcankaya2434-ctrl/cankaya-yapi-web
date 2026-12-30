@@ -38,6 +38,25 @@
 		});
 	});
 
+	// Haritalar yalnız fonksiyonel çerez onayı varsa yüklenir. Onay CookieAdmin'in çerezinden okunur.
+	var onayVar = function () {
+		var c = document.cookie.match(/(?:^|;\s*)cookieadmin_consent=([^;]*)/);
+		try {
+			var o = JSON.parse(decodeURIComponent(c[1]));
+			return String(o.accept) === 'true' || String(o.functional) === 'true';
+		} catch (e) { return false; }
+	};
+	var haritalar = function () {
+		if (!onayVar()) return;
+		document.querySelectorAll('iframe[data-onayli-src]:not([src])').forEach(function (h) {
+			h.src = h.dataset.onayliSrc;
+			if (h.nextElementSibling) h.nextElementSibling.hidden = true;
+		});
+	};
+	haritalar();
+	// Onay düğmesine basılınca çerez biraz sonra yazılır.
+	document.addEventListener('click', function () { setTimeout(haritalar, 300); }, true);
+
 	var azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	// Yeni görünen öğe kısa bir belirmeyle gelir; hareket istemeyen ziyaretçide doğrudan görünür.
 	var belirt = function (oge) {

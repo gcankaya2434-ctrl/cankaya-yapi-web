@@ -280,6 +280,7 @@ function cyt_bolum_haber() {
 			<label class="screen-reader-text" for="haber-metin">Aradığınız mülk</label>
 			<input id="haber-metin" name="text" required placeholder="Örn. Alakova’da satılık 3+1">
 			<button class="btn btn-k" type="submit">WhatsApp’tan gönder</button>
+			<?php cyt_kvkk_not(); ?>
 		</form>
 	</div></section>
 	<?php

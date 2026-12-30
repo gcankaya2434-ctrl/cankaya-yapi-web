@@ -58,6 +58,7 @@ while ( have_posts() ) :
 					<label for="i-mesaj">Mesajınız</label>
 					<textarea id="i-mesaj" name="text" rows="4" required><?php echo esc_textarea( $mesaj ); ?></textarea>
 					<button class="btn btn-wa" type="submit">WhatsApp’ta aç</button>
+					<?php cyt_kvkk_not(); ?>
 				</form>
 			</div>
 			<aside class="yan">
@@ -84,7 +85,7 @@ while ( have_posts() ) :
 				<?php if ( $adres ) : ?>
 					<div class="adres-kutu">
 						<p><strong>Konum:</strong> <?php echo esc_html( $adres ); ?></p>
-						<iframe title="Mahalle haritası" loading="lazy" src="https://www.google.com/maps?q=<?php echo rawurlencode( $adres ); ?>&amp;output=embed"></iframe>
+						<?php cyt_harita( $adres, 'Mahalle haritası' ); ?>
 					</div>
 				<?php endif; ?>
 				<?php

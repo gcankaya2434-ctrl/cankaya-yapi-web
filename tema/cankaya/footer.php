@@ -31,7 +31,7 @@
 				'Kat Karşılığı İnşaat'      => cyt_sayfa( 'kat-karsiligi-insaat' ),
 				'Mülkünüzü Satalım'         => cyt_sayfa( 'mulk-sat' ),
 				'Sık Sorulan Sorular' => cyt_sayfa( 'sss' ),
-				'Gizlilik Politikası' => get_privacy_policy_url(),
+				'Gizlilik ve KVKK'     => get_privacy_policy_url(),
 			);
 			foreach ( array_filter( $baglantilar ) as $ad => $url ) {
 				echo '<li>' . cyt_cizim( 'ok' ) . '<a href="' . esc_url( $url ) . '">' . esc_html( $ad ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput -- sabit SVG.
