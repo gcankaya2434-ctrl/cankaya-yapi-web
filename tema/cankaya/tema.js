@@ -54,8 +54,8 @@
 		});
 	};
 	haritalar();
-	// Onay düğmesine basılınca çerez biraz sonra yazılır.
-	document.addEventListener('click', function () { setTimeout(haritalar, 300); }, true);
+	// CookieAdmin onay çerezini düğmeye basıldıktan bir süre sonra (sunucu yanıtıyla) yazar.
+	document.addEventListener('click', function () { [300, 1200, 3000, 8000].forEach(function (ms) { setTimeout(haritalar, ms); }); }, true);
 
 	var azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	// Yeni görünen öğe kısa bir belirmeyle gelir; hareket istemeyen ziyaretçide doğrudan görünür.
