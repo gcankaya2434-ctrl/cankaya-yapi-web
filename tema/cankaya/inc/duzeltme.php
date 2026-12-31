@@ -32,3 +32,9 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'cyt_baslik_2arti1', 1 );
 } );
+
+// Logo küçük gösterilir; tarayıcı büyük dosyayı indirmesin.
+add_filter( 'get_custom_logo_image_attributes', function ( $a ) {
+	$a['sizes'] = '(max-width:600px) 130px, 200px';
+	return $a;
+} );
