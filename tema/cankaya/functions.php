@@ -20,6 +20,7 @@ require get_template_directory() . '/inc/ilk-proje.php';
 require get_template_directory() . '/inc/ayar.php';
 require get_template_directory() . '/inc/bolumler.php';
 require get_template_directory() . '/inc/guvenlik.php';
+require get_template_directory() . '/inc/duzeltme.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );

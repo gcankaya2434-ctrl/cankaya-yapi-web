@@ -373,7 +373,7 @@ function cyt_paylasim_karti( $p ) {
 	<div class="kart paylasim">
 		<div class="foto">
 			<?php if ( $video ) : ?>
-				<a class="kare" href="<?php echo esc_url( $video ); ?>" data-video data-baslik="<?php echo esc_attr( $baslik ); ?>"><?php echo wp_get_attachment_image( $foto[0], 'medium_large', false, array( 'loading' => 'lazy' ) ); ?><span class="oynat"><?php cyt_ciz( 'oynat' ); ?></span></a>
+				<a class="kare" href="<?php echo esc_url( $video ); ?>" data-video data-baslik="<?php echo esc_attr( $baslik ); ?>"><?php echo wp_get_attachment_image( $foto[0], 'medium_large', false, array( 'alt' => $baslik, 'loading' => 'lazy' ) ); ?><span class="oynat"><?php cyt_ciz( 'oynat' ); ?></span></a>
 				<?php
 			else :
 				foreach ( $foto as $i => $f ) {
