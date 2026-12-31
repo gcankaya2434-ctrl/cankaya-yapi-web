@@ -25,7 +25,10 @@ add_action( 'admin_init', function () {
 		return;
 	}
 	if ( ! preg_match( '/\p{Ll}/u', $ilan->post_title ) ) {
-		wp_update_post( array( 'ID' => $ilan->ID, 'post_title' => 'Alakova’da 2+1 Satılık Lüks Daireler' ) );
+		// wp_update_post değil: eksik bilgi kilidi kaydedilen ilanı taslağa çekebilir.
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_title' => 'Alakova’da 2+1 Satılık Lüks Daireler' ), array( 'ID' => $ilan->ID ) );
+		clean_post_cache( $ilan->ID );
 	}
 	update_option( 'cyt_baslik_2arti1', 1 );
 } );
