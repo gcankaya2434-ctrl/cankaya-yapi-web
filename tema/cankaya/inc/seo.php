@@ -246,6 +246,7 @@ function cyt_ilan_semasi( $id ) {
 			'priceCurrency'    => 'TRY',
 			'businessFunction' => $islem ? 'http://purl.org/goodrelations/v1#' . ( 'kiralik' === $islem->slug ? 'LeaseOut' : 'Sell' ) : '',
 			'offeredBy'        => array( '@id' => home_url( '/#firma' ) ),
+			'availability'     => in_array( $m( 'cy_durum' ), array( 'satildi', 'kiralandi' ), true ) ? 'https://schema.org/SoldOut' : '',
 		) );
 	}
 	return $s;

@@ -2,7 +2,7 @@
 Theme Name: Çankaya
 Description: Çankaya Gayrimenkul İnşaat için kurumsal emlak ve inşaat teması. İlanlar için "Çankaya İlan" eklentisiyle çalışır.
 Author: Çankaya Gayrimenkul İnşaat
-Version: 1.9.4
+Version: 1.9.5
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -169,6 +169,13 @@ p.orta{margin:34px 0 0}
 .rozet.one{left:-14px;background:#ffb21a;color:var(--s);border-radius:0 5px 5px 0}
 .rozet.islem{right:-14px;border-radius:5px 0 0 5px;background:#c62828}
 .rozet.kiralik{background:var(--k2)}
+.durum-serit{position:absolute;left:0;right:0;bottom:0;z-index:1;text-align:center;font-size:16px;font-weight:700;line-height:1;padding:10px 8px 8px;background:#6d4c41;color:#fff}
+.durum-serit.d-satildi,.durum-serit.d-kiralandi{background:#b71c1c}
+.durum-serit.d-beklemede,.durum-serit.d-opsiyonlu{background:#ffb21a;color:var(--s)}
+.durum-serit.tek{position:static;display:inline-block;padding:10px 18px 8px;margin:0 0 12px;border-radius:5px}
+.etiketler{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 10px;padding:0}
+.etiketler li{margin:0;font-size:13px;font-weight:600;line-height:1;padding:5px 9px 4px;border-radius:20px;background:#fff3e0;color:#7a3e00;border:1px solid #f0c27b}
+.etiketler li.e-acil,.etiketler li.e-firsat,.etiketler li.e-fiyat{background:#c62828;border-color:#c62828;color:#fff}
 .proje-karti .rozet{left:-14px;border-radius:0 5px 5px 0;background:var(--k)}
 .ic{padding-top:12px;display:flex;flex-direction:column;flex:1}
 .ic h3{overflow-wrap:anywhere}

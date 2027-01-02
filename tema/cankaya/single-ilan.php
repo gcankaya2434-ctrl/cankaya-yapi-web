@@ -30,6 +30,13 @@ while ( have_posts() ) :
 		<div class="duzen">
 			<div>
 				<h2><?php the_title(); ?></h2>
+				<?php
+				$durum = cyt_durum( $id );
+				if ( $durum ) {
+					printf( '<p class="durum-serit tek d-%s">%s</p>', esc_attr( $durum[0] ), esc_html( $durum[1] ) );
+				}
+				cyt_rozet_serit( $id );
+				?>
 				<ul class="ozellikler yatay">
 					<?php
 					$alan = (string) get_post_meta( $id, 'cy_alan', true );
@@ -70,7 +77,10 @@ while ( have_posts() ) :
 					<tr><th scope="row">İlan no</th><td><?php echo (int) $id; ?></td></tr>
 					<?php
 					if ( $islem ) {
-						echo '<tr><th scope="row">Durum</th><td>' . esc_html( $islem->name ) . '</td></tr>';
+						echo '<tr><th scope="row">İşlem</th><td>' . esc_html( $islem->name ) . '</td></tr>';
+					}
+					if ( $durum ) {
+						echo '<tr><th scope="row">Durum</th><td>' . esc_html( $durum[1] ) . '</td></tr>';
 					}
 					if ( function_exists( 'cy_alanlar' ) ) {
 						foreach ( cy_alanlar() as $k => $a ) {

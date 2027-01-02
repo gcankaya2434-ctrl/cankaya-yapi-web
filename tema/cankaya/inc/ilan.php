@@ -98,6 +98,37 @@ function cyt_mahalleler() {
 	return $liste;
 }
 
+/** İlan durumu: [ slug, ad ]; yayındaysa null. */
+function cyt_durum( $id ) {
+	$k  = (string) get_post_meta( $id, 'cy_durum', true );
+	$ad = function_exists( 'cy_durumlar' ) ? ( cy_durumlar()[ $k ] ?? '' ) : '';
+	return $ad ? array( $k, $ad ) : null;
+}
+
+/** Seçili rozetler: slug => ad. Eski fiyat yeniden yüksekse "Fiyatı düştü" kendiliğinden eklenir. */
+function cyt_rozetler( $id ) {
+	if ( ! function_exists( 'cy_rozet_listesi' ) ) {
+		return array();
+	}
+	$secili = explode( ',', (string) get_post_meta( $id, 'cy_rozetler', true ) );
+	if ( (float) get_post_meta( $id, 'cy_eski_fiyat', true ) > (float) get_post_meta( $id, 'cy_fiyat', true ) && (float) get_post_meta( $id, 'cy_fiyat', true ) > 0 ) {
+		$secili[] = 'fiyat';
+	}
+	return array_intersect_key( cy_rozet_listesi(), array_flip( $secili ) );
+}
+
+function cyt_rozet_serit( $id ) {
+	$rozetler = cyt_rozetler( $id );
+	if ( ! $rozetler ) {
+		return;
+	}
+	echo '<ul class="etiketler">';
+	foreach ( $rozetler as $k => $ad ) {
+		printf( '<li class="e-%s">%s</li>', esc_attr( $k ), esc_html( $ad ) );
+	}
+	echo '</ul>';
+}
+
 function cyt_ilan_karti( $id ) {
 	$islem = cyt_terim( $id, 'islem' );
 	$tur   = cyt_terim( $id, 'emlak_turu' );
@@ -112,16 +143,19 @@ function cyt_ilan_karti( $id ) {
 	), function ( $o ) {
 		return '' !== $o[1];
 	} );
+	$durum = cyt_durum( $id );
 	?>
 	<a class="kart ilan-karti" href="<?php echo esc_url( get_permalink( $id ) ); ?>" data-islem="<?php echo esc_attr( $islem->slug ?? '' ); ?>">
 		<div class="foto">
 			<?php if ( get_post_meta( $id, 'cy_one_cikan', true ) ) : ?><span class="rozet one">Öne çıkan</span><?php endif; ?>
 			<?php if ( $islem ) : ?><span class="rozet islem <?php echo esc_attr( $islem->slug ); ?>"><?php echo esc_html( $islem->name ); ?></span><?php endif; ?>
 			<?php echo has_post_thumbnail( $id ) ? get_the_post_thumbnail( $id, 'medium_large' ) : 'Fotoğraf eklenecek'; ?>
+			<?php if ( $durum ) : ?><span class="durum-serit d-<?php echo esc_attr( $durum[0] ); ?>"><?php echo esc_html( $durum[1] ); ?></span><?php endif; ?>
 		</div>
 		<div class="ic">
 			<h3><?php echo esc_html( get_the_title( $id ) ); ?></h3>
 			<?php if ( cyt_yer( $id ) ) : ?><p class="yer"><?php cyt_ciz( 'konum' ); ?><?php echo esc_html( cyt_yer( $id ) ); ?></p><?php endif; ?>
+			<?php cyt_rozet_serit( $id ); ?>
 			<?php if ( $ozet ) : ?>
 				<ul class="ozellikler">
 					<?php foreach ( $ozet as $o ) : ?>

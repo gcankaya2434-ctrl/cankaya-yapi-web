@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Çankaya İlan
  * Description: Emlak ilanları, inşaat projeleri ve sosyal medya paylaşımları. İsteğe bağlı olarak, zorunlu bilgisi eksik ilanı yayınlatmaz.
- * Version: 0.10.0
+ * Version: 0.11.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -43,6 +43,48 @@ function cy_alanlar() {
 		'cy_danisman'  => array( 'Danışman adı', false ),
 		'cy_video'     => array( 'Video bağlantısı (YouTube)', false ),
 	);
+}
+
+/** İlanın satış aşaması: tek seçim. Boş değer "yayında" demektir. */
+function cy_durumlar() {
+	return array(
+		'beklemede' => 'Beklemede',
+		'opsiyonlu' => 'Opsiyonlu',
+		'kapora'    => 'Kaporası alındı',
+		'satildi'   => 'Satıldı',
+		'kiralandi' => 'Kiralandı',
+	);
+}
+
+/** Tanıtım rozetleri: birden çok seçilebilir. */
+function cy_rozet_listesi() {
+	return array(
+		'yeni'      => 'Yeni ilan',
+		'fiyat'     => 'Fiyatı düştü',
+		'acil'      => 'Acil',
+		'firsat'    => 'Fırsat',
+		'yatirim'   => 'Yatırımlık',
+		'kredi'     => 'Krediye uygun',
+		'takas'     => 'Takasa uygun',
+		'sifir'     => 'Sıfır bina',
+		'iskan'     => 'İskanlı',
+		'teslim'    => 'Hemen teslim',
+		'esyali'    => 'Eşyalı',
+		'kiracili'  => 'Kiracılı',
+		'kat'       => 'Kat karşılığı',
+		'site'      => 'Site içinde',
+	);
+}
+
+/** "yeni,kredi" biçiminde saklanır; listede olmayan değer atılır. */
+function cy_rozet_temizle( $deger ) {
+	$deger = is_array( $deger ) ? $deger : explode( ',', (string) $deger );
+	return implode( ',', array_intersect( array_keys( cy_rozet_listesi() ), array_map( 'sanitize_key', $deger ) ) );
+}
+
+function cy_durum_temizle( $deger ) {
+	$deger = sanitize_key( $deger );
+	return isset( cy_durumlar()[ $deger ] ) ? $deger : '';
 }
 
 function cy_engel_acik() {
@@ -113,6 +155,18 @@ function cy_turleri_kaydet() {
 			},
 		) );
 	}
+	foreach ( array( 'cy_durum' => 'İlan durumu', 'cy_rozetler' => 'İlan rozetleri (virgülle)' ) as $k => $ad ) {
+		register_post_meta( 'ilan', $k, array(
+			'type'              => 'string',
+			'description'       => $ad,
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'cy_durum' === $k ? 'cy_durum_temizle' : 'cy_rozet_temizle',
+			'auth_callback'     => function ( $izin, $key, $post_id ) {
+				return current_user_can( 'edit_post', $post_id );
+			},
+		) );
+	}
 	register_post_meta( 'ilan', 'cy_one_cikan', array(
 		'type'              => 'string',
 		'description'       => 'Öne çıkan ilan ("1")',
@@ -164,6 +218,17 @@ add_action( 'add_meta_boxes_ilan', function () {
 			'<p><input type="hidden" name="cy_one_cikan" value="0"><label><input type="checkbox" name="cy_one_cikan" value="1" %s> <strong>Öne çıkan ilan</strong> (ana sayfada ayrıca gösterilir)</label></p>',
 			checked( get_post_meta( $post->ID, 'cy_one_cikan', true ), '1', false )
 		);
+		$durum = get_post_meta( $post->ID, 'cy_durum', true );
+		echo '<p><label for="cy_durum"><strong>İlan durumu</strong></label> <select id="cy_durum" name="cy_durum"><option value="">Yayında</option>';
+		foreach ( cy_durumlar() as $k => $ad ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $k ), selected( $durum, $k, false ), esc_html( $ad ) );
+		}
+		echo '</select></p><fieldset><legend><strong>Rozetler</strong> (yalnız doğru olanı işaretleyin)</legend><input type="hidden" name="cy_rozetler[]" value="">';
+		$secili = explode( ',', (string) get_post_meta( $post->ID, 'cy_rozetler', true ) );
+		foreach ( cy_rozet_listesi() as $k => $ad ) {
+			printf( '<label style="display:inline-block;margin:6px 16px 0 0"><input type="checkbox" name="cy_rozetler[]" value="%s" %s> %s</label>', esc_attr( $k ), checked( in_array( $k, $secili, true ), true, false ), esc_html( $ad ) );
+		}
+		echo '</fieldset>';
 		echo '<table class="form-table">';
 		foreach ( cy_alanlar() as $k => $a ) {
 			printf(
@@ -187,7 +252,23 @@ add_action( 'save_post_ilan', function ( $id ) {
 			update_post_meta( $id, $k, sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) );
 		}
 	}
+	// Temizlik register_post_meta'daki sanitize_callback ile yapılır.
+	foreach ( array( 'cy_durum', 'cy_rozetler' ) as $k ) {
+		if ( isset( $_POST[ $k ] ) ) {
+			update_post_meta( $id, $k, map_deep( wp_unslash( $_POST[ $k ] ), 'sanitize_text_field' ) );
+		}
+	}
 } );
+
+// Panel listesinde durum görünsün.
+add_filter( 'manage_ilan_posts_columns', function ( $s ) {
+	return $s + array( 'cy_durum' => 'Durum' );
+} );
+add_action( 'manage_ilan_posts_custom_column', function ( $sutun, $id ) {
+	if ( 'cy_durum' === $sutun ) {
+		echo esc_html( cy_durumlar()[ get_post_meta( $id, 'cy_durum', true ) ] ?? 'Yayında' );
+	}
+}, 10, 2 );
 
 // Yayın kilidi: alanlar ve terimler kaydedildikten sonra çalışır (panel, REST, zamanlanmış yayın).
 add_action( 'wp_after_insert_post', function ( $id, $post ) {
