@@ -364,8 +364,17 @@ add_action( 'wp_head', function () {
 	}
 	$site  = array( '@type' => 'WebSite', '@id' => home_url( '/#site' ), 'url' => home_url( '/' ), 'name' => CYT_FIRMA, 'inLanguage' => 'tr-TR', 'publisher' => $firma );
 	$kayit = array( '@context' => 'https://schema.org', '@graph' => array_merge( array( cyt_firma_semasi(), $site, $sayfa ), $ek ) );
-	echo '<script type="application/ld+json">' . wp_json_encode( $kayit, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
+	echo '<script type="application/ld+json">' . wp_json_encode( cyt_coz( $kayit ), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
 }, 5 );
+
+function cyt_coz( $veri ) {
+	array_walk_recursive( $veri, function ( &$v ) {
+		if ( is_string( $v ) ) {
+			$v = html_entity_decode( $v, ENT_QUOTES, 'UTF-8' );
+		}
+	} );
+	return $veri;
+}
 
 /** Sayfa yolu verisi; sayfada görünen yolla aynıdır. */
 function cyt_yol_semasi( $baslik, $ara ) {
@@ -381,7 +390,7 @@ function cyt_yol_semasi( $baslik, $ara ) {
 	foreach ( $liste as $i => $l ) {
 		$oge[] = array_filter( array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $l[0], 'item' => $l[1] ) );
 	}
-	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $oge ), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
+	echo '<script type="application/ld+json">' . wp_json_encode( cyt_coz( array( '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $oge ) ), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
 }
 
 /** Sık sorulan sorular; yanıtlar düz metin veya bağlantı içerir. */

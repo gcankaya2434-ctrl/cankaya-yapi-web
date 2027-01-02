@@ -35,6 +35,7 @@ while ( have_posts() ) :
 			<textarea id="m-not" data-etiket="Not" rows="4"></textarea>
 			<button class="btn btn-wa" type="submit">WhatsApp’ta aç</button>
 			<p class="not">Bilgileriniz bu sitede saklanmaz. WhatsApp açılır, mesajı oradan siz gönderirsiniz.</p>
+			<?php cyt_kvkk_not(); ?>
 		</form>
 		<noscript><p><a class="btn btn-wa" href="<?php echo esc_url( cyt_wa( 'Merhaba, mülkümü satmak veya kiraya vermek istiyorum.' ) ); ?>">WhatsApp’tan yazın</a></p></noscript>
 	</div></section>

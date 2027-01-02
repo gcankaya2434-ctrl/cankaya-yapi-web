@@ -2,7 +2,7 @@
 Theme Name: Çankaya
 Description: Çankaya Gayrimenkul İnşaat için kurumsal emlak ve inşaat teması. İlanlar için "Çankaya İlan" eklentisiyle çalışır.
 Author: Çankaya Gayrimenkul İnşaat
-Version: 1.8.1
+Version: 1.9.4
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -351,6 +351,9 @@ del{font-size:15px;font-weight:400;color:var(--m)}
 .bilgi-liste strong{display:block}
 .sosyal.buyuk{gap:16px}.sosyal.buyuk a{--kabart:inset 0 1px 0 rgba(255,255,255,.5),0 5px 0 var(--dudak),0 10px 15px rgba(23,20,17,.32);width:58px;height:58px}
 .harita{width:100%;height:440px;border:0;border-radius:16px;display:block;margin-bottom:64px}
+/* Onay gelene kadar harita yerine açıklama durur. */
+iframe[data-onayli-src]:not([src]),.harita-bekle[hidden]{display:none}
+.harita-bekle{padding:20px;border:1px solid rgba(23,20,17,.15);border-radius:16px;margin-bottom:24px}
 
 /* sorular */
 .sss{max-width:1240px}
@@ -520,3 +523,6 @@ del{font-size:15px;font-weight:400;color:var(--m)}
 .secenek>div{background:#fff;border-radius:18px;box-shadow:0 1px 10px rgba(23,20,17,.14);padding:28px 32px;height:100%}
 .secenek h3{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:24px}.secenek h3 .cizim{width:34px;height:34px;color:var(--k)}
 .secenek ul{margin:0;padding-left:20px}.secenek li+li{margin-top:8px}
+
+/* Çerez penceresindeki bağlantı parmakla basılabilsin. */
+.cookieadmin-poweredby a{display:inline-block;min-height:24px;line-height:24px}

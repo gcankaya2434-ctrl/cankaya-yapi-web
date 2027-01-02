@@ -20,6 +20,7 @@ require get_template_directory() . '/inc/ilk-proje.php';
 require get_template_directory() . '/inc/ayar.php';
 require get_template_directory() . '/inc/bolumler.php';
 require get_template_directory() . '/inc/guvenlik.php';
+require get_template_directory() . '/inc/duzeltme.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -57,6 +58,7 @@ function cyt_sayfalari_olustur() {
 		'mulk-sat'   => 'Mülkünüzü Satalım',
 		'sss'        => 'Sık Sorulan Sorular',
 		'iletisim'   => 'İletişim',
+		'gizlilik-politikasi' => 'Gizlilik ve KVKK',
 	);
 	$denenen = (array) get_option( 'cyt_sayfalar', array() );
 	$id      = array();
@@ -70,6 +72,10 @@ function cyt_sayfalari_olustur() {
 		$denenen[] = $slug;
 	}
 	update_option( 'cyt_sayfalar', array_values( array_unique( $denenen ) ), false );
+	// Alt bölümdeki bağlantı WordPress'in gizlilik sayfası ayarından gelir; yayında bir sayfa seçili değilse bizimkini seç.
+	if ( ! get_privacy_policy_url() && ! empty( $id['gizlilik-politikasi'] ) ) {
+		update_option( 'wp_page_for_privacy_policy', $id['gizlilik-politikasi'] );
+	}
 	if ( 'page' !== get_option( 'show_on_front' ) && isset( $id['ana-sayfa'], $id['blog'] ) ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $id['ana-sayfa'] );
@@ -97,6 +103,11 @@ add_action( 'admin_init', function () {
 	}
 } );
 
+/** Mesaj ve paylaşım metni için başlık: WordPress'in &#8217; gibi kodlarını gerçek karaktere çevirir. */
+function cyt_duz_baslik( $id = 0 ) {
+	return html_entity_decode( get_the_title( $id ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+}
+
 function cyt_wa( $mesaj ) {
 	return 'https://wa.me/' . ltrim( CYT_TEL, '+' ) . '?text=' . rawurlencode( $mesaj );
 }
@@ -118,6 +129,18 @@ function cyt_blog_adres() {
 
 function cyt_proje_adres() {
 	return post_type_exists( 'proje' ) ? (string) get_post_type_archive_link( 'proje' ) : cyt_sayfa( 'insaat' );
+}
+
+/** Formların altındaki aydınlatma metni bağlantısı. */
+function cyt_kvkk_not() {
+	printf( '<p class="not"><a href="%s">Gizlilik ve KVKK Aydınlatma Metni</a></p>', esc_url( cyt_sayfa( 'gizlilik-politikasi' ) ) );
+}
+
+/** Google haritası yalnız fonksiyonel çerez onayından sonra yüklenir (tema.js). */
+function cyt_harita( $adres, $baslik, $sinif = '' ) {
+	$q = rawurlencode( $adres );
+	printf( '<iframe class="%s" title="%s" loading="lazy" data-onayli-src="%s"></iframe>', esc_attr( $sinif ), esc_attr( $baslik ), esc_url( 'https://www.google.com/maps?q=' . $q . '&output=embed' ) );
+	printf( '<p class="harita-bekle">Harita, fonksiyonel çerezlere onay verince görünür. <a href="%s">Google Haritalar’da açın</a></p>', esc_url( 'https://www.google.com/maps/search/?api=1&query=' . $q ) );
 }
 
 /** Menü atanmadıysa gösterilecek menü: başlık => [ adres, alt öğeler ] */

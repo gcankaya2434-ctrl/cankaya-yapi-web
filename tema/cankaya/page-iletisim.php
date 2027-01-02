@@ -39,9 +39,10 @@ while ( have_posts() ) :
 				<button class="btn btn-k" type="submit" value="eposta"><?php cyt_ciz( 'posta' ); ?>E-posta ile Gönder</button>
 			</div>
 			<p class="not">Mesajınız bu sitede saklanmaz. WhatsApp ya da e-posta uygulamanız açılır, gönder tuşuna siz basarsınız. E-posta açılmazsa <strong><?php echo esc_html( antispambot( CYT_EPOSTA ) ); ?></strong> adresine yazın.</p>
+			<?php cyt_kvkk_not(); ?>
 		</form>
 	</div></section>
-	<div class="kap"><iframe class="harita" title="Ofis konumu" loading="lazy" src="https://www.google.com/maps?q=<?php echo rawurlencode( CYT_ADRES ); ?>&amp;output=embed"></iframe>
+	<div class="kap"><?php cyt_harita( CYT_ADRES, 'Ofis konumu', 'harita' ); ?>
 	<?php the_content(); ?></div>
 	<?php
 endwhile;

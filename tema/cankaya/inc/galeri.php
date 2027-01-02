@@ -93,7 +93,7 @@ function cyt_proje_karti( $proje ) {
 	$konum = get_post_meta( $proje->ID, 'cy_konum', true );
 	?>
 	<a class="kart proje-karti" href="<?php echo esc_url( get_permalink( $proje ) ); ?>">
-		<div class="foto"><?php echo $foto ? wp_get_attachment_image( $foto[0], 'medium_large' ) : 'Çankaya İnşaat'; ?>
+		<div class="foto"><?php echo $foto ? wp_get_attachment_image( $foto[0], 'medium_large', false, array( 'alt' => get_the_title( $proje ) ) ) : 'Çankaya İnşaat'; ?>
 			<?php if ( $durum ) : ?><span class="rozet"><?php echo esc_html( $durum->name ); ?></span><?php endif; ?>
 		</div>
 		<div class="ic">

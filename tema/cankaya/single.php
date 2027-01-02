@@ -12,7 +12,7 @@ while ( have_posts() ) :
 			<?php the_content(); ?>
 			<?php wp_link_pages( array( 'before' => '<p class="sayfalar">Sayfalar: ', 'after' => '</p>' ) ); ?>
 			<?php the_tags( '<p class="etiketler">Etiketler: ', ', ', '</p>' ); ?>
-			<p class="dugmeler"><a class="btn btn-wa" href="<?php echo esc_url( 'https://wa.me/?text=' . rawurlencode( get_the_title() . ' ' . get_permalink() ) ); ?>">WhatsApp’ta paylaş</a></p>
+			<p class="dugmeler"><a class="btn btn-wa" href="<?php echo esc_url( 'https://wa.me/?text=' . rawurlencode( cyt_duz_baslik() . ' ' . get_permalink() ) ); ?>">WhatsApp’ta paylaş</a></p>
 		</article>
 		<?php get_sidebar(); ?>
 	</div></div>

@@ -96,7 +96,16 @@ function cyt_foto( $ayar, $cizim, $alt ) {
 		echo wp_get_attachment_image( $id, 'medium_large', false, array( 'loading' => 'lazy' ) );
 		return;
 	}
-	printf( '<img src="%s" alt="%s" width="600" height="600" loading="lazy">', esc_url( get_template_directory_uri() . '/assets/' . $cizim ), esc_attr( $alt ) );
+	$yol   = get_template_directory_uri() . '/assets/' . $cizim;
+	$kucuk = str_replace( '.webp', '-k.webp', $cizim );
+	$kume  = '';
+	// Telefona küçük kopya gider.
+	if ( $kucuk !== $cizim && is_file( get_template_directory() . '/assets/' . $kucuk ) ) {
+		$en   = wp_getimagesize( get_template_directory() . '/assets/' . $cizim );
+		$kk   = wp_getimagesize( get_template_directory() . '/assets/' . $kucuk );
+		$kume = sprintf( ' srcset="%s %dw, %s %dw" sizes="(max-width:600px) 55vw, 360px"', esc_url( get_template_directory_uri() . '/assets/' . $kucuk ), $kk[0], esc_url( $yol ), $en[0] );
+	}
+	printf( '<img src="%s"%s alt="%s" width="600" height="600" loading="lazy">', esc_url( $yol ), $kume, esc_attr( $alt ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- $kume yukarıda kaçırıldı.
 }
 
 function cyt_bolum_hakkimizda() {
@@ -280,6 +289,7 @@ function cyt_bolum_haber() {
 			<label class="screen-reader-text" for="haber-metin">Aradığınız mülk</label>
 			<input id="haber-metin" name="text" required placeholder="Örn. Alakova’da satılık 3+1">
 			<button class="btn btn-k" type="submit">WhatsApp’tan gönder</button>
+			<?php cyt_kvkk_not(); ?>
 		</form>
 	</div></section>
 	<?php
@@ -372,7 +382,7 @@ function cyt_paylasim_karti( $p ) {
 	<div class="kart paylasim">
 		<div class="foto">
 			<?php if ( $video ) : ?>
-				<a class="kare" href="<?php echo esc_url( $video ); ?>" data-video data-baslik="<?php echo esc_attr( $baslik ); ?>"><?php echo wp_get_attachment_image( $foto[0], 'medium_large', false, array( 'loading' => 'lazy' ) ); ?><span class="oynat"><?php cyt_ciz( 'oynat' ); ?></span></a>
+				<a class="kare" href="<?php echo esc_url( $video ); ?>" data-video data-baslik="<?php echo esc_attr( $baslik ); ?>"><?php echo wp_get_attachment_image( $foto[0], 'medium_large', false, array( 'alt' => $baslik, 'loading' => 'lazy' ) ); ?><span class="oynat"><?php cyt_ciz( 'oynat' ); ?></span></a>
 				<?php
 			else :
 				foreach ( $foto as $i => $f ) {
